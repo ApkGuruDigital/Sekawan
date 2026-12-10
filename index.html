@@ -13,7 +13,7 @@
     :root{--navy:#102747;--blue:#1676c5;--cyan:#35c6e8;--ink:#182b45;--muted:#718096;--bg:#f3f6fb;--line:#e6ebf2;--white:#fff;--green:#15966a;--orange:#e99a36;--red:#d94d5c;--shadow:0 12px 35px rgba(16,39,71,.07)}
     *{box-sizing:border-box}body{margin:0;font-family:"Plus Jakarta Sans",sans-serif;background:var(--bg);color:var(--ink)}button,input,select{font:inherit}
     .app{min-height:100vh;display:grid;grid-template-columns:260px 1fr}.sidebar{background:var(--navy);color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:25px}
-    .brand{display:flex;align-items:center;gap:11px;padding:0 9px}.brand-mark{width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,#fff,#d8efff);display:grid;place-items:center;color:var(--blue);font-size:25px;font-weight:800}.brand-name{font-size:20px;font-weight:800;letter-spacing:1px}.brand-sub{font-size:9px;letter-spacing:1.8px;color:#b9d4f1;margin-top:3px}
+    .brand{display:flex;align-items:center;gap:11px;padding:0 9px}.brand-mark{width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,#fff,#d8efff);display:grid;place-items:center;color:var(--blue);font-size:25px;font-weight:800}.brand-mark.logo-mark{overflow:hidden;padding:5px;background:linear-gradient(145deg,#fff,#d8efff);box-shadow:0 5px 14px rgba(0,0,0,.12)}.brand-mark.logo-mark svg{width:100%;height:100%;display:block}.brand-name{font-size:20px;font-weight:800;letter-spacing:1px}.brand-sub{font-size:9px;letter-spacing:1.8px;color:#b9d4f1;margin-top:3px}
     .school-chip{background:#1b3a60;border:1px solid #315276;padding:12px;border-radius:13px;margin:0 4px}.school-chip small{display:block;color:#a9c4e2;font-size:10px;margin-bottom:5px}.school-chip strong{font-size:12px}
     .nav-label{color:#8eabc9;font-size:10px;font-weight:700;letter-spacing:1.4px;padding:0 12px;margin:4px 0 7px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#c8d8e9;text-align:left;padding:11px 12px;border-radius:10px;display:flex;align-items:center;gap:12px;cursor:pointer;font-size:12px;font-weight:600}.nav button:hover,.nav button.active{background:#24476e;color:#fff}.nav .ico{width:19px;text-align:center;font-size:16px}.sidebar-bottom{margin-top:auto;color:#9db5cf;font-size:10px;line-height:1.7;padding:0 10px}
     .main{min-width:0}.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;z-index:5}.crumb{font-size:12px;color:var(--muted)}.crumb b{color:var(--ink)}.top-actions{display:flex;align-items:center;gap:14px}.status{font-size:10px;padding:7px 10px;border-radius:30px;background:#eaf8f2;color:var(--green);font-weight:700}.avatar{width:36px;height:36px;border-radius:50%;background:#e5f2ff;color:var(--blue);display:grid;place-items:center;font-size:12px;font-weight:800}
@@ -35,7 +35,25 @@
 <body>
 <div id="loginScreen" class="login-screen hidden">
   <div class="login-card">
-    <div class="login-brand"><div class="brand-mark">S</div><div><div class="brand-name" style="color:#102747">SEKAWAN</div><div class="brand-sub" style="color:#718096">SMART SCHOOL ECOSYSTEM</div></div></div>
+    <div class="login-brand"><div class="brand-mark logo-mark"><svg viewBox="0 0 64 64" role="img" aria-label="Logo SEKAWAN" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sekawanBook" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#54D5F2"/><stop offset="1" stop-color="#1676C5"/>
+    </linearGradient>
+    <linearGradient id="sekawanGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFE18A"/><stop offset="1" stop-color="#F3A51B"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 5 38 12 32 19 26 12Z" fill="url(#sekawanGold)"/>
+  <path d="M15 17 23 13 27 23 20 29Z" fill="#35C6E8"/>
+  <path d="M49 17 41 13 37 23 44 29Z" fill="#35C6E8"/>
+  <circle cx="18" cy="31" r="5" fill="#54D5F2"/>
+  <circle cx="46" cy="31" r="5" fill="#54D5F2"/>
+  <path d="M8 49c2-10 8-15 15-15 4 0 7 2 9 5 2-3 5-5 9-5 7 0 13 5 15 15H8Z" fill="url(#sekawanBook)"/>
+  <path d="M32 40v15" stroke="#EAF8FF" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M10 50c7 1 15 4 22 9 7-5 15-8 22-9" fill="none" stroke="url(#sekawanGold)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M13 44c4-5 9-7 15-6M51 44c-4-5-9-7-15-6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".9"/>
+</svg></div><div><div class="brand-name" style="color:#102747">SEKAWAN</div><div class="brand-sub" style="color:#718096">SMART SCHOOL ECOSYSTEM</div></div></div>
     <h1>Masuk ke SEKAWAN</h1><p>Gunakan akun sekolah Anda untuk mengakses sistem manajemen pendidikan terpadu.</p>
     <form id="loginForm">
       <div class="field"><label>Email</label><input id="email" type="email" placeholder="nama@sekolah.sch.id" required></div>
@@ -49,7 +67,25 @@
 </div>
 <div id="app" class="app">
   <aside id="sidebar" class="sidebar">
-    <div class="brand"><div class="brand-mark">S</div><div><div class="brand-name">SEKAWAN</div><div class="brand-sub">SMART SCHOOL ECOSYSTEM</div></div></div>
+    <div class="brand"><div class="brand-mark logo-mark"><svg viewBox="0 0 64 64" role="img" aria-label="Logo SEKAWAN" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sekawanBook" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#54D5F2"/><stop offset="1" stop-color="#1676C5"/>
+    </linearGradient>
+    <linearGradient id="sekawanGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFE18A"/><stop offset="1" stop-color="#F3A51B"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 5 38 12 32 19 26 12Z" fill="url(#sekawanGold)"/>
+  <path d="M15 17 23 13 27 23 20 29Z" fill="#35C6E8"/>
+  <path d="M49 17 41 13 37 23 44 29Z" fill="#35C6E8"/>
+  <circle cx="18" cy="31" r="5" fill="#54D5F2"/>
+  <circle cx="46" cy="31" r="5" fill="#54D5F2"/>
+  <path d="M8 49c2-10 8-15 15-15 4 0 7 2 9 5 2-3 5-5 9-5 7 0 13 5 15 15H8Z" fill="url(#sekawanBook)"/>
+  <path d="M32 40v15" stroke="#EAF8FF" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M10 50c7 1 15 4 22 9 7-5 15-8 22-9" fill="none" stroke="url(#sekawanGold)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M13 44c4-5 9-7 15-6M51 44c-4-5-9-7-15-6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".9"/>
+</svg></div><div><div class="brand-name">SEKAWAN</div><div class="brand-sub">SMART SCHOOL ECOSYSTEM</div></div></div>
     <div class="school-chip"><small>LEMBAGA AKTIF</small><strong id="schoolName">Sekolah Demo Indonesia</strong></div>
     <div><div class="nav-label">MENU UTAMA</div><nav class="nav" id="navMain">
       <button class="active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
@@ -201,6 +237,11 @@ async function renderPage(key){
  content.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>renderPage(b.dataset.go)));
  const search=document.getElementById("moduleSearch");
  if(search) search.addEventListener("input",()=>content.querySelectorAll(".module-row").forEach(el=>el.classList.toggle("hidden",!el.dataset.name.includes(search.value.toLowerCase()))));
+ content.querySelectorAll(".module-row").forEach(el=>el.addEventListener("click",()=>{
+   const title=el.querySelector("b")?.textContent || "Fitur SEKAWAN";
+   const desc=el.querySelector("small")?.textContent || "";
+   alert(title + "\\n\\n" + desc + "\\n\\nMenu berhasil dipilih. Tahap berikutnya adalah menghubungkan formulir, tabel, hak akses, dan penyimpanan data ke Supabase agar fitur ini beroperasi penuh.");
+ }));
  const action=document.getElementById("moduleAction");
  if(action) action.addEventListener("click",()=>alert("Form tambah data untuk modul ini akan diaktifkan setelah tabel dan alur database modul disiapkan."));
  document.getElementById("sidebar").classList.remove("open");
