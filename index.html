@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#102747" />
+  <title>SEKAWAN — Smart School Ecosystem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root{--navy:#102747;--blue:#1676c5;--cyan:#35c6e8;--ink:#182b45;--muted:#718096;--bg:#f3f6fb;--line:#e6ebf2;--white:#fff;--green:#15966a;--orange:#e99a36;--red:#d94d5c;--shadow:0 12px 35px rgba(16,39,71,.07)}
+    *{box-sizing:border-box}body{margin:0;font-family:"Plus Jakarta Sans",sans-serif;background:var(--bg);color:var(--ink)}button,input,select{font:inherit}
+    .app{min-height:100vh;display:grid;grid-template-columns:260px 1fr}.sidebar{background:var(--navy);color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:25px}
+    .brand{display:flex;align-items:center;gap:11px;padding:0 9px}.brand-mark{width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,#fff,#d8efff);display:grid;place-items:center;color:var(--blue);font-size:25px;font-weight:800}.brand-name{font-size:20px;font-weight:800;letter-spacing:1px}.brand-sub{font-size:9px;letter-spacing:1.8px;color:#b9d4f1;margin-top:3px}
+    .school-chip{background:#1b3a60;border:1px solid #315276;padding:12px;border-radius:13px;margin:0 4px}.school-chip small{display:block;color:#a9c4e2;font-size:10px;margin-bottom:5px}.school-chip strong{font-size:12px}
+    .nav-label{color:#8eabc9;font-size:10px;font-weight:700;letter-spacing:1.4px;padding:0 12px;margin:4px 0 7px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#c8d8e9;text-align:left;padding:11px 12px;border-radius:10px;display:flex;align-items:center;gap:12px;cursor:pointer;font-size:12px;font-weight:600}.nav button:hover,.nav button.active{background:#24476e;color:#fff}.nav .ico{width:19px;text-align:center;font-size:16px}.sidebar-bottom{margin-top:auto;color:#9db5cf;font-size:10px;line-height:1.7;padding:0 10px}
+    .main{min-width:0}.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;z-index:5}.crumb{font-size:12px;color:var(--muted)}.crumb b{color:var(--ink)}.top-actions{display:flex;align-items:center;gap:14px}.status{font-size:10px;padding:7px 10px;border-radius:30px;background:#eaf8f2;color:var(--green);font-weight:700}.avatar{width:36px;height:36px;border-radius:50%;background:#e5f2ff;color:var(--blue);display:grid;place-items:center;font-size:12px;font-weight:800}
+    .content{padding:29px 32px 45px;max-width:1500px;margin:auto}.welcome{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:24px}.eyebrow{color:var(--blue);font-size:10px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}.welcome h1{font-size:25px;margin:7px 0 6px;letter-spacing:-.8px}.welcome p{margin:0;color:var(--muted);font-size:12px}.datebox{background:#fff;border:1px solid var(--line);padding:11px 15px;border-radius:12px;font-size:11px;color:var(--muted);white-space:nowrap}
+    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 3px 12px rgba(16,39,71,.025)}.stat-top{display:flex;justify-content:space-between;align-items:center}.stat-icon{width:37px;height:37px;border-radius:11px;background:#edf6ff;display:grid;place-items:center;font-size:17px}.stat small{color:var(--muted);font-size:10px}.stat h2{font-size:25px;margin:13px 0 3px}.stat .hint{font-size:10px;color:#8b98a9}
+    .panels{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-top:17px}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:19px;min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.panel h3{font-size:13px;margin:0}.panel-head span{font-size:10px;color:var(--muted)}.activity{display:grid;gap:14px}.activity-item{display:flex;gap:11px;align-items:flex-start}.dot{width:9px;height:9px;border-radius:50%;background:var(--blue);margin-top:4px;flex:none}.activity-item b{font-size:11px;display:block}.activity-item small{font-size:10px;color:var(--muted)}
+    .quick{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.quick button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:13px 8px;text-align:center;cursor:pointer;color:var(--ink)}.quick button:hover{border-color:#9bcaf2;background:#f7fbff}.quick i{font-style:normal;font-size:19px;display:block;margin-bottom:7px}.quick span{font-size:10px;font-weight:700}
+    .module-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.module{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px;text-align:left;cursor:pointer;transition:.18s}.module:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#a9d1f3}.module .micon{width:40px;height:40px;border-radius:12px;background:#edf6ff;display:grid;place-items:center;font-size:19px;margin-bottom:12px}.module b{font-size:12px;display:block}.module small{font-size:10px;color:var(--muted);display:block;margin-top:5px;line-height:1.5}
+    .section-title{font-size:17px;margin:0 0 5px}.section-desc{font-size:11px;color:var(--muted);margin:0 0 19px}.table-wrap{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:15px}.data-table{width:100%;border-collapse:collapse;min-width:600px}.data-table th,.data-table td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);font-size:11px}.data-table th{font-size:10px;color:var(--muted);background:#fafbfd}.tag{font-size:9px;padding:5px 8px;border-radius:20px;background:#eaf8f2;color:var(--green);font-weight:700}
+    .toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:15px}.search{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;min-width:230px;font-size:11px;outline:none}.btn{border:0;border-radius:10px;background:var(--blue);color:#fff;padding:10px 14px;font-size:11px;font-weight:700;cursor:pointer}.btn:hover{background:#0e63a8}.btn.secondary{background:#edf4fb;color:var(--blue)}.btn.danger{background:#fff0f1;color:var(--red)}
+    .notice{padding:12px 14px;border-radius:12px;background:#fff8e9;border:1px solid #f5e3b8;color:#76551c;font-size:10px;line-height:1.6;margin-top:17px}.hidden{display:none!important}
+    .login-screen{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at top right,#dff4ff,transparent 35%),linear-gradient(135deg,#f5f8fc,#eaf1fa)}.login-card{width:min(420px,100%);background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:var(--shadow)}.login-brand{display:flex;align-items:center;gap:12px;margin-bottom:25px}.login-card h1{font-size:22px;margin:0 0 7px}.login-card p{font-size:11px;color:var(--muted);line-height:1.7}.field{display:grid;gap:6px;margin:14px 0}.field label{font-size:10px;font-weight:700}.field input{padding:12px;border:1px solid var(--line);border-radius:10px;outline:none;font-size:12px}.field input:focus{border-color:var(--blue)}.login-card .btn{width:100%;padding:13px}.message{font-size:10px;margin-top:12px;color:var(--red);line-height:1.5}.demo-note{background:#f0f7ff;border-radius:10px;padding:10px;font-size:10px;color:#476581;margin-top:15px;line-height:1.6}
+    .mobile-menu{display:none;background:none;border:0;font-size:22px;color:var(--navy);cursor:pointer}
+    @media(max-width:1100px){.grid{grid-template-columns:repeat(2,1fr)}.module-grid{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:760px){.app{grid-template-columns:1fr}.sidebar{position:fixed;z-index:20;left:-275px;top:0;bottom:0;width:260px;transition:.22s}.sidebar.open{left:0}.topbar{height:64px;padding:0 16px}.mobile-menu{display:block}.content{padding:22px 16px}.welcome{display:block}.datebox{display:inline-block;margin-top:15px}.panels{grid-template-columns:1fr}.module-grid{grid-template-columns:repeat(2,1fr)}.top-actions .status{display:none}.grid{gap:10px}.stat{padding:13px}.stat h2{font-size:21px}.quick{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:390px){.module-grid{grid-template-columns:1fr 1fr}.quick span{font-size:9px}}
+  </style>
+</head>
+<body>
+<div id="loginScreen" class="login-screen hidden">
+  <div class="login-card">
+    <div class="login-brand"><div class="brand-mark">S</div><div><div class="brand-name" style="color:#102747">SEKAWAN</div><div class="brand-sub" style="color:#718096">SMART SCHOOL ECOSYSTEM</div></div></div>
+    <h1>Masuk ke SEKAWAN</h1><p>Gunakan akun sekolah Anda untuk mengakses sistem manajemen pendidikan terpadu.</p>
+    <form id="loginForm">
+      <div class="field"><label>Email</label><input id="email" type="email" placeholder="nama@sekolah.sch.id" required></div>
+      <div class="field"><label>Password</label><input id="password" type="password" placeholder="Masukkan password" required></div>
+      <button class="btn" type="submit">Masuk ke Dashboard</button>
+    </form>
+    <div id="loginMessage" class="message"></div>
+    <div class="demo-note">Mode demo: jika Supabase belum dikonfigurasi, halaman dapat dibuka dengan tombol <b>Lihat Demo</b> di bawah.</div>
+    <button id="demoButton" class="btn secondary" style="width:100%;margin-top:10px">Lihat Demo</button>
+  </div>
+</div>
+<div id="app" class="app">
+  <aside id="sidebar" class="sidebar">
+    <div class="brand"><div class="brand-mark">S</div><div><div class="brand-name">SEKAWAN</div><div class="brand-sub">SMART SCHOOL ECOSYSTEM</div></div></div>
+    <div class="school-chip"><small>LEMBAGA AKTIF</small><strong id="schoolName">Sekolah Demo Indonesia</strong></div>
+    <div><div class="nav-label">MENU UTAMA</div><nav class="nav" id="navMain">
+      <button class="active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
+      <button data-page="akademik"><span class="ico">📚</span>Akademik</button>
+      <button data-page="kesiswaan"><span class="ico">🎓</span>Kesiswaan</button>
+      <button data-page="kepegawaian"><span class="ico">👥</span>Kepegawaian</button>
+      <button data-page="administrasi"><span class="ico">🗂️</span>Administrasi</button>
+      <button data-page="keuangan"><span class="ico">💳</span>Keuangan</button>
+      <button data-page="sarpras"><span class="ico">🏫</span>Sarana Prasarana</button>
+      <button data-page="perpustakaan"><span class="ico">📖</span>Perpustakaan</button>
+      <button data-page="komunikasi"><span class="ico">💬</span>Komunikasi</button>
+      <button data-page="laporan"><span class="ico">📊</span>Laporan & Analitik</button>
+    </nav></div>
+    <div><div class="nav-label">SISTEM</div><nav class="nav">
+      <button data-page="pengaturan"><span class="ico">⚙️</span>Pengaturan</button>
+      <button id="logoutButton"><span class="ico">↪</span>Keluar</button>
+    </nav></div>
+    <div class="sidebar-bottom">SEKAWAN v1.0.0<br>Satu Sekolah, Satu Sistem, Satu Tujuan.</div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:13px"><button class="mobile-menu" id="mobileMenu">☰</button><div class="crumb">SEKAWAN / <b id="breadcrumb">Dashboard</b></div></div>
+      <div class="top-actions"><span class="status" id="connectionStatus">● Mode Demo</span><div class="avatar" id="userAvatar">AD</div></div>
+    </header>
+    <section class="content" id="pageContent"></section>
+  </main>
+</div>
+<script>
+/* ==========================================================
+   KONFIGURASI SUPABASE
+   Ganti dua nilai di bawah dengan Project URL dan anon/public
+   key dari Supabase Dashboard > Project Settings > API.
+   Jangan pernah memasukkan service_role key ke browser.
+   ========================================================== */
+const SUPABASE_URL = "https://YOUR-PROJECT.supabase.co";
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+
+const hasSupabaseConfig = SUPABASE_URL.startsWith("https://") &&
+  !SUPABASE_URL.includes("YOUR-PROJECT") &&
+  SUPABASE_ANON_KEY.length > 30 &&
+  !SUPABASE_ANON_KEY.includes("YOUR_");
+
+const supabaseClient = (hasSupabaseConfig && window.supabase)
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+  : null;
+
+let currentUser = null;
+let currentProfile = null;
+let demoMode = !supabaseClient;
+
+const pages = {
+ dashboard:{title:"Dashboard",desc:"Ringkasan aktivitas dan kondisi sekolah hari ini."},
+ akademik:{title:"Akademik",desc:"Kelola kurikulum, jadwal, pembelajaran, asesmen, dan rapor."},
+ kesiswaan:{title:"Kesiswaan",desc:"Kelola data peserta didik, kehadiran, prestasi, dan pembinaan."},
+ kepegawaian:{title:"Kepegawaian",desc:"Kelola data guru, tenaga kependidikan, dan penugasan."},
+ administrasi:{title:"Administrasi",desc:"Kelola persuratan, disposisi, dan arsip digital sekolah."},
+ keuangan:{title:"Keuangan",desc:"Kelola anggaran, transaksi, dan laporan keuangan."},
+ sarpras:{title:"Sarana Prasarana",desc:"Kelola inventaris, peminjaman, dan pemeliharaan aset."},
+ perpustakaan:{title:"Perpustakaan",desc:"Kelola koleksi, anggota, peminjaman, dan pengembalian buku."},
+ komunikasi:{title:"Komunikasi",desc:"Pusat pengumuman, agenda, pesan, dan informasi warga sekolah."},
+ laporan:{title:"Laporan & Analitik",desc:"Pantau indikator sekolah dan unduh laporan."},
+ pengaturan:{title:"Pengaturan",desc:"Pengaturan profil lembaga, pengguna, peran, dan lisensi."}
+};
+
+const demoStats = {students:428,teachers:32,classes:18,attendance:96.4};
+const moduleCards = [
+ ["📚","Akademik","Kurikulum, jadwal, jurnal, asesmen dan rapor","akademik"],
+ ["🎓","Kesiswaan","Data siswa, presensi, prestasi dan alumni","kesiswaan"],
+ ["👥","Kepegawaian","Data guru, pegawai dan kinerja","kepegawaian"],
+ ["🗂️","Administrasi","Surat masuk, surat keluar dan arsip","administrasi"],
+ ["💳","Keuangan","Anggaran, transaksi dan laporan kas","keuangan"],
+ ["🏫","Sarana Prasarana","Inventaris dan pemeliharaan aset","sarpras"],
+ ["📖","Perpustakaan","Katalog, anggota dan peminjaman buku","perpustakaan"],
+ ["💬","Komunikasi","Pengumuman, pesan dan agenda","komunikasi"],
+ ["📊","Laporan & Analitik","Statistik dan evaluasi sekolah","laporan"],
+ ["⚙️","Pengaturan","Profil, pengguna, hak akses dan lisensi","pengaturan"]
+];
+
+function dashboardMarkup(stats){
+ return `<div class="welcome"><div><div class="eyebrow">SMART SCHOOL ECOSYSTEM</div><h1>Selamat datang di SEKAWAN 👋</h1><p>Satu Sekolah, Satu Sistem, Satu Tujuan.</p></div><div class="datebox" id="todayDate"></div></div>
+ <div class="grid">
+  <div class="stat"><div class="stat-top"><small>Total Peserta Didik</small><div class="stat-icon">🎓</div></div><h2>${stats.students.toLocaleString("id-ID")}</h2><div class="hint">Data peserta didik terdaftar</div></div>
+  <div class="stat"><div class="stat-top"><small>Guru & Tenaga Kependidikan</small><div class="stat-icon">👥</div></div><h2>${stats.teachers}</h2><div class="hint">Personel sekolah</div></div>
+  <div class="stat"><div class="stat-top"><small>Rombongan Belajar</small><div class="stat-icon">🏫</div></div><h2>${stats.classes}</h2><div class="hint">Kelas aktif tahun ajaran ini</div></div>
+  <div class="stat"><div class="stat-top"><small>Kehadiran Hari Ini</small><div class="stat-icon">✓</div></div><h2>${stats.attendance}%</h2><div class="hint">Contoh indikator kehadiran</div></div>
+ </div>
+ <div class="panels">
+  <div class="panel"><div class="panel-head"><h3>Aktivitas Sekolah</h3><span>Ringkasan contoh</span></div><div class="activity">
+   <div class="activity-item"><span class="dot"></span><div><b>Persiapan pembelajaran</b><small>Guru dapat mengelola jurnal dan perangkat ajar.</small></div></div>
+   <div class="activity-item"><span class="dot" style="background:#15966a"></span><div><b>Pengelolaan data peserta didik</b><small>Data siswa dan rombongan belajar terpusat.</small></div></div>
+   <div class="activity-item"><span class="dot" style="background:#e99a36"></span><div><b>Administrasi sekolah</b><small>Surat dan arsip digital tersedia dalam satu tempat.</small></div></div>
+   <div class="activity-item"><span class="dot" style="background:#8b70d6"></span><div><b>Komunikasi warga sekolah</b><small>Pengumuman dan agenda dapat dibagikan.</small></div></div>
+  </div></div>
+  <div class="panel"><div class="panel-head"><h3>Akses Cepat</h3><span>Menu favorit</span></div><div class="quick">
+   <button data-go="akademik"><i>📚</i><span>Jurnal Guru</span></button><button data-go="kesiswaan"><i>🎓</i><span>Data Siswa</span></button><button data-go="administrasi"><i>🗂️</i><span>Persuratan</span></button><button data-go="keuangan"><i>💳</i><span>Keuangan</span></button><button data-go="laporan"><i>📊</i><span>Laporan</span></button><button data-go="pengaturan"><i>⚙️</i><span>Pengaturan</span></button>
+  </div></div>
+ </div>
+ <div style="margin-top:23px"><div class="panel-head"><h3>Semua Modul SEKAWAN</h3><span>10 modul utama</span></div><div class="module-grid">${moduleCards.map(m=>`<button class="module" data-go="${m[3]}"><span class="micon">${m[0]}</span><b>${m[1]}</b><small>${m[2]}</small></button>`).join("")}</div></div>
+ <div class="notice"><b>Informasi mode demo:</b> Angka dan aktivitas yang tampil merupakan data contoh. Hubungkan proyek Supabase dan siapkan tabel sesuai file schema.sql untuk mulai menggunakan data sekolah sesungguhnya.</div>`;
+}
+
+function genericMarkup(key){
+ const p=pages[key];
+ const rows = {
+ akademik:[["Kurikulum","Pengaturan kurikulum dan perangkat pembelajaran"],["Jadwal Pelajaran","Jadwal kelas dan guru"],["Jurnal Mengajar","Catatan kegiatan pembelajaran"],["Asesmen & Nilai","Penilaian hasil belajar"],["Rapor","Laporan hasil belajar peserta didik"]],
+ kesiswaan:[["Data Peserta Didik","Biodata dan riwayat siswa"],["Presensi Siswa","Kehadiran harian"],["Prestasi","Catatan prestasi siswa"],["Ekstrakurikuler","Kegiatan pengembangan minat"],["Alumni & Mutasi","Riwayat kelulusan dan perpindahan"]],
+ kepegawaian:[["Data Guru","Profil dan identitas guru"],["Tenaga Kependidikan","Data pegawai sekolah"],["Presensi Pegawai","Kehadiran tenaga sekolah"],["Penugasan","Tugas tambahan dan jadwal"],["Pengembangan Kompetensi","Pelatihan dan sertifikasi"]],
+ administrasi:[["Surat Masuk","Pencatatan surat diterima"],["Surat Keluar","Pembuatan dan penomoran surat"],["Disposisi","Alur tindak lanjut surat"],["Arsip Digital","Penyimpanan dokumen sekolah"]],
+ keuangan:[["Anggaran","Rencana anggaran sekolah"],["Pemasukan","Pencatatan dana masuk"],["Pengeluaran","Pencatatan dana keluar"],["Laporan Kas","Rekap transaksi"]],
+ sarpras:[["Inventaris","Daftar barang dan aset"],["Peminjaman","Peminjaman barang"],["Pemeliharaan","Perawatan sarana"],["Pengadaan","Usulan pengadaan"]],
+ perpustakaan:[["Katalog Buku","Daftar koleksi"],["Anggota","Data anggota perpustakaan"],["Peminjaman","Transaksi peminjaman"],["Pengembalian","Pengembalian dan denda"]],
+ komunikasi:[["Pengumuman","Informasi untuk warga sekolah"],["Agenda","Kalender kegiatan sekolah"],["Pesan","Komunikasi internal"],["Notifikasi","Pemberitahuan sistem"]],
+ laporan:[["Laporan Akademik","Rekap pembelajaran dan nilai"],["Laporan Kesiswaan","Data dan kehadiran siswa"],["Laporan Kepegawaian","Data personel"],["Laporan Keuangan","Ringkasan transaksi"]],
+ pengaturan:[["Profil Sekolah","Identitas dan informasi lembaga"],["Pengguna & Peran","Akun dan hak akses"],["Tahun Ajaran","Pengaturan periode akademik"],["Lisensi","Status dan masa berlaku lisensi"],["Integrasi","Pengaturan layanan eksternal"]]
+ }[key] || [];
+ return `<div class="welcome"><div><div class="eyebrow">MODUL SEKAWAN</div><h1>${p.title}</h1><p>${p.desc}</p></div><div class="datebox">SEKAWAN v1.0.0</div></div>
+ <div class="toolbar"><input class="search" id="moduleSearch" placeholder="Cari menu ${p.title.toLowerCase()}..."><button class="btn" id="moduleAction">+ Tambah Data</button></div>
+ <div class="module-grid" id="moduleItems">${rows.map((r,i)=>`<button class="module module-row" data-name="${r[0].toLowerCase()}"><span class="micon">${["📁","📋","📝","📊","📌"][i%5]}</span><b>${r[0]}</b><small>${r[1]}</small></button>`).join("")}</div>
+ <div class="notice">Modul <b>${p.title}</b> sudah disiapkan pada kerangka antarmuka. Formulir, tabel transaksi, validasi, dan penyimpanan data akan diaktifkan setelah skema database serta alur kerja modul diselesaikan.</div>`;
+}
+
+async function getStats(){
+ if(!supabaseClient || demoMode) return demoStats;
+ try{
+  const {data:profile} = await supabaseClient.from("profiles").select("tenant_id,full_name").eq("id",currentUser.id).single();
+  if(profile) currentProfile=profile;
+  if(!profile?.tenant_id) return demoStats;
+  const tid=profile.tenant_id;
+  const [s,t,c] = await Promise.all([
+   supabaseClient.from("students").select("*",{count:"exact",head:true}).eq("tenant_id",tid),
+   supabaseClient.from("teachers").select("*",{count:"exact",head:true}).eq("tenant_id",tid),
+   supabaseClient.from("classes").select("*",{count:"exact",head:true}).eq("tenant_id",tid)
+  ]);
+  return {students:s.count||0,teachers:t.count||0,classes:c.count||0,attendance:demoStats.attendance};
+ }catch(e){console.warn(e);return demoStats;}
+}
+
+async function renderPage(key){
+ const p=pages[key]||pages.dashboard;
+ document.getElementById("breadcrumb").textContent=p.title;
+ document.querySelectorAll("#navMain button").forEach(b=>b.classList.toggle("active",b.dataset.page===key));
+ const content=document.getElementById("pageContent");
+ if(key==="dashboard"){const stats=await getStats();content.innerHTML=dashboardMarkup(stats);document.getElementById("todayDate").textContent=new Intl.DateTimeFormat("id-ID",{dateStyle:"full"}).format(new Date());}
+ else content.innerHTML=genericMarkup(key);
+ content.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>renderPage(b.dataset.go)));
+ const search=document.getElementById("moduleSearch");
+ if(search) search.addEventListener("input",()=>content.querySelectorAll(".module-row").forEach(el=>el.classList.toggle("hidden",!el.dataset.name.includes(search.value.toLowerCase()))));
+ const action=document.getElementById("moduleAction");
+ if(action) action.addEventListener("click",()=>alert("Form tambah data untuk modul ini akan diaktifkan setelah tabel dan alur database modul disiapkan."));
+ document.getElementById("sidebar").classList.remove("open");
+}
+
+function showApp(){
+ document.getElementById("loginScreen").classList.add("hidden");
+ document.getElementById("app").classList.remove("hidden");
+ document.getElementById("connectionStatus").textContent=demoMode?"● Mode Demo":"● Terhubung";
+ document.getElementById("connectionStatus").style.background=demoMode?"#fff4df":"#eaf8f2";
+ document.getElementById("connectionStatus").style.color=demoMode?"#9b6a19":"#15966a";
+ if(currentUser){const initials=(currentProfile?.full_name||currentUser.email||"AD").slice(0,2).toUpperCase();document.getElementById("userAvatar").textContent=initials;}
+ renderPage("dashboard");
+}
+function showLogin(){document.getElementById("app").classList.add("hidden");document.getElementById("loginScreen").classList.remove("hidden");}
+
+document.querySelectorAll("#navMain button[data-page]").forEach(b=>b.addEventListener("click",()=>renderPage(b.dataset.page)));
+document.getElementById("mobileMenu").addEventListener("click",()=>document.getElementById("sidebar").classList.toggle("open"));
+document.getElementById("demoButton").addEventListener("click",()=>{demoMode=true;currentUser=null;showApp();});
+document.getElementById("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const msg=document.getElementById("loginMessage");msg.textContent="";
+ if(!supabaseClient){msg.textContent="Supabase belum dikonfigurasi. Isi SUPABASE_URL dan SUPABASE_ANON_KEY pada file index.html, atau gunakan mode demo.";return;}
+ const {data,error}=await supabaseClient.auth.signInWithPassword({email:document.getElementById("email").value,password:document.getElementById("password").value});
+ if(error){msg.textContent=error.message;return;}
+ currentUser=data.user;demoMode=false;
+ const {data:profile}=await supabaseClient.from("profiles").select("tenant_id,full_name").eq("id",currentUser.id).single();
+ currentProfile=profile;
+ if(profile?.tenant_id){const {data:tenant}=await supabaseClient.from("tenants").select("name").eq("id",profile.tenant_id).single();if(tenant)document.getElementById("schoolName").textContent=tenant.name;}
+ showApp();
+});
+document.getElementById("logoutButton").addEventListener("click",async()=>{
+ if(supabaseClient && currentUser) await supabaseClient.auth.signOut();
+ currentUser=null;currentProfile=null;demoMode=!supabaseClient;showLogin();
+});
+if(supabaseClient){
+ supabaseClient.auth.getSession().then(async({data})=>{
+  if(data.session){currentUser=data.session.user;demoMode=false;showApp();}
+  else showLogin();
+ });
+}else{
+ showApp();
+}
+</script>
+</body>
+</html>
