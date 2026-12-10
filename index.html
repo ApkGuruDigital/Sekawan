@@ -30,30 +30,34 @@
     @media(max-width:1100px){.grid{grid-template-columns:repeat(2,1fr)}.module-grid{grid-template-columns:repeat(3,1fr)}}
     @media(max-width:760px){.app{grid-template-columns:1fr}.sidebar{position:fixed;z-index:20;left:-275px;top:0;bottom:0;width:260px;transition:.22s}.sidebar.open{left:0}.topbar{height:64px;padding:0 16px}.mobile-menu{display:block}.content{padding:22px 16px}.welcome{display:block}.datebox{display:inline-block;margin-top:15px}.panels{grid-template-columns:1fr}.module-grid{grid-template-columns:repeat(2,1fr)}.top-actions .status{display:none}.grid{gap:10px}.stat{padding:13px}.stat h2{font-size:21px}.quick{grid-template-columns:repeat(3,1fr)}}
     @media(max-width:390px){.module-grid{grid-template-columns:1fr 1fr}.quick span{font-size:9px}}
+
+    .tabs{display:flex;gap:6px;margin-bottom:15px}.tab{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 15px;font-size:11px;font-weight:700;cursor:pointer;color:var(--muted)}.tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
+    .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.ghost:hover{background:#f3f6fb}.btn.sm{padding:6px 10px;font-size:10px}.btn.danger{background:var(--red)}.btn.danger:hover{background:#b83a48}
+    .badge{display:inline-block;padding:3px 9px;border-radius:20px;font-size:10px;font-weight:700;background:#eaf8f2;color:var(--green)}.badge.off{background:#fdeceb;color:var(--red)}.badge.mid{background:#fff4df;color:#9b6a19}
+    .row-actions{display:flex;gap:6px}.empty{padding:34px;text-align:center;color:var(--muted);font-size:12px}
+    .modal-bg{position:fixed;inset:0;background:rgba(16,39,71,.45);display:grid;place-items:center;padding:16px;z-index:50}.modal{background:#fff;border-radius:18px;width:min(480px,100%);max-height:92vh;overflow:auto;padding:24px;box-shadow:var(--shadow)}.modal h3{margin:0 0 16px;font-size:15px}
+    .modal .field{margin-bottom:12px}.modal label{display:block;font-size:10px;font-weight:700;margin-bottom:5px;color:var(--muted)}.modal input,.modal select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12px;background:#fff;outline:none}.modal input:focus,.modal select:focus{border-color:var(--blue)}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.form-err{color:var(--red);font-size:11px;margin-top:10px;min-height:14px}
+    .toast{position:fixed;bottom:22px;right:22px;background:var(--navy);color:#fff;padding:12px 16px;border-radius:12px;font-size:12px;z-index:60}
+    .brand-mark.logo-mark{background:none!important;box-shadow:none!important;padding:0!important;border-radius:50%}.brand-mark.logo-mark svg{width:100%;height:100%}
   </style>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%20role%3D%22img%22%20aria-label%3D%22Logo%20SEKAWAN%22%3E%3Cdefs%3E%0A%3ClinearGradient%20id%3D%22bge%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231b3f6e%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230a1b34%22/%3E%3C/linearGradient%3E%0A%3ClinearGradient%20id%3D%22gde%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FFE9A8%22/%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23F3B33D%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23C98512%22/%3E%3C/linearGradient%3E%0A%3ClinearGradient%20id%3D%22ple%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FFFFFF%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238FDDF2%22/%3E%3C/linearGradient%3E%0A%3ClinearGradient%20id%3D%22pre%22%20x1%3D%221%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23D9F3FC%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2335B6DE%22/%3E%3C/linearGradient%3E%0A%3C/defs%3E%0A%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2248%22%20fill%3D%22url%28%23bge%29%22/%3E%0A%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2244.5%22%20fill%3D%22none%22%20stroke%3D%22url%28%23gde%29%22%20stroke-width%3D%221.4%22/%3E%0A%3Cpath%20d%3D%22M49%2071%20C40%2063%2028%2060.5%2017%2062%20L17%2039%20C28%2037.500%2040%2040%2049%2048Z%22%20fill%3D%22url%28%23ple%29%22/%3E%0A%3Cpath%20d%3D%22M51%2071%20C60%2063%2072%2060.5%2083%2062%20L83%2039%20C72%2037.500%2060%2040%2051%2048Z%22%20fill%3D%22url%28%23pre%29%22/%3E%0A%3Cpath%20d%3D%22M22%2075%20Q50%2085%2078%2075%22%20fill%3D%22none%22%20stroke%3D%22url%28%23gde%29%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22/%3E%0A%3Cpath%20d%3D%22M50%2012%20L54.200%2022.300%20L64.500%2026.500%20L54.200%2030.700%20L50%2041%20L45.800%2030.700%20L35.500%2026.500%20L45.800%2022.300Z%22%20fill%3D%22url%28%23gde%29%22/%3E%3C/svg%3E">
 </head>
 <body>
 <div id="loginScreen" class="login-screen hidden">
   <div class="login-card">
-    <div class="login-brand"><div class="brand-mark logo-mark"><svg viewBox="0 0 64 64" role="img" aria-label="Logo SEKAWAN" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="sekawanBook" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#54D5F2"/><stop offset="1" stop-color="#1676C5"/>
-    </linearGradient>
-    <linearGradient id="sekawanGold" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#FFE18A"/><stop offset="1" stop-color="#F3A51B"/>
-    </linearGradient>
-  </defs>
-  <path d="M32 5 38 12 32 19 26 12Z" fill="url(#sekawanGold)"/>
-  <path d="M15 17 23 13 27 23 20 29Z" fill="#35C6E8"/>
-  <path d="M49 17 41 13 37 23 44 29Z" fill="#35C6E8"/>
-  <circle cx="18" cy="31" r="5" fill="#54D5F2"/>
-  <circle cx="46" cy="31" r="5" fill="#54D5F2"/>
-  <path d="M8 49c2-10 8-15 15-15 4 0 7 2 9 5 2-3 5-5 9-5 7 0 13 5 15 15H8Z" fill="url(#sekawanBook)"/>
-  <path d="M32 40v15" stroke="#EAF8FF" stroke-width="2.5" stroke-linecap="round"/>
-  <path d="M10 50c7 1 15 4 22 9 7-5 15-8 22-9" fill="none" stroke="url(#sekawanGold)" stroke-width="3" stroke-linecap="round"/>
-  <path d="M13 44c4-5 9-7 15-6M51 44c-4-5-9-7-15-6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".9"/>
-</svg></div><div><div class="brand-name" style="color:#102747">SEKAWAN</div><div class="brand-sub" style="color:#718096">SMART SCHOOL ECOSYSTEM</div></div></div>
+    <div class="login-brand"><div class="brand-mark logo-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Logo SEKAWAN"><defs>
+<linearGradient id="bge1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b3f6e"/><stop offset="1" stop-color="#0a1b34"/></linearGradient>
+<linearGradient id="gde1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9A8"/><stop offset=".55" stop-color="#F3B33D"/><stop offset="1" stop-color="#C98512"/></linearGradient>
+<linearGradient id="ple1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#8FDDF2"/></linearGradient>
+<linearGradient id="pre1" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9F3FC"/><stop offset="1" stop-color="#35B6DE"/></linearGradient>
+</defs>
+<circle cx="50" cy="50" r="48" fill="url(#bge1)"/>
+<circle cx="50" cy="50" r="44.5" fill="none" stroke="url(#gde1)" stroke-width="1.4"/>
+<path d="M49 71 C40 63 28 60.5 17 62 L17 39 C28 37.500 40 40 49 48Z" fill="url(#ple1)"/>
+<path d="M51 71 C60 63 72 60.5 83 62 L83 39 C72 37.500 60 40 51 48Z" fill="url(#pre1)"/>
+<path d="M22 75 Q50 85 78 75" fill="none" stroke="url(#gde1)" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M50 12 L54.200 22.300 L64.500 26.500 L54.200 30.700 L50 41 L45.800 30.700 L35.500 26.500 L45.800 22.300Z" fill="url(#gde1)"/></svg></div><div><div class="brand-name" style="color:#102747">SEKAWAN</div><div class="brand-sub" style="color:#718096">SMART SCHOOL ECOSYSTEM</div></div></div>
     <h1>Masuk ke SEKAWAN</h1><p>Gunakan akun sekolah Anda untuk mengakses sistem manajemen pendidikan terpadu.</p>
     <form id="loginForm">
       <div class="field"><label>Email</label><input id="email" type="email" placeholder="nama@sekolah.sch.id" required></div>
@@ -67,25 +71,18 @@
 </div>
 <div id="app" class="app">
   <aside id="sidebar" class="sidebar">
-    <div class="brand"><div class="brand-mark logo-mark"><svg viewBox="0 0 64 64" role="img" aria-label="Logo SEKAWAN" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="sekawanBook" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#54D5F2"/><stop offset="1" stop-color="#1676C5"/>
-    </linearGradient>
-    <linearGradient id="sekawanGold" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#FFE18A"/><stop offset="1" stop-color="#F3A51B"/>
-    </linearGradient>
-  </defs>
-  <path d="M32 5 38 12 32 19 26 12Z" fill="url(#sekawanGold)"/>
-  <path d="M15 17 23 13 27 23 20 29Z" fill="#35C6E8"/>
-  <path d="M49 17 41 13 37 23 44 29Z" fill="#35C6E8"/>
-  <circle cx="18" cy="31" r="5" fill="#54D5F2"/>
-  <circle cx="46" cy="31" r="5" fill="#54D5F2"/>
-  <path d="M8 49c2-10 8-15 15-15 4 0 7 2 9 5 2-3 5-5 9-5 7 0 13 5 15 15H8Z" fill="url(#sekawanBook)"/>
-  <path d="M32 40v15" stroke="#EAF8FF" stroke-width="2.5" stroke-linecap="round"/>
-  <path d="M10 50c7 1 15 4 22 9 7-5 15-8 22-9" fill="none" stroke="url(#sekawanGold)" stroke-width="3" stroke-linecap="round"/>
-  <path d="M13 44c4-5 9-7 15-6M51 44c-4-5-9-7-15-6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".9"/>
-</svg></div><div><div class="brand-name">SEKAWAN</div><div class="brand-sub">SMART SCHOOL ECOSYSTEM</div></div></div>
+    <div class="brand"><div class="brand-mark logo-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Logo SEKAWAN"><defs>
+<linearGradient id="bge2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b3f6e"/><stop offset="1" stop-color="#0a1b34"/></linearGradient>
+<linearGradient id="gde2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9A8"/><stop offset=".55" stop-color="#F3B33D"/><stop offset="1" stop-color="#C98512"/></linearGradient>
+<linearGradient id="ple2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#8FDDF2"/></linearGradient>
+<linearGradient id="pre2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9F3FC"/><stop offset="1" stop-color="#35B6DE"/></linearGradient>
+</defs>
+<circle cx="50" cy="50" r="48" fill="url(#bge2)"/>
+<circle cx="50" cy="50" r="44.5" fill="none" stroke="url(#gde2)" stroke-width="1.4"/>
+<path d="M49 71 C40 63 28 60.5 17 62 L17 39 C28 37.500 40 40 49 48Z" fill="url(#ple2)"/>
+<path d="M51 71 C60 63 72 60.5 83 62 L83 39 C72 37.500 60 40 51 48Z" fill="url(#pre2)"/>
+<path d="M22 75 Q50 85 78 75" fill="none" stroke="url(#gde2)" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M50 12 L54.200 22.300 L64.500 26.500 L54.200 30.700 L50 41 L45.800 30.700 L35.500 26.500 L45.800 22.300Z" fill="url(#gde2)"/></svg></div><div><div class="brand-name">SEKAWAN</div><div class="brand-sub">SMART SCHOOL ECOSYSTEM</div></div></div>
     <div class="school-chip"><small>LEMBAGA AKTIF</small><strong id="schoolName">Sekolah Demo Indonesia</strong></div>
     <div><div class="nav-label">MENU UTAMA</div><nav class="nav" id="navMain">
       <button class="active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
@@ -238,13 +235,150 @@ async function renderPage(key){
  const search=document.getElementById("moduleSearch");
  if(search) search.addEventListener("input",()=>content.querySelectorAll(".module-row").forEach(el=>el.classList.toggle("hidden",!el.dataset.name.includes(search.value.toLowerCase()))));
  content.querySelectorAll(".module-row").forEach(el=>el.addEventListener("click",()=>{
+   if(["data siswa & kelas","data peserta didik"].includes(el.dataset.name)){openStudentModule(key);return;}
    const title=el.querySelector("b")?.textContent || "Fitur SEKAWAN";
    const desc=el.querySelector("small")?.textContent || "";
    alert(title + "\\n\\n" + desc + "\\n\\nMenu berhasil dipilih. Tahap berikutnya adalah menghubungkan formulir, tabel, hak akses, dan penyimpanan data ke Supabase agar fitur ini beroperasi penuh.");
  }));
  const action=document.getElementById("moduleAction");
- if(action) action.addEventListener("click",()=>alert("Form tambah data untuk modul ini akan diaktifkan setelah tabel dan alur database modul disiapkan."));
+ if(action) action.addEventListener("click",()=>{if(["ruang_guru","kesiswaan"].includes(key)){openStudentModule(key);return;}alert("Form tambah data untuk modul ini akan diaktifkan setelah tabel dan alur database modul disiapkan.");});
  document.getElementById("sidebar").classList.remove("open");
+}
+
+
+/* ==========================================================
+   MODUL DATA SISWA & KELAS (CRUD)
+   Mode demo: data disimpan di memori. Mode terhubung: Supabase.
+   ========================================================== */
+const demoData={
+ classes:[{id:"c1",name:"VII A",level:"VII",capacity:32},{id:"c2",name:"VII B",level:"VII",capacity:32},{id:"c3",name:"VIII A",level:"VIII",capacity:30}],
+ students:[
+  {id:"s1",student_number:"2024001",full_name:"Aisyah Putri",gender:"Perempuan",birth_date:"2011-04-12",class_id:"c1",status:"active"},
+  {id:"s2",student_number:"2024002",full_name:"Budi Santoso",gender:"Laki-laki",birth_date:"2011-08-03",class_id:"c1",status:"active"},
+  {id:"s3",student_number:"2023014",full_name:"Citra Lestari",gender:"Perempuan",birth_date:"2010-01-25",class_id:"c3",status:"active"}]
+};
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const orderCol={students:"full_name",classes:"name"};
+async function getTenantId(){
+ if(!currentProfile?.tenant_id){
+  const {data}=await supabaseClient.from("profiles").select("tenant_id,full_name").eq("id",currentUser.id).single();
+  currentProfile=data;
+ }
+ return currentProfile?.tenant_id||null;
+}
+const db={
+ async list(t){
+  if(demoMode) return demoData[t];
+  const {data,error}=await supabaseClient.from(t).select("*").order(orderCol[t]);
+  if(error) throw error; return data;
+ },
+ async save(t,row,id){
+  if(demoMode){
+   if(id) Object.assign(demoData[t].find(r=>r.id===id),row); else demoData[t].push({id:crypto.randomUUID(),...row});
+   return;
+  }
+  if(id){
+   const {data,error}=await supabaseClient.from(t).update(row).eq("id",id).select();
+   if(error) throw error;
+   if(!data.length) throw new Error("Perubahan ditolak. Peran Anda tidak memiliki izin mengubah data ini.");
+  }else{
+   const tenant=await getTenantId();
+   if(!tenant) throw new Error("Akun belum terhubung ke sekolah. Buat baris profiles dengan tenant_id.");
+   const {error}=await supabaseClient.from(t).insert({...row,tenant_id:tenant});
+   if(error) throw error;
+  }
+ },
+ async del(t,id){
+  if(demoMode){demoData[t]=demoData[t].filter(r=>r.id!==id);return;}
+  const {data,error}=await supabaseClient.from(t).delete().eq("id",id).select();
+  if(error) throw error;
+  if(!data.length) throw new Error("Penghapusan ditolak. Peran Anda tidak memiliki izin menghapus data ini.");
+ }
+};
+function toast(m){const d=document.createElement("div");d.className="toast";d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2600);}
+
+const sv={tab:"students",q:"",back:"dashboard",students:[],classes:[]};
+async function openStudentModule(backKey){
+ sv.back=backKey||"dashboard";sv.tab="students";sv.q="";
+ document.getElementById("breadcrumb").textContent="Data Siswa & Kelas";
+ document.getElementById("pageContent").innerHTML='<div class="empty">Memuat data...</div>';
+ await svReload();
+}
+async function svReload(){
+ try{
+  [sv.classes,sv.students]=await Promise.all([db.list("classes"),db.list("students")]);
+  svRender();
+ }catch(e){
+  document.getElementById("pageContent").innerHTML='<div class="notice">Gagal memuat data: '+esc(e.message)+'. Pastikan skema SQL sudah dijalankan dan Anda sudah login.</div>';
+ }
+}
+function svRender(){
+ const cn=id=>sv.classes.find(c=>c.id===id)?.name||"-";
+ const q=sv.q.toLowerCase();
+ const stBadge={active:'<span class="badge">Aktif</span>',inactive:'<span class="badge off">Nonaktif</span>',moved:'<span class="badge mid">Pindah</span>',graduated:'<span class="badge mid">Lulus</span>'};
+ let head,rows;
+ if(sv.tab==="students"){
+  const list=sv.students.filter(s=>(s.full_name+" "+(s.student_number||"")+" "+cn(s.class_id)).toLowerCase().includes(q));
+  head="<th>No. Induk</th><th>Nama</th><th>L/P</th><th>Kelas</th><th>Tgl Lahir</th><th>Status</th><th></th>";
+  rows=list.map(s=>`<tr><td>${esc(s.student_number)||"-"}</td><td><b>${esc(s.full_name)}</b></td><td>${s.gender==="Laki-laki"?"L":s.gender==="Perempuan"?"P":"-"}</td><td>${esc(cn(s.class_id))}</td><td>${esc(s.birth_date)||"-"}</td><td>${stBadge[s.status]||esc(s.status)}</td><td><div class="row-actions"><button class="btn ghost sm" data-edit="${s.id}">Edit</button><button class="btn danger sm" data-del="${s.id}">Hapus</button></div></td></tr>`);
+ }else{
+  const list=sv.classes.filter(c=>(c.name+" "+(c.level||"")).toLowerCase().includes(q));
+  head="<th>Nama Kelas</th><th>Tingkat</th><th>Kapasitas</th><th>Jumlah Siswa</th><th></th>";
+  rows=list.map(c=>`<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.level)||"-"}</td><td>${c.capacity??"-"}</td><td>${sv.students.filter(s=>s.class_id===c.id).length}</td><td><div class="row-actions"><button class="btn ghost sm" data-edit="${c.id}">Edit</button><button class="btn danger sm" data-del="${c.id}">Hapus</button></div></td></tr>`);
+ }
+ const colspan=sv.tab==="students"?7:5;
+ const c=document.getElementById("pageContent");
+ c.innerHTML=`<div class="welcome"><div><div class="eyebrow">MODUL SEKAWAN</div><h1>Data Siswa & Kelas</h1><p>Kelola peserta didik dan rombongan belajar${demoMode?" (mode demo: data tidak disimpan permanen)":""}.</p></div><button class="btn ghost" id="svBack">← Kembali</button></div>
+ <div class="tabs"><button class="tab ${sv.tab==="students"?"active":""}" data-tab="students">Siswa (${sv.students.length})</button><button class="tab ${sv.tab==="classes"?"active":""}" data-tab="classes">Kelas (${sv.classes.length})</button></div>
+ <div class="toolbar"><input class="search" id="svSearch" placeholder="Cari ${sv.tab==="students"?"nama, no. induk, atau kelas":"nama atau tingkat"}..." value="${esc(sv.q)}"><button class="btn" id="svAdd">+ Tambah ${sv.tab==="students"?"Siswa":"Kelas"}</button></div>
+ <div class="table-wrap"><table class="data-table"><thead><tr>${head}</tr></thead><tbody>${rows.join("")||`<tr><td colspan="${colspan}" class="empty">Belum ada data.</td></tr>`}</tbody></table></div>`;
+ document.getElementById("svBack").onclick=()=>renderPage(sv.back);
+ c.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{sv.tab=b.dataset.tab;sv.q="";svRender();});
+ const se=document.getElementById("svSearch");
+ se.oninput=()=>{sv.q=se.value;const pos=se.selectionStart;svRender();const n=document.getElementById("svSearch");n.focus();n.setSelectionRange(pos,pos);};
+ document.getElementById("svAdd").onclick=()=>svForm();
+ c.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>svForm(b.dataset.edit));
+ c.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>svDelete(b.dataset.del));
+}
+function svForm(id){
+ const isS=sv.tab==="students";
+ const t=isS?"students":"classes";
+ const r=(id&&sv[t].find(x=>x.id===id))||{};
+ const opt=(v,l,cur)=>`<option value="${v}" ${cur===v?"selected":""}>${l}</option>`;
+ const fields=isS?`
+  <div class="field"><label>Nama Lengkap *</label><input name="full_name" required value="${esc(r.full_name)}"></div>
+  <div class="two"><div class="field"><label>No. Induk</label><input name="student_number" value="${esc(r.student_number)}"></div>
+  <div class="field"><label>Jenis Kelamin</label><select name="gender">${opt("","-",r.gender||"")}${opt("Laki-laki","Laki-laki",r.gender)}${opt("Perempuan","Perempuan",r.gender)}</select></div></div>
+  <div class="two"><div class="field"><label>Tanggal Lahir</label><input type="date" name="birth_date" value="${esc(r.birth_date)}"></div>
+  <div class="field"><label>Kelas</label><select name="class_id">${opt("","Belum ada kelas",r.class_id||"")}${sv.classes.map(c=>opt(c.id,esc(c.name),r.class_id)).join("")}</select></div></div>
+  <div class="field"><label>Status</label><select name="status">${opt("active","Aktif",r.status||"active")}${opt("inactive","Nonaktif",r.status)}${opt("moved","Pindah",r.status)}${opt("graduated","Lulus",r.status)}</select></div>`:`
+  <div class="field"><label>Nama Kelas *</label><input name="name" required placeholder="mis. VII A" value="${esc(r.name)}"></div>
+  <div class="two"><div class="field"><label>Tingkat</label><input name="level" placeholder="mis. VII" value="${esc(r.level)}"></div>
+  <div class="field"><label>Kapasitas</label><input type="number" min="1" name="capacity" value="${r.capacity??""}"></div></div>`;
+ const bg=document.createElement("div");bg.className="modal-bg";
+ bg.innerHTML=`<form class="modal"><h3>${id?"Edit":"Tambah"} ${isS?"Siswa":"Kelas"}</h3>${fields}<div class="form-err"></div><div class="modal-actions"><button type="button" class="btn ghost" data-close>Batal</button><button class="btn" type="submit">Simpan</button></div></form>`;
+ document.body.appendChild(bg);
+ const close=()=>bg.remove();
+ bg.querySelector("[data-close]").onclick=close;
+ bg.addEventListener("mousedown",e=>{if(e.target===bg)close();});
+ bg.querySelector("form").onsubmit=async e=>{
+  e.preventDefault();
+  const fd=new FormData(e.target),row={};
+  fd.forEach((v,k)=>{v=String(v).trim();row[k]=v===""?null:v;});
+  if(row.capacity!=null)row.capacity=parseInt(row.capacity,10);
+  const btn=e.target.querySelector("[type=submit]");btn.disabled=true;btn.textContent="Menyimpan...";
+  try{await db.save(t,row,id);close();toast("Data berhasil disimpan");await svReload();}
+  catch(err){e.target.querySelector(".form-err").textContent=err.message;btn.disabled=false;btn.textContent="Simpan";}
+ };
+ bg.querySelector("input").focus();
+}
+async function svDelete(id){
+ const t=sv.tab;
+ const r=sv[t].find(x=>x.id===id);
+ const extra=t==="classes"?" Siswa di kelas ini tidak akan dihapus, hanya kehilangan kelasnya.":"";
+ if(!confirm("Hapus \""+(r.full_name||r.name)+"\"?"+extra))return;
+ try{await db.del(t,id);toast("Data dihapus");await svReload();}
+ catch(err){alert(err.message);}
 }
 
 function showApp(){
