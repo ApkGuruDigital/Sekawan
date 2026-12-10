@@ -142,6 +142,7 @@
     </nav></div>
     <div><div class="nav-label">SISTEM</div><nav class="nav">
       <button data-page="pengaturan"><span class="ico">⚙️</span>Pengaturan</button>
+      <button id="ownerButton" class="hidden"><span class="ico">🧾</span>Penjualan Pro</button>
       <button id="profileButton"><span class="ico">👤</span>Profil Saya</button>
       <button id="logoutButton"><span class="ico">↪</span>Keluar</button>
     </nav></div>
@@ -494,6 +495,26 @@ function renderLicense(){
  el.textContent=txt;el.style.background=bg;el.style.color=fg;el.classList.remove("hidden");
  el.onclick=openLicenseModal;
 }
+async function openOwner(){
+ const c=document.getElementById("pageContent");
+ document.getElementById("breadcrumb").textContent="Penjualan Pro";document.getElementById("sidebar").classList.remove("open");
+ c.innerHTML='<div class="empty">Memuat data...</div>';
+ const {data,error}=await supabaseClient.rpc("owner_payments");
+ if(error){c.innerHTML='<div class="notice">Gagal memuat: '+esc(error.message)+'</div>';return;}
+ c.innerHTML='<h1>Penjualan Pro</h1><p class="ak-mut">Cek mutasi rekening dulu, baru buat kode.</p>'+((data||[]).map(r=>{
+  const url=/https:\/\/\S+/.exec(r.note||"")?.[0],wa=String(r.whatsapp||"").replace(/\D/g,"").replace(/^0/,"62");
+  const text="Pembayaran diterima. Kode Pro SEKAWAN Anda: "+r.kode+". Masukkan di Paket & Lisensi lalu klik Aktifkan Kode.";
+  return `<div class="ak-it"><p>${esc(r.sekolah||"-")} · ${esc(r.payer_name)}</p><div class="ak-mut">WA ${esc(r.whatsapp)} · Bayar ${r.paid_at?esc(new Date(r.paid_at).toLocaleString("id-ID")):"-"} · Rp${Number(r.amount||0).toLocaleString("id-ID")}${r.kode?"<br>Kode: <b>"+esc(r.kode)+"</b>"+(r.dipakai?" (sudah diaktifkan)":""):""}</div>
+  <div class="ak-row">${url?`<a class="btn ghost" target="_blank" rel="noopener" href="${esc(url)}">Lihat bukti</a>`:""}${r.kode?`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent(text)}">Kirim kode via WA</a>`:`<button class="btn" data-id="${esc(r.id)}">Setujui &amp; buat kode</button>`}</div></div>`;
+ }).join("")||'<div class="empty">Belum ada pembayaran.</div>');
+ c.querySelectorAll("[data-id]").forEach(b=>b.onclick=async()=>{
+  if(!confirm("Pembayaran sudah masuk ke rekening?"))return;
+  b.disabled=true;
+  const {error}=await supabaseClient.rpc("owner_make_code",{p_id:b.dataset.id});
+  if(error){toast(error.message);b.disabled=false;return;}
+  openOwner();
+ });
+}
 async function afterLogin(){
  const msg=document.getElementById("loginMessage");
  const sel=async()=>{
@@ -520,6 +541,8 @@ async function afterLogin(){
   if(tenant){document.getElementById("schoolName").textContent=tenant.name;licenseInfo=tenant;}
  }catch(e){showLogin();msg.textContent="Gagal masuk: "+e.message;return;}
  renderLicense();await loadSchoolLevel();showApp();
+ const ob=document.getElementById("ownerButton");ob.classList.add("hidden");ob.onclick=openOwner;
+ supabaseClient.rpc("is_owner").then(({data})=>ob.classList.toggle("hidden",data!==true));
 }
 function openLicenseModal(){
  const exp=licenseInfo?.plan_expires_at?new Date(licenseInfo.plan_expires_at):null;
