@@ -60,14 +60,22 @@
 <path d="M22 75 Q50 85 78 75" fill="none" stroke="url(#gde1)" stroke-width="2.2" stroke-linecap="round"/>
 <path d="M50 12 L54.200 22.300 L64.500 26.500 L54.200 30.700 L50 41 L45.800 30.700 L35.500 26.500 L45.800 22.300Z" fill="url(#gde1)"/></svg></div><div><div class="brand-name" style="color:#102747">SEKAWAN</div><div class="brand-sub" style="color:#718096">SMART SCHOOL ECOSYSTEM</div></div></div>
     <h1>Masuk ke SEKAWAN</h1><p>Gunakan akun sekolah Anda untuk mengakses sistem manajemen pendidikan terpadu.</p>
+    <div class="tabs" style="margin:6px 0 14px"><button type="button" class="tab active" id="tabLogin">Masuk</button><button type="button" class="tab" id="tabRegister">Daftar Akun Demo</button></div>
     <form id="loginForm">
       <div class="field"><label>Email</label><input id="email" type="email" placeholder="nama@sekolah.sch.id" required></div>
       <div class="field"><label>Password</label><input id="password" type="password" placeholder="Masukkan password" required></div>
       <button class="btn" type="submit">Masuk ke Dashboard</button>
     </form>
+    <form id="registerForm" class="hidden">
+      <div class="field"><label>Nama Sekolah</label><input id="regSchool" placeholder="mis. SMP Negeri 1 Contoh" required minlength="3"></div>
+      <div class="field"><label>Nama Lengkap Anda</label><input id="regName" placeholder="Nama admin sekolah" required></div>
+      <div class="field"><label>Email</label><input id="regEmail" type="email" placeholder="nama@sekolah.sch.id" required></div>
+      <div class="field"><label>Password (min. 8 karakter)</label><input id="regPass" type="password" minlength="8" required></div>
+      <button class="btn" type="submit">Daftar &amp; Coba Gratis 7 Hari</button>
+      <div class="demo-note" style="margin-top:12px">Akun demo: aktif 7 hari, maksimal 30 siswa, 5 kelas, dan 5 guru. Upgrade ke <b>Paket Pro 1 tahun</b> kapan saja tanpa kehilangan data.</div>
+    </form>
     <div id="loginMessage" class="message"></div>
-    <div class="demo-note">Mode demo: jika Supabase belum dikonfigurasi, halaman dapat dibuka dengan tombol <b>Lihat Demo</b> di bawah.</div>
-    <button id="demoButton" class="btn secondary" style="width:100%;margin-top:10px">Lihat Demo</button>
+    <button id="demoButton" class="btn secondary" style="width:100%;margin-top:10px">Lihat Contoh Tampilan (tanpa daftar)</button>
     <div class="site-footer" style="padding:18px 0 0">Hak Cipta © 2026 I Wayan Abriana Karya, S.Pd.</div>
   </div>
 </div>
@@ -108,7 +116,7 @@
   <main class="main">
     <header class="topbar">
       <div style="display:flex;align-items:center;gap:13px"><button class="mobile-menu" id="mobileMenu">☰</button><div class="crumb">SEKAWAN / <b id="breadcrumb">Dashboard</b></div></div>
-      <div class="top-actions"><span class="status" id="connectionStatus">● Mode Demo</span><div class="avatar" id="userAvatar">AD</div></div>
+      <div class="top-actions"><button class="status hidden" id="licenseChip" style="border:0;cursor:pointer"></button><span class="status" id="connectionStatus">● Mode Demo</span><div class="avatar" id="userAvatar">AD</div></div>
     </header>
     <section class="content" id="pageContent"></section>
     <footer class="site-footer">Hak Cipta © 2026 I Wayan Abriana Karya, S.Pd. Seluruh hak dilindungi.</footer>
@@ -276,6 +284,7 @@ const db={
   if(error) throw error; return data;
  },
  async save(t,row,id){
+  assertLicense();
   if(demoMode){
    if(id) Object.assign(demoData[t].find(r=>r.id===id),row); else demoData[t].push({id:crypto.randomUUID(),...row});
    return;
@@ -292,6 +301,7 @@ const db={
   }
  },
  async del(t,id){
+  assertLicense();
   if(demoMode){demoData[t]=demoData[t].filter(r=>r.id!==id);return;}
   const {data,error}=await supabaseClient.from(t).delete().eq("id",id).select();
   if(error) throw error;
@@ -384,6 +394,91 @@ async function svDelete(id){
  catch(err){alert(err.message);}
 }
 
+
+/* ==========================================================
+   AKUN DEMO & PAKET PRO
+   Isi CONTACT_WA dengan nomor WhatsApp penjualan (format 628xxxx)
+   agar tombol "Beli Paket Pro" muncul di jendela aktivasi.
+   ========================================================== */
+const CONTACT_WA="";
+let licenseInfo=null;
+const fmtDate=d=>new Intl.DateTimeFormat("id-ID",{dateStyle:"long"}).format(d);
+function assertLicense(){
+ if(demoMode||!licenseInfo)return;
+ if(licenseInfo.expired)throw new Error("Masa aktif akun berakhir. Aktifkan paket Pro untuk melanjutkan.");
+}
+function renderLicense(){
+ const el=document.getElementById("licenseChip");
+ if(demoMode||!licenseInfo){el.classList.add("hidden");return;}
+ const exp=licenseInfo.plan_expires_at?new Date(licenseInfo.plan_expires_at):null;
+ const days=exp?Math.ceil((exp-Date.now())/864e5):0;
+ licenseInfo.expired=!exp||exp<=new Date();
+ let txt,bg,fg;
+ if(licenseInfo.expired){txt="⛔ Masa aktif berakhir · Aktifkan Pro";bg="#fdeceb";fg="#d94d5c";}
+ else if(licenseInfo.plan==="pro"){txt="⭐ Pro · s.d. "+fmtDate(exp);bg="#eaf8f2";fg="#15966a";}
+ else{txt="⏳ Demo · sisa "+days+" hari · Upgrade";bg="#fff4df";fg="#9b6a19";}
+ el.textContent=txt;el.style.background=bg;el.style.color=fg;el.classList.remove("hidden");
+ el.onclick=openLicenseModal;
+}
+async function afterLogin(){
+ const msg=document.getElementById("loginMessage");
+ const sel=()=>supabaseClient.from("profiles").select("tenant_id,full_name,role").eq("id",currentUser.id).maybeSingle();
+ try{
+  let {data:profile}=await sel();
+  if(!profile){
+   const m=currentUser.user_metadata||{};
+   if(m.school_name){
+    const {error}=await supabaseClient.rpc("register_demo_school",{p_school_name:m.school_name,p_full_name:m.full_name||""});
+    if(error)throw error;
+    ({data:profile}=await sel());
+   }
+  }
+  if(!profile?.tenant_id){
+   await supabaseClient.auth.signOut();currentUser=null;showLogin();
+   msg.textContent="Akun ini belum terdaftar pada sekolah. Gunakan tab \"Daftar Akun Demo\" atau hubungi admin.";return;
+  }
+  currentProfile=profile;
+  const {data:tenant}=await supabaseClient.from("tenants").select("name,plan,plan_expires_at").eq("id",profile.tenant_id).single();
+  if(tenant){document.getElementById("schoolName").textContent=tenant.name;licenseInfo=tenant;}
+ }catch(e){showLogin();msg.textContent="Gagal masuk: "+e.message;return;}
+ renderLicense();showApp();
+}
+function openLicenseModal(){
+ const exp=licenseInfo?.plan_expires_at?new Date(licenseInfo.plan_expires_at):null;
+ const isAdmin=currentProfile?.role==="school_admin";
+ const wa=CONTACT_WA?`<a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/${CONTACT_WA}?text=${encodeURIComponent("Halo, saya ingin membeli SEKAWAN Paket Pro 1 tahun untuk "+document.getElementById("schoolName").textContent)}">Beli Paket Pro via WhatsApp</a>`:"";
+ const bg=document.createElement("div");bg.className="modal-bg";
+ bg.innerHTML=`<form class="modal"><h3>Paket & Lisensi</h3>
+  <p style="font-size:12px;line-height:1.7;margin:0 0 14px">Paket saat ini: <b>${licenseInfo?.plan==="pro"?"Pro":"Demo"}</b><br>Berlaku sampai: <b>${exp?fmtDate(exp):"-"}</b>${licenseInfo?.expired?' <span class="badge off">Berakhir</span>':""}</p>
+  ${isAdmin?`<div class="field"><label>Kode Lisensi Pro</label><input name="code" placeholder="SKW-XXXX-XXXX" autocomplete="off" required></div>`:'<p style="font-size:11px;color:var(--muted)">Hanya admin sekolah yang dapat mengaktifkan lisensi.</p>'}
+  <div class="form-err"></div>
+  <div class="modal-actions">${wa}<button type="button" class="btn ghost" data-close>Tutup</button>${isAdmin?'<button class="btn" type="submit">Aktifkan</button>':""}</div></form>`;
+ document.body.appendChild(bg);
+ bg.querySelector("[data-close]").onclick=()=>bg.remove();
+ bg.addEventListener("mousedown",e=>{if(e.target===bg)bg.remove();});
+ bg.querySelector("form").onsubmit=async e=>{
+  e.preventDefault();
+  const err=e.target.querySelector(".form-err");err.textContent="";
+  const {data,error}=await supabaseClient.rpc("redeem_license",{p_code:e.target.code.value});
+  if(error){err.textContent=error.message;return;}
+  licenseInfo.plan="pro";licenseInfo.plan_expires_at=data;renderLicense();bg.remove();
+  toast("Paket Pro aktif sampai "+fmtDate(new Date(data)));
+ };
+}
+document.getElementById("tabLogin").onclick=()=>{document.getElementById("loginForm").classList.remove("hidden");document.getElementById("registerForm").classList.add("hidden");document.getElementById("tabLogin").classList.add("active");document.getElementById("tabRegister").classList.remove("active");document.getElementById("loginMessage").textContent="";document.getElementById("loginMessage").style.color="";};
+document.getElementById("tabRegister").onclick=()=>{document.getElementById("registerForm").classList.remove("hidden");document.getElementById("loginForm").classList.add("hidden");document.getElementById("tabRegister").classList.add("active");document.getElementById("tabLogin").classList.remove("active");document.getElementById("loginMessage").textContent="";document.getElementById("loginMessage").style.color="";};
+document.getElementById("registerForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const msg=document.getElementById("loginMessage");msg.textContent="";msg.style.color="";
+ if(!supabaseClient){msg.textContent="Supabase belum dikonfigurasi.";return;}
+ const btn=e.target.querySelector("[type=submit]");btn.disabled=true;
+ const {data,error}=await supabaseClient.auth.signUp({email:document.getElementById("regEmail").value,password:document.getElementById("regPass").value,options:{data:{school_name:document.getElementById("regSchool").value.trim(),full_name:document.getElementById("regName").value.trim()}}});
+ btn.disabled=false;
+ if(error){msg.textContent=error.message;return;}
+ if(data.session){currentUser=data.user;demoMode=false;await afterLogin();}
+ else{msg.style.color="#15966a";msg.textContent="Pendaftaran berhasil. Silakan cek email Anda untuk konfirmasi, lalu masuk. Akun demo aktif otomatis saat pertama kali masuk.";}
+});
+
 function showApp(){
  document.getElementById("loginScreen").classList.add("hidden");
  document.getElementById("app").classList.remove("hidden");
@@ -405,18 +500,15 @@ document.getElementById("loginForm").addEventListener("submit",async e=>{
  const {data,error}=await supabaseClient.auth.signInWithPassword({email:document.getElementById("email").value,password:document.getElementById("password").value});
  if(error){msg.textContent=error.message;return;}
  currentUser=data.user;demoMode=false;
- const {data:profile}=await supabaseClient.from("profiles").select("tenant_id,full_name").eq("id",currentUser.id).single();
- currentProfile=profile;
- if(profile?.tenant_id){const {data:tenant}=await supabaseClient.from("tenants").select("name").eq("id",profile.tenant_id).single();if(tenant)document.getElementById("schoolName").textContent=tenant.name;}
- showApp();
+ await afterLogin();
 });
 document.getElementById("logoutButton").addEventListener("click",async()=>{
  if(supabaseClient && currentUser) await supabaseClient.auth.signOut();
- currentUser=null;currentProfile=null;demoMode=!supabaseClient;showLogin();
+ currentUser=null;currentProfile=null;licenseInfo=null;demoMode=!supabaseClient;document.getElementById("licenseChip").classList.add("hidden");showLogin();
 });
 if(supabaseClient){
  supabaseClient.auth.getSession().then(async({data})=>{
-  if(data.session){currentUser=data.session.user;demoMode=false;showApp();}
+  if(data.session){currentUser=data.session.user;demoMode=false;await afterLogin();}
   else showLogin();
  });
 }else{
