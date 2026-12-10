@@ -54,6 +54,7 @@
     <div><div class="nav-label">MENU UTAMA</div><nav class="nav" id="navMain">
       <button class="active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
       <button data-page="akademik"><span class="ico">📚</span>Akademik</button>
+      <button data-page="ruang_guru"><span class="ico">👩‍🏫</span>Ruang Guru</button>
       <button data-page="kesiswaan"><span class="ico">🎓</span>Kesiswaan</button>
       <button data-page="kepegawaian"><span class="ico">👥</span>Kepegawaian</button>
       <button data-page="administrasi"><span class="ico">🗂️</span>Administrasi</button>
@@ -103,6 +104,7 @@ let demoMode = !supabaseClient;
 const pages = {
  dashboard:{title:"Dashboard",desc:"Ringkasan aktivitas dan kondisi sekolah hari ini."},
  akademik:{title:"Akademik",desc:"Kelola kurikulum, jadwal, pembelajaran, asesmen, dan rapor."},
+ ruang_guru:{title:"Ruang Guru",desc:"Pusat kerja guru untuk perangkat ajar, jurnal, jadwal, asesmen, dan pengembangan kompetensi."},
  kesiswaan:{title:"Kesiswaan",desc:"Kelola data peserta didik, kehadiran, prestasi, dan pembinaan."},
  kepegawaian:{title:"Kepegawaian",desc:"Kelola data guru, tenaga kependidikan, dan penugasan."},
  administrasi:{title:"Administrasi",desc:"Kelola persuratan, disposisi, dan arsip digital sekolah."},
@@ -117,6 +119,7 @@ const pages = {
 const demoStats = {students:428,teachers:32,classes:18,attendance:96.4};
 const moduleCards = [
  ["📚","Akademik","Kurikulum, jadwal, jurnal, asesmen dan rapor","akademik"],
+ ["👩‍🏫","Ruang Guru","Perangkat ajar, jurnal, jadwal dan kinerja guru","ruang_guru"],
  ["🎓","Kesiswaan","Data siswa, presensi, prestasi dan alumni","kesiswaan"],
  ["👥","Kepegawaian","Data guru, pegawai dan kinerja","kepegawaian"],
  ["🗂️","Administrasi","Surat masuk, surat keluar dan arsip","administrasi"],
@@ -155,6 +158,7 @@ function genericMarkup(key){
  const p=pages[key];
  const rows = {
  akademik:[["Kurikulum","Pengaturan kurikulum dan perangkat pembelajaran"],["Jadwal Pelajaran","Jadwal kelas dan guru"],["Jurnal Mengajar","Catatan kegiatan pembelajaran"],["Asesmen & Nilai","Penilaian hasil belajar"],["Rapor","Laporan hasil belajar peserta didik"]],
+ ruang_guru:[["Perangkat Ajar","CP, TP, ATP, modul ajar, dan bahan pembelajaran"],["Jurnal Mengajar","Catatan kegiatan pembelajaran harian guru"],["Jadwal Mengajar","Jadwal mengajar berdasarkan penugasan"],["Data Siswa & Kelas","Daftar siswa dan kelas yang diampu"],["Asesmen & Nilai","Input dan rekap penilaian peserta didik"],["Presensi Siswa","Pencatatan kehadiran peserta didik"],["Ekstrakurikuler","Pembinaan kegiatan ekstrakurikuler"],["Administrasi Guru","Dokumen dan arsip administrasi guru"],["Kinerja & Refleksi","Refleksi dan pengembangan kompetensi guru"],["Profil Guru","Identitas dan informasi kepegawaian guru"]],
  kesiswaan:[["Data Peserta Didik","Biodata dan riwayat siswa"],["Presensi Siswa","Kehadiran harian"],["Prestasi","Catatan prestasi siswa"],["Ekstrakurikuler","Kegiatan pengembangan minat"],["Alumni & Mutasi","Riwayat kelulusan dan perpindahan"]],
  kepegawaian:[["Data Guru","Profil dan identitas guru"],["Tenaga Kependidikan","Data pegawai sekolah"],["Presensi Pegawai","Kehadiran tenaga sekolah"],["Penugasan","Tugas tambahan dan jadwal"],["Pengembangan Kompetensi","Pelatihan dan sertifikasi"]],
  administrasi:[["Surat Masuk","Pencatatan surat diterima"],["Surat Keluar","Pembuatan dan penomoran surat"],["Disposisi","Alur tindak lanjut surat"],["Arsip Digital","Penyimpanan dokumen sekolah"]],
