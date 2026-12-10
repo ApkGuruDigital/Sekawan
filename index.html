@@ -46,6 +46,9 @@
     .import-sum{font-size:12px;line-height:1.7;margin:4px 0 8px}.err-list{max-height:140px;overflow:auto;background:#fff8f8;border:1px solid #f5d0d4;border-radius:10px;padding:10px 12px;font-size:10.5px;color:#b83a48;line-height:1.7}.modal.wide{width:min(560px,100%)}
     .plan-card{background:linear-gradient(135deg,#102747,#1b3f6e);color:#fff;border-radius:14px;padding:16px 18px;margin-bottom:14px}.plan-card b{font-size:13px}.plan-price{font-size:24px;font-weight:800;margin:4px 0 8px}.plan-price small{font-size:11px;font-weight:600;color:#a9c4e2}.plan-card ul{margin:0;padding-left:18px;font-size:11px;line-height:1.8;color:#d6e6f7}
     .qris-box{text-align:center;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}.qris-box img{width:min(260px,100%);height:auto;border-radius:8px}.steps{font-size:11px;line-height:1.8;padding-left:18px;margin:0 0 12px}
+    .avatar.has-img{background-size:cover;background-position:center;color:transparent}.avatar{cursor:pointer;flex:none}
+    .avatar-lg{width:96px;height:96px;border-radius:50%;background:#e5f2ff;color:var(--blue);display:grid;place-items:center;font-size:30px;font-weight:800;background-size:cover;background-position:center;border:3px solid #fff;box-shadow:0 4px 14px rgba(16,39,71,.15)}
+    .avatar-row{display:flex;align-items:center;gap:16px;margin-bottom:16px}.avatar-row .hint{font-size:10px;color:var(--muted);margin-top:6px}.modal input[readonly]{background:#f6f8fb;color:var(--muted)}
   </style>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%20role%3D%22img%22%20aria-label%3D%22Logo%20SEKAWAN%22%3E%3Cdefs%3E%0A%3ClinearGradient%20id%3D%22bge%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231b3f6e%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230a1b34%22/%3E%3C/linearGradient%3E%0A%3ClinearGradient%20id%3D%22gde%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FFE9A8%22/%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23F3B33D%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23C98512%22/%3E%3C/linearGradient%3E%0A%3ClinearGradient%20id%3D%22ple%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FFFFFF%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238FDDF2%22/%3E%3C/linearGradient%3E%0A%3ClinearGradient%20id%3D%22pre%22%20x1%3D%221%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23D9F3FC%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2335B6DE%22/%3E%3C/linearGradient%3E%0A%3C/defs%3E%0A%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2248%22%20fill%3D%22url%28%23bge%29%22/%3E%0A%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2244.5%22%20fill%3D%22none%22%20stroke%3D%22url%28%23gde%29%22%20stroke-width%3D%221.4%22/%3E%0A%3Cpath%20d%3D%22M49%2071%20C40%2063%2028%2060.5%2017%2062%20L17%2039%20C28%2037.500%2040%2040%2049%2048Z%22%20fill%3D%22url%28%23ple%29%22/%3E%0A%3Cpath%20d%3D%22M51%2071%20C60%2063%2072%2060.5%2083%2062%20L83%2039%20C72%2037.500%2060%2040%2051%2048Z%22%20fill%3D%22url%28%23pre%29%22/%3E%0A%3Cpath%20d%3D%22M22%2075%20Q50%2085%2078%2075%22%20fill%3D%22none%22%20stroke%3D%22url%28%23gde%29%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22/%3E%0A%3Cpath%20d%3D%22M50%2012%20L54.200%2022.300%20L64.500%2026.500%20L54.200%2030.700%20L50%2041%20L45.800%2030.700%20L35.500%2026.500%20L45.800%2022.300Z%22%20fill%3D%22url%28%23gde%29%22/%3E%3C/svg%3E">
 </head>
@@ -114,6 +117,7 @@
     </nav></div>
     <div><div class="nav-label">SISTEM</div><nav class="nav">
       <button data-page="pengaturan"><span class="ico">⚙️</span>Pengaturan</button>
+      <button id="profileButton"><span class="ico">👤</span>Profil Saya</button>
       <button id="logoutButton"><span class="ico">↪</span>Keluar</button>
     </nav></div>
     <div class="sidebar-bottom">SEKAWAN v1.0.0<br>Satu Sekolah, Satu Sistem, Satu Tujuan.</div>
@@ -186,21 +190,21 @@ function dashboardMarkup(stats){
   <div class="stat"><div class="stat-top"><small>Total Peserta Didik</small><div class="stat-icon">🎓</div></div><h2>${stats.students.toLocaleString("id-ID")}</h2><div class="hint">Data peserta didik terdaftar</div></div>
   <div class="stat"><div class="stat-top"><small>Guru & Tenaga Kependidikan</small><div class="stat-icon">👥</div></div><h2>${stats.teachers}</h2><div class="hint">Personel sekolah</div></div>
   <div class="stat"><div class="stat-top"><small>Rombongan Belajar</small><div class="stat-icon">🏫</div></div><h2>${stats.classes}</h2><div class="hint">Kelas aktif tahun ajaran ini</div></div>
-  <div class="stat"><div class="stat-top"><small>Kehadiran Hari Ini</small><div class="stat-icon">✓</div></div><h2>${stats.attendance}%</h2><div class="hint">Contoh indikator kehadiran</div></div>
+  <div class="stat"><div class="stat-top"><small>Kehadiran Hari Ini</small><div class="stat-icon">✓</div></div><h2>${stats.attendance==null?"–":stats.attendance+"%"}</h2><div class="hint">${stats.attendance==null?"Belum ada data presensi":"Contoh indikator kehadiran"}</div></div>
  </div>
  <div class="panels">
-  <div class="panel"><div class="panel-head"><h3>Aktivitas Sekolah</h3><span>Ringkasan contoh</span></div><div class="activity">
+  <div class="panel"><div class="panel-head"><h3>Aktivitas Sekolah</h3><span>${demoMode?"Ringkasan contoh":"Ringkasan"}</span></div><div class="activity">
    <div class="activity-item"><span class="dot"></span><div><b>Persiapan pembelajaran</b><small>Guru dapat mengelola jurnal dan perangkat ajar.</small></div></div>
    <div class="activity-item"><span class="dot" style="background:#15966a"></span><div><b>Pengelolaan data peserta didik</b><small>Data siswa dan rombongan belajar terpusat.</small></div></div>
    <div class="activity-item"><span class="dot" style="background:#e99a36"></span><div><b>Administrasi sekolah</b><small>Surat dan arsip digital tersedia dalam satu tempat.</small></div></div>
    <div class="activity-item"><span class="dot" style="background:#8b70d6"></span><div><b>Komunikasi warga sekolah</b><small>Pengumuman dan agenda dapat dibagikan.</small></div></div>
   </div></div>
   <div class="panel"><div class="panel-head"><h3>Akses Cepat</h3><span>Menu favorit</span></div><div class="quick">
-   <button data-go="akademik"><i>📚</i><span>Jurnal Guru</span></button><button data-go="kesiswaan"><i>🎓</i><span>Data Siswa</span></button><button data-go="administrasi"><i>🗂️</i><span>Persuratan</span></button><button data-go="keuangan"><i>💳</i><span>Keuangan</span></button><button data-go="laporan"><i>📊</i><span>Laporan</span></button><button data-go="pengaturan"><i>⚙️</i><span>Pengaturan</span></button>
+   <button data-go="akademik"><i>📚</i><span>Jurnal Guru</span></button><button data-students="1"><i>🎓</i><span>Data Siswa</span></button><button data-go="administrasi"><i>🗂️</i><span>Persuratan</span></button><button data-go="keuangan"><i>💳</i><span>Keuangan</span></button><button data-go="laporan"><i>📊</i><span>Laporan</span></button><button data-go="pengaturan"><i>⚙️</i><span>Pengaturan</span></button>
   </div></div>
  </div>
  <div style="margin-top:23px"><div class="panel-head"><h3>Semua Modul SEKAWAN</h3><span>10 modul utama</span></div><div class="module-grid">${moduleCards.map(m=>`<button class="module" data-go="${m[3]}"><span class="micon">${m[0]}</span><b>${m[1]}</b><small>${m[2]}</small></button>`).join("")}</div></div>
- <div class="notice"><b>Informasi mode demo:</b> Angka dan aktivitas yang tampil merupakan data contoh. Hubungkan proyek Supabase dan siapkan tabel sesuai file schema.sql untuk mulai menggunakan data sekolah sesungguhnya.</div>`;
+ ${demoMode?`<div class="notice"><b>Informasi mode demo:</b> Angka dan aktivitas yang tampil merupakan data contoh. Hubungkan proyek Supabase dan siapkan tabel sesuai file schema.sql untuk mulai menggunakan data sekolah sesungguhnya.</div>`:""}`;
 }
 
 function genericMarkup(key){
@@ -228,7 +232,7 @@ async function getStats(){
  if(!supabaseClient || demoMode) return demoStats;
  try{
   const {data:profile} = await supabaseClient.from("profiles").select("tenant_id,full_name").eq("id",currentUser.id).single();
-  if(profile) currentProfile=profile;
+  if(profile) currentProfile={...currentProfile,...profile};
   if(!profile?.tenant_id) return demoStats;
   const tid=profile.tenant_id;
   const [s,t,c] = await Promise.all([
@@ -236,7 +240,7 @@ async function getStats(){
    supabaseClient.from("teachers").select("*",{count:"exact",head:true}).eq("tenant_id",tid),
    supabaseClient.from("classes").select("*",{count:"exact",head:true}).eq("tenant_id",tid)
   ]);
-  return {students:s.count||0,teachers:t.count||0,classes:c.count||0,attendance:demoStats.attendance};
+  return {students:s.count||0,teachers:t.count||0,classes:c.count||0,attendance:null};
  }catch(e){console.warn(e);return demoStats;}
 }
 
@@ -247,6 +251,7 @@ async function renderPage(key){
  const content=document.getElementById("pageContent");
  if(key==="dashboard"){const stats=await getStats();content.innerHTML=dashboardMarkup(stats);document.getElementById("todayDate").textContent=new Intl.DateTimeFormat("id-ID",{dateStyle:"full"}).format(new Date());}
  else content.innerHTML=genericMarkup(key);
+ content.querySelectorAll("[data-students]").forEach(b=>b.addEventListener("click",()=>openStudentModule("dashboard")));
  content.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>renderPage(b.dataset.go)));
  const search=document.getElementById("moduleSearch");
  if(search) search.addEventListener("input",()=>content.querySelectorAll(".module-row").forEach(el=>el.classList.toggle("hidden",!el.dataset.name.includes(search.value.toLowerCase()))));
@@ -278,7 +283,7 @@ const orderCol={students:"full_name",classes:"name"};
 async function getTenantId(){
  if(!currentProfile?.tenant_id){
   const {data}=await supabaseClient.from("profiles").select("tenant_id,full_name").eq("id",currentUser.id).single();
-  currentProfile=data;
+  currentProfile={...currentProfile,...data};
  }
  return currentProfile?.tenant_id||null;
 }
@@ -441,7 +446,11 @@ function renderLicense(){
 }
 async function afterLogin(){
  const msg=document.getElementById("loginMessage");
- const sel=()=>supabaseClient.from("profiles").select("tenant_id,full_name,role").eq("id",currentUser.id).maybeSingle();
+ const sel=async()=>{
+  let r=await supabaseClient.from("profiles").select("tenant_id,full_name,role,avatar_data").eq("id",currentUser.id).maybeSingle();
+  if(r.error)r=await supabaseClient.from("profiles").select("tenant_id,full_name,role").eq("id",currentUser.id).maybeSingle();
+  return r;
+ };
  try{
   let {data:profile}=await sel();
   if(!profile){
@@ -636,13 +645,83 @@ function openImport(key,onDone){
  };
 }
 
+
+/* ==========================================================
+   PROFIL SAYA & FOTO PROFIL
+   Foto dikecilkan otomatis (256x256, JPEG) lalu disimpan di kolom profiles.avatar_data
+   ========================================================== */
+const ROLE_LABEL={platform_admin:"Admin Platform",school_admin:"Admin Sekolah",principal:"Kepala Sekolah",teacher:"Guru",homeroom_teacher:"Wali Kelas",operator:"Operator",treasurer:"Bendahara",student:"Siswa",parent:"Orang Tua",staff:"Tenaga Kependidikan"};
+function userInitials(){
+ const nm=(currentProfile?.full_name||"").trim(),w=nm.split(/\s+/).filter(Boolean);
+ return (w.length>1?w[0][0]+w[1][0]:(nm||currentUser?.email||"AD").slice(0,2)).toUpperCase();
+}
+function renderAvatar(){
+ const el=document.getElementById("userAvatar");
+ el.title="Profil Saya";el.onclick=openProfile;
+ if(currentProfile?.avatar_data){el.style.backgroundImage="url("+currentProfile.avatar_data+")";el.classList.add("has-img");el.textContent="";}
+ else{el.style.backgroundImage="";el.classList.remove("has-img");el.textContent=currentUser?userInitials():"AD";}
+}
+function resizeImage(file){
+ return new Promise((res,rej)=>{
+  if(!file.type.startsWith("image/"))return rej(new Error("File harus berupa gambar (JPG/PNG)."));
+  if(file.size>10*1024*1024)return rej(new Error("Ukuran foto maksimal 10 MB."));
+  const img=new Image(),url=URL.createObjectURL(file);
+  img.onload=()=>{
+   const n=256,c=document.createElement("canvas");c.width=c.height=n;
+   const side=Math.min(img.width,img.height),sx=(img.width-side)/2,sy=(img.height-side)/2;
+   const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,n,n);g.drawImage(img,sx,sy,side,side,0,0,n,n);
+   URL.revokeObjectURL(url);res(c.toDataURL("image/jpeg",0.85));
+  };
+  img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error("Foto tidak dapat dibaca. Coba file lain."));};
+  img.src=url;
+ });
+}
+function openProfile(){
+ if(demoMode||!currentUser){toast("Masuk dengan akun Anda untuk mengubah profil");return;}
+ let photo=currentProfile?.avatar_data||null;
+ const bg=document.createElement("div");bg.className="modal-bg";
+ bg.innerHTML=`<form class="modal"><h3>Profil Saya</h3>
+  <div class="avatar-row"><div class="avatar-lg" id="pfPreview"></div><div>
+   <button type="button" class="btn ghost sm" id="pfPick">📷 Ganti Foto</button> <button type="button" class="btn ghost sm" id="pfDel">Hapus Foto</button>
+   <div class="hint">JPG atau PNG. Foto otomatis dipotong persegi.</div><input type="file" id="pfFile" accept="image/*" class="hidden"></div></div>
+  <div class="field"><label>Nama Lengkap *</label><input name="full_name" required value="${esc(currentProfile?.full_name||"")}"></div>
+  <div class="field"><label>Email</label><input readonly value="${esc(currentUser.email)}"></div>
+  <div class="two"><div class="field"><label>Peran</label><input readonly value="${esc(ROLE_LABEL[currentProfile?.role]||"-")}"></div>
+  <div class="field"><label>Sekolah</label><input readonly value="${esc(document.getElementById("schoolName").textContent)}"></div></div>
+  <div class="form-err"></div>
+  <div class="modal-actions"><button type="button" class="btn ghost" data-close>Batal</button><button class="btn" type="submit">Simpan</button></div></form>`;
+ document.body.appendChild(bg);
+ const $=q=>bg.querySelector(q),err=$(".form-err");
+ const paint=()=>{const pv=$("#pfPreview");pv.style.backgroundImage=photo?"url("+photo+")":"";pv.textContent=photo?"":userInitials();};
+ paint();
+ $("[data-close]").onclick=()=>bg.remove();
+ bg.addEventListener("mousedown",e=>{if(e.target===bg)bg.remove();});
+ $("#pfPick").onclick=()=>$("#pfFile").click();
+ $("#pfDel").onclick=()=>{photo=null;paint();};
+ $("#pfFile").onchange=async e=>{
+  err.textContent="";
+  try{photo=await resizeImage(e.target.files[0]);paint();}catch(ex){err.textContent=ex.message;}
+ };
+ $("form").onsubmit=async e=>{
+  e.preventDefault();err.textContent="";
+  const btn=$("[type=submit]");btn.disabled=true;btn.textContent="Menyimpan...";
+  const {data,error}=await supabaseClient.from("profiles").update({full_name:e.target.full_name.value.trim(),avatar_data:photo}).eq("id",currentUser.id).select("tenant_id,full_name,role,avatar_data").single();
+  if(error){
+   err.textContent=/avatar_data/.test(error.message)?"Kolom foto belum tersedia. Jalankan supabase_migration_03_foto_profil.sql di Supabase SQL Editor.":error.message;
+   btn.disabled=false;btn.textContent="Simpan";return;
+  }
+  currentProfile={...currentProfile,...data};renderAvatar();bg.remove();toast("Profil berhasil disimpan");
+ };
+}
+document.getElementById("profileButton").addEventListener("click",()=>{document.getElementById("sidebar").classList.remove("open");openProfile();});
+
 function showApp(){
  document.getElementById("loginScreen").classList.add("hidden");
  document.getElementById("app").classList.remove("hidden");
  document.getElementById("connectionStatus").textContent=demoMode?"● Mode Demo":"● Terhubung";
  document.getElementById("connectionStatus").style.background=demoMode?"#fff4df":"#eaf8f2";
  document.getElementById("connectionStatus").style.color=demoMode?"#9b6a19":"#15966a";
- if(currentUser){const initials=(currentProfile?.full_name||currentUser.email||"AD").slice(0,2).toUpperCase();document.getElementById("userAvatar").textContent=initials;}
+ renderAvatar();
  renderPage("dashboard");
 }
 function showLogin(){document.getElementById("app").classList.add("hidden");document.getElementById("loginScreen").classList.remove("hidden");}
