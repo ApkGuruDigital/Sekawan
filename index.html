@@ -258,7 +258,7 @@ async function renderPage(key){
  if(!canPage(key)){toast("Menu ini tidak tersedia untuk peran Anda.");key="dashboard";}
  const p=pages[key]||pages.dashboard;
  document.getElementById("breadcrumb").textContent=p.title;
- document.querySelectorAll("#navMain button").forEach(b=>b.classList.toggle("active",b.dataset.page===key));
+ document.querySelectorAll(".sidebar button[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===key));
  const content=document.getElementById("pageContent");
  if(key==="dashboard"){const stats=await getStats();content.innerHTML=dashboardMarkup(stats);document.getElementById("todayDate").textContent=new Intl.DateTimeFormat("id-ID",{dateStyle:"full"}).format(new Date());}
  else content.innerHTML=genericMarkup(key);
@@ -1207,7 +1207,7 @@ function showApp(){
 }
 function showLogin(){document.getElementById("app").classList.add("hidden");document.getElementById("loginScreen").classList.remove("hidden");}
 
-document.querySelectorAll("#navMain button[data-page]").forEach(b=>b.addEventListener("click",()=>renderPage(b.dataset.page)));
+document.querySelectorAll(".sidebar button[data-page]").forEach(b=>b.addEventListener("click",()=>renderPage(b.dataset.page)));
 document.getElementById("mobileMenu").addEventListener("click",()=>document.getElementById("sidebar").classList.toggle("open"));
 document.getElementById("demoButton").addEventListener("click",()=>{demoMode=true;currentUser=null;showApp();});
 document.getElementById("loginForm").addEventListener("submit",async e=>{
