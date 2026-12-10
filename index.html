@@ -70,6 +70,8 @@
     .ak-chip{float:right;font-size:10px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);margin-left:8px}.ak-chip.g{border-color:var(--green);color:var(--green)}.ak-chip.y{border-color:#b7791f;color:#b7791f}
     .ak-row{display:flex;gap:8px;align-items:center;margin-top:8px}.ak-acts{display:flex;gap:5px;flex-wrap:wrap}
     .logo-prev{width:120px;height:120px;object-fit:contain;border:1px solid var(--line);border-radius:16px;background:#fff;padding:6px}
+    .pro-badge{margin-left:auto;flex:none;font-size:10px;font-weight:800;color:#3b2600;background:linear-gradient(135deg,#ffe9a8,#f3b33d 55%,#c98512);padding:3px 8px;border-radius:99px;box-shadow:0 0 0 1px #ffe9a8 inset}
+    .pro-badge.hidden{display:none}
 </style>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%20role%3D%22img%22%20aria-label%3D%22Logo%20SEKAWAN%22%3E%3Cdefs%3E%0A%3ClinearGradient%20id%3D%22bge%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231b3f6e%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230a1b34%22/%3E%3C/linearGradient%3E%0A%3ClinearGradient%20id%3D%22gde%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FFE9A8%22/%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23F3B33D%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23C98512%22/%3E%3C/linearGradient%3E%0A%3ClinearGradient%20id%3D%22ple%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FFFFFF%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238FDDF2%22/%3E%3C/linearGradient%3E%0A%3ClinearGradient%20id%3D%22pre%22%20x1%3D%221%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23D9F3FC%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2335B6DE%22/%3E%3C/linearGradient%3E%0A%3C/defs%3E%0A%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2248%22%20fill%3D%22url%28%23bge%29%22/%3E%0A%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2244.5%22%20fill%3D%22none%22%20stroke%3D%22url%28%23gde%29%22%20stroke-width%3D%221.4%22/%3E%0A%3Cpath%20d%3D%22M49%2071%20C40%2063%2028%2060.5%2017%2062%20L17%2039%20C28%2037.500%2040%2040%2049%2048Z%22%20fill%3D%22url%28%23ple%29%22/%3E%0A%3Cpath%20d%3D%22M51%2071%20C60%2063%2072%2060.5%2083%2062%20L83%2039%20C72%2037.500%2060%2040%2051%2048Z%22%20fill%3D%22url%28%23pre%29%22/%3E%0A%3Cpath%20d%3D%22M22%2075%20Q50%2085%2078%2075%22%20fill%3D%22none%22%20stroke%3D%22url%28%23gde%29%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22/%3E%0A%3Cpath%20d%3D%22M50%2012%20L54.200%2022.300%20L64.500%2026.500%20L54.200%2030.700%20L50%2041%20L45.800%2030.700%20L35.500%2026.500%20L45.800%2022.300Z%22%20fill%3D%22url%28%23gde%29%22/%3E%3C/svg%3E">
 </head>
@@ -101,7 +103,7 @@
       <div class="field"><label>Email</label><input id="regEmail" type="email" placeholder="nama@sekolah.sch.id" required></div>
       <div class="field"><label>Password (min. 8 karakter)</label><input id="regPass" type="password" minlength="8" required></div>
       <button class="btn" type="submit">Daftar &amp; Coba Gratis 7 Hari</button>
-      <div class="demo-note" style="margin-top:12px">Akun demo: aktif 7 hari, maksimal 30 siswa, 5 kelas, dan 5 guru. Upgrade ke <b>Paket Premium 1 tahun</b> kapan saja tanpa kehilangan data.</div>
+      <div class="demo-note" style="margin-top:12px">Akun demo: aktif 7 hari, maksimal 30 siswa, 5 kelas, dan 5 guru. Upgrade ke <b>Paket Pro 1 tahun</b> kapan saja tanpa kehilangan data.</div>
     </form>
     <div id="loginMessage" class="message"></div>
     <button id="demoButton" class="btn secondary" style="width:100%;margin-top:10px">Lihat Contoh Tampilan (tanpa daftar)</button>
@@ -122,7 +124,7 @@
 <path d="M51 71 C60 63 72 60.5 83 62 L83 39 C72 37.500 60 40 51 48Z" fill="url(#pre2)"/>
 <path d="M22 75 Q50 85 78 75" fill="none" stroke="url(#gde2)" stroke-width="2.2" stroke-linecap="round"/>
 <path d="M50 12 L54.200 22.300 L64.500 26.500 L54.200 30.700 L50 41 L45.800 30.700 L35.500 26.500 L45.800 22.300Z" fill="url(#gde2)"/></svg></div><div><div class="brand-name">SEKAWAN</div><div class="brand-sub">SMART SCHOOL ECOSYSTEM</div></div></div>
-    <div class="school-chip"><small>LEMBAGA AKTIF</small><div style="display:flex;align-items:center;gap:9px"><img id="schoolLogo" class="hidden" alt="" style="width:34px;height:34px;border-radius:8px;object-fit:contain;background:#fff;padding:2px"><strong id="schoolName">Sekolah Demo Indonesia</strong></div></div>
+    <div class="school-chip"><small>LEMBAGA AKTIF</small><div style="display:flex;align-items:center;gap:9px"><img id="schoolLogo" class="hidden" alt="" style="width:34px;height:34px;border-radius:8px;object-fit:contain;background:#fff;padding:2px"><strong id="schoolName">Sekolah Demo Indonesia</strong><span id="proBadge" class="pro-badge hidden" title="Akun Pro">★ PRO</span></div></div>
     <div><div class="nav-label">MENU UTAMA</div><nav class="nav" id="navMain">
       <button class="active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
       <button data-page="akademik"><span class="ico">📚</span>Akademik</button>
@@ -476,17 +478,18 @@ let licenseInfo=null;
 const fmtDate=d=>new Intl.DateTimeFormat("id-ID",{dateStyle:"long"}).format(d);
 function assertLicense(){
  if(demoMode||!licenseInfo)return;
- if(licenseInfo.expired)throw new Error("Masa aktif akun berakhir. Aktifkan paket Premium untuk melanjutkan.");
+ if(licenseInfo.expired)throw new Error("Masa aktif akun berakhir. Aktifkan paket Pro untuk melanjutkan.");
 }
 function renderLicense(){
  const el=document.getElementById("licenseChip");
+ document.getElementById("proBadge").classList.toggle("hidden",demoMode||licenseInfo?.plan!=="pro"||!(new Date(licenseInfo.plan_expires_at)>new Date()));
  if(demoMode||!licenseInfo){el.classList.add("hidden");return;}
  const exp=licenseInfo.plan_expires_at?new Date(licenseInfo.plan_expires_at):null;
  const days=exp?Math.ceil((exp-Date.now())/864e5):0;
  licenseInfo.expired=!exp||exp<=new Date();
  let txt,bg,fg;
- if(licenseInfo.expired){txt="⛔ Masa aktif berakhir · Aktifkan Premium";bg="#fdeceb";fg="#d94d5c";}
- else if(licenseInfo.plan==="pro"){txt="⭐ Premium · s.d. "+fmtDate(exp);bg="#eaf8f2";fg="#15966a";}
+ if(licenseInfo.expired){txt="⛔ Masa aktif berakhir · Aktifkan Pro";bg="#fdeceb";fg="#d94d5c";}
+ else if(licenseInfo.plan==="pro"){txt="⭐ Pro · s.d. "+fmtDate(exp);bg="#eaf8f2";fg="#15966a";}
  else{txt="⏳ Demo · sisa "+days+" hari · Upgrade";bg="#fff4df";fg="#9b6a19";}
  el.textContent=txt;el.style.background=bg;el.style.color=fg;el.classList.remove("hidden");
  el.onclick=openLicenseModal;
@@ -522,15 +525,15 @@ function openLicenseModal(){
  const exp=licenseInfo?.plan_expires_at?new Date(licenseInfo.plan_expires_at):null;
  const isAdmin=currentProfile?.role==="school_admin";
  const school=document.getElementById("schoolName").textContent;
- const wa=CONTACT_WA?`<a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/${CONTACT_WA}?text=${encodeURIComponent("Halo, saya sudah membayar SEKAWAN Paket Premium "+PRICE_TEXT+" untuk "+school)}">Hubungi via WhatsApp</a>`:"";
+ const wa=CONTACT_WA?`<a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/${CONTACT_WA}?text=${encodeURIComponent("Halo, saya sudah membayar SEKAWAN Paket Pro "+PRICE_TEXT+" untuk "+school)}">Hubungi via WhatsApp</a>`:"";
  const bg=document.createElement("div");bg.className="modal-bg";
  bg.innerHTML=`<form class="modal wide"><h3>Paket & Lisensi</h3>
-  <p style="font-size:12px;line-height:1.7;margin:0 0 14px">Paket saat ini: <b>${licenseInfo?.plan==="pro"?"Premium":"Demo"}</b><br>Berlaku sampai: <b>${exp?fmtDate(exp):"-"}</b>${licenseInfo?.expired?' <span class="badge off">Berakhir</span>':""}</p>
-  <div class="plan-card"><b>⭐ Paket Premium</b><div class="plan-price">${PRICE_TEXT} <small>/ 1 tahun</small></div><ul><li>Tanpa batas jumlah siswa, kelas, dan guru</li><li>Seluruh data demo Anda tetap terbawa</li><li>Perpanjangan ditambahkan di atas sisa masa aktif</li></ul></div>
-  <ol class="steps"><li>Scan QRIS di bawah, masukkan nominal <b>${PRICE_TEXT}</b>, lalu bayar.</li><li>Klik <b>Saya Sudah Membayar</b> dan isi konfirmasi.</li><li>Kode lisensi dikirim ke WhatsApp Anda setelah pembayaran kami verifikasi.</li><li>Masukkan kode di kolom bawah untuk mengaktifkan Premium.</li></ol>
+  <p style="font-size:12px;line-height:1.7;margin:0 0 14px">Paket saat ini: <b>${licenseInfo?.plan==="pro"?"Pro":"Demo"}</b><br>Berlaku sampai: <b>${exp?fmtDate(exp):"-"}</b>${licenseInfo?.expired?' <span class="badge off">Berakhir</span>':""}</p>
+  <div class="plan-card"><b>⭐ Paket Pro</b><div class="plan-price">${PRICE_TEXT} <small>/ 1 tahun</small></div><ul><li>Tanpa batas jumlah siswa, kelas, dan guru</li><li>Seluruh data demo Anda tetap terbawa</li><li>Perpanjangan ditambahkan di atas sisa masa aktif</li></ul></div>
+  <ol class="steps"><li>Scan QRIS di bawah, masukkan nominal <b>${PRICE_TEXT}</b>, lalu bayar.</li><li>Klik <b>Saya Sudah Membayar</b> dan isi konfirmasi.</li><li>Kode lisensi dikirim ke WhatsApp Anda setelah pembayaran kami verifikasi.</li><li>Masukkan kode di kolom bawah untuk mengaktifkan Pro.</li></ol>
   <div class="qris-box"><img src="${QRIS_IMG}" alt="QRIS pembayaran SEKAWAN - Sahwahita Edukasi"><div style="font-size:10px;color:var(--muted);margin-top:6px">a.n. SAHWAHITA, EDUKASI · bisa dibayar dengan semua bank dan e-wallet</div><a class="btn ghost sm" style="display:inline-block;margin-top:8px;text-decoration:none" href="${QRIS_IMG}" download="QRIS-SEKAWAN.jpeg">⬇ Simpan QRIS</a></div>
   ${isAdmin?`<button type="button" class="btn" id="payDone" style="width:100%;margin-bottom:14px">Saya Sudah Membayar</button>
-  <div class="field"><label>Kode Lisensi Premium</label><input name="code" placeholder="SKW-XXXX-XXXX" autocomplete="off"></div>`:'<p style="font-size:11px;color:var(--muted)">Hanya admin sekolah yang dapat membayar dan mengaktifkan lisensi.</p>'}
+  <div class="field"><label>Kode Lisensi Pro</label><input name="code" placeholder="SKW-XXXX-XXXX" autocomplete="off"></div>`:'<p style="font-size:11px;color:var(--muted)">Hanya admin sekolah yang dapat membayar dan mengaktifkan lisensi.</p>'}
   <div class="form-err"></div>
   <div class="modal-actions">${wa}<button type="button" class="btn ghost" data-close>Tutup</button>${isAdmin?'<button class="btn" type="submit">Aktifkan Kode</button>':""}</div></form>`;
  document.body.appendChild(bg);
@@ -545,7 +548,7 @@ function openLicenseModal(){
   const {data,error}=await supabaseClient.rpc("redeem_license",{p_code:code});
   if(error){err.textContent=error.message;return;}
   licenseInfo.plan="pro";licenseInfo.plan_expires_at=data;renderLicense();bg.remove();
-  toast("Paket Premium aktif sampai "+fmtDate(new Date(data)));
+  toast("Paket Pro aktif sampai "+fmtDate(new Date(data)));
  };
 }
 function openPaymentConfirm(){
