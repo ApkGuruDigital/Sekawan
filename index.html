@@ -558,6 +558,7 @@ function openPaymentConfirm(){
   <div class="field"><label>Nomor WhatsApp (untuk menerima kode) *</label><input name="whatsapp" inputmode="tel" placeholder="08xxxxxxxxxx" required></div>
   <div class="field"><label>Waktu Pembayaran *</label><input type="datetime-local" name="paid_at" required></div>
   <div class="field"><label>Catatan (bank/e-wallet yang dipakai)</label><input name="note"></div>
+  <div class="field"><label>Bukti Transfer (JPG/PNG, maks. 5 MB) *</label><input type="file" name="bukti" accept="image/jpeg,image/png,image/webp" required></div>
   <div class="form-err"></div><div class="modal-actions"><button type="button" class="btn ghost" data-close>Batal</button><button class="btn" type="submit">Kirim Konfirmasi</button></div></form>`;
  document.body.appendChild(bg);
  bg.querySelector("[data-close]").onclick=()=>bg.remove();
@@ -567,9 +568,17 @@ function openPaymentConfirm(){
   const btn=f.querySelector("[type=submit]");btn.disabled=true;
   try{
    const tenant=await getTenantId();
-   const {error}=await supabaseClient.from("payment_requests").insert({tenant_id:tenant,payer_name:f.payer_name.value.trim(),whatsapp:f.whatsapp.value.trim(),paid_at:new Date(f.paid_at.value).toISOString(),amount:1000000,note:f.note.value.trim()||null});
+   const file=f.bukti.files[0];
+   if(!["image/jpeg","image/png","image/webp"].includes(file?.type)||file.size>5*1024*1024)throw new Error("Pilih gambar JPG/PNG maksimal 5 MB.");
+   const path=tenant+"/"+crypto.randomUUID()+"."+file.type.split("/")[1];
+   const up=await supabaseClient.storage.from("bukti-tf").upload(path,file,{contentType:file.type});
+   if(up.error)throw new Error("Bukti gagal diunggah: "+up.error.message);
+   const bukti=supabaseClient.storage.from("bukti-tf").getPublicUrl(path).data.publicUrl;
+   const {error}=await supabaseClient.from("payment_requests").insert({tenant_id:tenant,payer_name:f.payer_name.value.trim(),whatsapp:f.whatsapp.value.trim(),paid_at:new Date(f.paid_at.value).toISOString(),amount:1000000,note:[f.note.value.trim(),"Bukti: "+bukti].filter(Boolean).join(" | ")});
    if(error)throw error;
-   bg.remove();toast("Konfirmasi terkirim. Kode lisensi akan dikirim ke WhatsApp Anda setelah diverifikasi.");
+   const text=["Halo Admin SEKAWAN, ada pembelian Paket Pro.","Sekolah: "+document.getElementById("schoolName").textContent,"Nama pengirim: "+f.payer_name.value.trim(),"WA saya: "+f.whatsapp.value.trim(),"Waktu bayar: "+f.paid_at.value.replace("T"," "),"Bukti transfer: "+bukti].join("\n");
+   f.innerHTML=`<h3>Konfirmasi tersimpan</h3><p style="font-size:12px;line-height:1.7">Satu langkah lagi: kirim pemberitahuan ke admin agar kode Pro segera diproses.</p><div class="modal-actions"><button type="button" class="btn ghost" data-close>Tutup</button><a class="btn" target="_blank" rel="noopener" href="https://wa.me/${CONTACT_WA}?text=${encodeURIComponent(text)}">Kirim ke WhatsApp Admin</a></div>`;
+   f.querySelector("[data-close]").onclick=()=>bg.remove();
   }catch(ex){err.textContent=ex.message;btn.disabled=false;}
  };
 }
