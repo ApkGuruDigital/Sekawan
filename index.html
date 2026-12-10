@@ -49,6 +49,13 @@
     .avatar.has-img{background-size:cover;background-position:center;color:transparent}.avatar{cursor:pointer;flex:none}
     .avatar-lg{width:96px;height:96px;border-radius:50%;background:#e5f2ff;color:var(--blue);display:grid;place-items:center;font-size:30px;font-weight:800;background-size:cover;background-position:center;border:3px solid #fff;box-shadow:0 4px 14px rgba(16,39,71,.15)}
     .avatar-row{display:flex;align-items:center;gap:16px;margin-bottom:16px}.avatar-row .hint{font-size:10px;color:var(--muted);margin-top:6px}.modal input[readonly]{background:#f6f8fb;color:var(--muted)}
+    .seg{display:flex;gap:4px}.seg button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 11px;font-size:10px;font-weight:700;cursor:pointer;color:var(--muted)}
+    .seg button.on-present{background:#eaf8f2;color:var(--green);border-color:#9fd9c2}.seg button.on-sick{background:#fff4df;color:#9b6a19;border-color:#f0d29a}.seg button.on-permission{background:#e8f3ff;color:var(--blue);border-color:#a9d1f3}.seg button.on-absent{background:#fdeceb;color:var(--red);border-color:#f3b6bb}
+    .at-filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.at-filters select,.at-filters input{border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:11px;background:#fff;outline:none}.at-note{width:100%;min-width:120px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:10.5px;outline:none}
+    .at-sum{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;margin:14px 0}.at-sum b{font-size:13px}
+    .modal textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:12px;outline:none;resize:vertical}.modal textarea:focus{border-color:var(--blue)}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+    .kas-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}.kas-sum div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;font-size:11px;color:var(--muted)}.kas-sum b{display:block;font-size:17px;color:var(--ink);margin-top:4px}
+    @media(max-width:600px){.form-grid{grid-template-columns:1fr}.kas-sum{grid-template-columns:1fr}}
   </style>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%20role%3D%22img%22%20aria-label%3D%22Logo%20SEKAWAN%22%3E%3Cdefs%3E%0A%3ClinearGradient%20id%3D%22bge%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231b3f6e%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230a1b34%22/%3E%3C/linearGradient%3E%0A%3ClinearGradient%20id%3D%22gde%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FFE9A8%22/%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23F3B33D%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23C98512%22/%3E%3C/linearGradient%3E%0A%3ClinearGradient%20id%3D%22ple%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FFFFFF%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238FDDF2%22/%3E%3C/linearGradient%3E%0A%3ClinearGradient%20id%3D%22pre%22%20x1%3D%221%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23D9F3FC%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2335B6DE%22/%3E%3C/linearGradient%3E%0A%3C/defs%3E%0A%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2248%22%20fill%3D%22url%28%23bge%29%22/%3E%0A%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2244.5%22%20fill%3D%22none%22%20stroke%3D%22url%28%23gde%29%22%20stroke-width%3D%221.4%22/%3E%0A%3Cpath%20d%3D%22M49%2071%20C40%2063%2028%2060.5%2017%2062%20L17%2039%20C28%2037.500%2040%2040%2049%2048Z%22%20fill%3D%22url%28%23ple%29%22/%3E%0A%3Cpath%20d%3D%22M51%2071%20C60%2063%2072%2060.5%2083%2062%20L83%2039%20C72%2037.500%2060%2040%2051%2048Z%22%20fill%3D%22url%28%23pre%29%22/%3E%0A%3Cpath%20d%3D%22M22%2075%20Q50%2085%2078%2075%22%20fill%3D%22none%22%20stroke%3D%22url%28%23gde%29%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22/%3E%0A%3Cpath%20d%3D%22M50%2012%20L54.200%2022.300%20L64.500%2026.500%20L54.200%2030.700%20L50%2041%20L45.800%2030.700%20L35.500%2026.500%20L45.800%2022.300Z%22%20fill%3D%22url%28%23gde%29%22/%3E%3C/svg%3E">
 </head>
@@ -190,7 +197,7 @@ function dashboardMarkup(stats){
   <div class="stat"><div class="stat-top"><small>Total Peserta Didik</small><div class="stat-icon">🎓</div></div><h2>${stats.students.toLocaleString("id-ID")}</h2><div class="hint">Data peserta didik terdaftar</div></div>
   <div class="stat"><div class="stat-top"><small>Guru & Tenaga Kependidikan</small><div class="stat-icon">👥</div></div><h2>${stats.teachers}</h2><div class="hint">Personel sekolah</div></div>
   <div class="stat"><div class="stat-top"><small>Rombongan Belajar</small><div class="stat-icon">🏫</div></div><h2>${stats.classes}</h2><div class="hint">Kelas aktif tahun ajaran ini</div></div>
-  <div class="stat"><div class="stat-top"><small>Kehadiran Hari Ini</small><div class="stat-icon">✓</div></div><h2>${stats.attendance==null?"–":stats.attendance+"%"}</h2><div class="hint">${stats.attendance==null?"Belum ada data presensi":"Contoh indikator kehadiran"}</div></div>
+  <div class="stat"><div class="stat-top"><small>Kehadiran Hari Ini</small><div class="stat-icon">✓</div></div><h2>${stats.attendance==null?"–":stats.attendance+"%"}</h2><div class="hint">${stats.attendance==null?"Belum ada presensi hari ini":(demoMode?"Contoh indikator kehadiran":"Dari data presensi hari ini")}</div></div>
  </div>
  <div class="panels">
   <div class="panel"><div class="panel-head"><h3>Aktivitas Sekolah</h3><span>${demoMode?"Ringkasan contoh":"Ringkasan"}</span></div><div class="activity">
@@ -225,7 +232,7 @@ function genericMarkup(key){
  return `<div class="welcome"><div><div class="eyebrow">MODUL SEKAWAN</div><h1>${p.title}</h1><p>${p.desc}</p></div><div class="datebox">SEKAWAN v1.0.0</div></div>
  <div class="toolbar"><input class="search" id="moduleSearch" placeholder="Cari menu ${p.title.toLowerCase()}..."><button class="btn" id="moduleAction">+ Tambah Data</button></div>
  <div class="module-grid" id="moduleItems">${rows.map((r,i)=>`<button class="module module-row" data-name="${r[0].toLowerCase()}"><span class="micon">${["📁","📋","📝","📊","📌"][i%5]}</span><b>${r[0]}</b><small>${r[1]}</small></button>`).join("")}</div>
- <div class="notice">Modul <b>${p.title}</b> sudah disiapkan pada kerangka antarmuka. Formulir, tabel transaksi, validasi, dan penyimpanan data akan diaktifkan setelah skema database serta alur kerja modul diselesaikan.</div>`;
+ ${MENU_MAP[key]?`<div class="notice" style="background:#eef6ff;border-color:#cfe3f7;color:#285a86">Klik salah satu menu untuk mengelola datanya. Menu data dilengkapi <b>Unduh Template</b> dan <b>Impor Data</b>; menu laporan dapat diunduh dalam format CSV.</div>`:`<div class="notice">Menu <b>${p.title}</b> masih dalam tahap penyiapan.</div>`}`;
 }
 
 async function getStats(){
@@ -240,7 +247,10 @@ async function getStats(){
    supabaseClient.from("teachers").select("*",{count:"exact",head:true}).eq("tenant_id",tid),
    supabaseClient.from("classes").select("*",{count:"exact",head:true}).eq("tenant_id",tid)
   ]);
-  return {students:s.count||0,teachers:t.count||0,classes:c.count||0,attendance:null};
+  let att=null;
+  try{const {data:ar}=await supabaseClient.from("attendance").select("status").eq("tenant_id",tid).eq("attendance_date",ymd(new Date())).limit(5000);
+   if(ar?.length)att=Math.round(ar.filter(r=>r.status==="present").length/ar.length*1000)/10;}catch(e){}
+  return {students:s.count||0,teachers:t.count||0,classes:c.count||0,attendance:att};
  }catch(e){console.warn(e);return demoStats;}
 }
 
@@ -257,12 +267,14 @@ async function renderPage(key){
  if(search) search.addEventListener("input",()=>content.querySelectorAll(".module-row").forEach(el=>el.classList.toggle("hidden",!el.dataset.name.includes(search.value.toLowerCase()))));
  content.querySelectorAll(".module-row").forEach(el=>el.addEventListener("click",()=>{
    if(["data siswa & kelas","data peserta didik"].includes(el.dataset.name)){openStudentModule(key);return;}
+   if(el.dataset.name==="presensi siswa"){openAttendanceModule(key);return;}
+   {const mk=MENU_MAP[key]?.[el.dataset.name];if(mk){mk.startsWith("@")?openSpecial(mk,key):openModule(mk,key);return;}}
    const title=el.querySelector("b")?.textContent || "Fitur SEKAWAN";
    const desc=el.querySelector("small")?.textContent || "";
-   alert(title + "\\n\\n" + desc + "\\n\\nMenu berhasil dipilih. Tahap berikutnya adalah menghubungkan formulir, tabel, hak akses, dan penyimpanan data ke Supabase agar fitur ini beroperasi penuh.");
+   alert(title+"\n\n"+desc+"\n\nFitur ini sedang disiapkan dan akan segera tersedia.");
  }));
  const action=document.getElementById("moduleAction");
- if(action) action.addEventListener("click",()=>{if(["ruang_guru","kesiswaan"].includes(key)){openStudentModule(key);return;}alert("Form tambah data untuk modul ini akan diaktifkan setelah tabel dan alur database modul disiapkan.");});
+ if(action) action.addEventListener("click",()=>{if(["ruang_guru","kesiswaan"].includes(key)){openStudentModule(key);return;}toast("Pilih salah satu menu di bawah, lalu klik + Tambah.");});
  document.getElementById("sidebar").classList.remove("open");
 }
 
@@ -278,6 +290,7 @@ const demoData={
   {id:"s2",student_number:"2024002",full_name:"Budi Santoso",gender:"Laki-laki",birth_date:"2011-08-03",class_id:"c1",status:"active"},
   {id:"s3",student_number:"2023014",full_name:"Citra Lestari",gender:"Perempuan",birth_date:"2010-01-25",class_id:"c3",status:"active"}]
 };
+demoData.attendance=[];
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const orderCol={students:"full_name",classes:"name"};
 async function getTenantId(){
@@ -310,13 +323,16 @@ const db={
    if(error) throw error;
   }
  },
- async bulkInsert(t,rows){
+ async bulkInsert(t,rows,conflict){
   assertLicense();
-  if(demoMode){rows.forEach(r=>demoData[t].push({id:crypto.randomUUID(),...r}));return;}
+  if(demoMode){rows.forEach(r=>{
+   if(conflict){const i=demoData[t].findIndex(x=>x.student_id===r.student_id&&x.attendance_date===r.attendance_date);if(i>=0){Object.assign(demoData[t][i],r);return;}}
+   demoData[t].push({id:crypto.randomUUID(),...r});});return;}
   const tenant=await getTenantId();
   if(!tenant) throw new Error("Akun belum terhubung ke sekolah.");
   for(let i=0;i<rows.length;i+=200){
-   const {error}=await supabaseClient.from(t).insert(rows.slice(i,i+200).map(r=>({...r,tenant_id:tenant})));
+   const chunk=rows.slice(i,i+200).map(r=>({...r,tenant_id:tenant}));
+   const {error}=conflict?await supabaseClient.from(t).upsert(chunk,{onConflict:conflict}):await supabaseClient.from(t).insert(chunk);
    if(error) throw new Error((i?"Sebagian data ("+i+" baris) sudah masuk. ":"")+error.message);
   }
  },
@@ -640,7 +656,7 @@ function openImport(key,onDone){
  };
  $("#impGo").onclick=async()=>{
   const b=$("#impGo");b.disabled=true;b.textContent="Mengimpor...";
-  try{await db.bulkInsert(key,valid);bg.remove();toast(valid.length+" data berhasil diimpor");await onDone();}
+  try{if(cfg.bulk)await cfg.bulk(valid);else await db.bulkInsert(key,valid,cfg.conflict);bg.remove();toast(valid.length+" data berhasil diimpor");await onDone();}
   catch(er){$("#impMsg").textContent=er.message;b.disabled=false;b.textContent="Coba Lagi";}
  };
 }
@@ -714,6 +730,385 @@ function openProfile(){
  };
 }
 document.getElementById("profileButton").addEventListener("click",()=>{document.getElementById("sidebar").classList.remove("open");openProfile();});
+
+
+/* ==========================================================
+   MODUL PRESENSI SISWA
+   ========================================================== */
+function ymd(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+const AT_ST=[["present","H","Hadir"],["sick","S","Sakit"],["permission","I","Izin"],["absent","A","Alpa"]];
+const at={tab:"input",classId:"",date:ymd(new Date()),month:ymd(new Date()).slice(0,7),marks:{},rows:[],stu:[],back:"dashboard"};
+IMPORT_CFG.attendance={label:"Presensi",file:"template_presensi",conflict:"student_id,attendance_date",
+ cols:[{key:"student_number",head:"No. Induk *",alias:["no. induk","no induk","nis","nisn","nomor induk"],ex:"2024001"},
+       {key:"date",head:"Tanggal * (YYYY-MM-DD)",alias:["tanggal","tgl"],ex:"2026-12-10"},
+       {key:"status",head:"Status * (H/S/I/A)",alias:["status","kehadiran"],ex:"H"},
+       {key:"notes",head:"Keterangan",alias:["keterangan","catatan"],ex:""}],
+ notes:["Kolom bertanda * wajib diisi.","No. Induk harus sama dengan data siswa yang sudah ada.","Status: H = Hadir, S = Sakit, I = Izin, A = Alpa.","Tanggal boleh YYYY-MM-DD atau DD/MM/YYYY.","Jika siswa sudah punya presensi pada tanggal itu, datanya diperbarui."],
+ map(r,ctx){
+  if(!r.student_number)throw new Error("No. Induk wajib diisi");
+  const st=sv.students.find(x=>(x.student_number||"").toLowerCase()===r.student_number.toLowerCase());
+  if(!st)throw new Error("No. Induk '"+r.student_number+"' tidak ditemukan");
+  const date=normDate(r.date);if(!date)throw new Error("Tanggal wajib diisi");
+  const m={h:"present",hadir:"present",s:"sick",sakit:"sick",i:"permission",izin:"permission",a:"absent",alpa:"absent",alfa:"absent"}[(r.status||"").toLowerCase()];
+  if(!m)throw new Error("Status harus H, S, I, atau A");
+  const k=st.id+"|"+date;if(ctx.seen.has(k))throw new Error("data ganda untuk "+r.student_number+" pada "+date);ctx.seen.add(k);
+  return {student_id:st.id,attendance_date:date,status:m,notes:r.notes||null};
+ }};
+async function openAttendanceModule(back){
+ at.back=back||"dashboard";at.tab="input";
+ document.getElementById("breadcrumb").textContent="Presensi Siswa";
+ document.getElementById("pageContent").innerHTML='<div class="empty">Memuat data...</div>';
+ try{[sv.classes,sv.students]=await Promise.all([db.list("classes"),db.list("students")]);}
+ catch(e){document.getElementById("pageContent").innerHTML='<div class="notice">Gagal memuat data: '+esc(e.message)+'</div>';return;}
+ if(!sv.classes.find(c=>c.id===at.classId))at.classId=sv.classes[0]?.id||"";
+ await atLoad();
+}
+async function atFetch(from,to,ids){
+ if(!ids.length)return [];
+ if(demoMode)return demoData.attendance.filter(r=>ids.includes(r.student_id)&&r.attendance_date>=from&&r.attendance_date<=to);
+ const {data,error}=await supabaseClient.from("attendance").select("student_id,attendance_date,status,notes").in("student_id",ids).gte("attendance_date",from).lte("attendance_date",to).limit(5000);
+ if(error)throw error;return data;
+}
+async function atLoad(){
+ at.stu=sv.students.filter(s=>s.class_id===at.classId&&s.status==="active").sort((a,b)=>a.full_name.localeCompare(b.full_name));
+ const ids=at.stu.map(s=>s.id);
+ try{
+  if(at.tab==="input"){
+   const rows=await atFetch(at.date,at.date,ids);at.marks={};
+   rows.forEach(r=>at.marks[r.student_id]={status:r.status,notes:r.notes||""});
+  }else at.rows=await atFetch(at.month+"-01",at.month+"-31",ids);
+ }catch(e){toast("Gagal memuat presensi: "+e.message);}
+ atRender();
+}
+function atRender(){
+ const c=document.getElementById("pageContent");
+ const clsOpt=sv.classes.map(k=>`<option value="${k.id}" ${k.id===at.classId?"selected":""}>${esc(k.name)}</option>`).join("");
+ const head=`<div class="welcome"><div><div class="eyebrow">MODUL SEKAWAN</div><h1>Presensi Siswa</h1><p>Catat kehadiran harian dan lihat rekap bulanan${demoMode?" (mode contoh: data tidak disimpan permanen)":""}.</p></div><button class="btn ghost" id="atBack">← Kembali</button></div>
+ <div class="tabs"><button class="tab ${at.tab==="input"?"active":""}" data-tab="input">Input Harian</button><button class="tab ${at.tab==="recap"?"active":""}" data-tab="recap">Rekap Bulanan</button></div>`;
+ let body;
+ if(!sv.classes.length)body='<div class="notice">Belum ada kelas. Tambahkan kelas dan siswa dulu di <b>Data Siswa & Kelas</b>.</div>';
+ else if(at.tab==="input"){
+  const cnt={present:0,sick:0,permission:0,absent:0};at.stu.forEach(s=>{const m=at.marks[s.id];if(m?.status)cnt[m.status]++;});
+  const rows=at.stu.map((s,i)=>{const m=at.marks[s.id]||{};return `<tr><td>${i+1}</td><td><b>${esc(s.full_name)}</b><br><span style="color:var(--muted)">${esc(s.student_number)||""}</span></td>
+   <td><div class="seg">${AT_ST.map(x=>`<button type="button" data-sid="${s.id}" data-st="${x[0]}" class="${m.status===x[0]?"on-"+x[0]:""}" title="${x[2]}">${x[1]}</button>`).join("")}</div></td>
+   <td><input class="at-note" data-note="${s.id}" placeholder="Keterangan" value="${esc(m.notes||"")}"></td></tr>`;});
+  body=`<div class="at-filters"><select id="atClass">${clsOpt}</select><input type="date" id="atDate" value="${at.date}" max="${ymd(new Date())}">
+   <button class="btn ghost" id="atAllPresent">✓ Semua Hadir</button><span style="flex:1"></span>
+   <button class="btn ghost" id="atTpl">⬇ Unduh Template</button><button class="btn ghost" id="atImp">⬆ Impor Data</button></div>
+   <div class="table-wrap"><table class="data-table"><thead><tr><th>No</th><th>Siswa</th><th>Kehadiran</th><th>Keterangan</th></tr></thead><tbody>${rows.join("")||'<tr><td colspan="4" class="empty">Belum ada siswa aktif di kelas ini.</td></tr>'}</tbody></table></div>
+   <div class="at-sum"><span>Hadir <b style="color:var(--green)">${cnt.present}</b></span><span>Sakit <b style="color:#9b6a19">${cnt.sick}</b></span><span>Izin <b style="color:var(--blue)">${cnt.permission}</b></span><span>Alpa <b style="color:var(--red)">${cnt.absent}</b></span><span style="flex:1"></span><button class="btn" id="atSave">Simpan Presensi</button></div>`;
+ }else{
+  const rows=at.stu.map((s,i)=>{const r=at.rows.filter(x=>x.student_id===s.id),n=k=>r.filter(x=>x.status===k).length;
+   const pct=r.length?Math.round(n("present")/r.length*100)+"%":"-";
+   return `<tr><td>${i+1}</td><td><b>${esc(s.full_name)}</b></td><td>${n("present")}</td><td>${n("sick")}</td><td>${n("permission")}</td><td>${n("absent")}</td><td>${pct}</td></tr>`;});
+  body=`<div class="at-filters"><select id="atClass">${clsOpt}</select><input type="month" id="atMonth" value="${at.month}"></div>
+   <div class="table-wrap"><table class="data-table"><thead><tr><th>No</th><th>Siswa</th><th>Hadir</th><th>Sakit</th><th>Izin</th><th>Alpa</th><th>% Hadir</th></tr></thead><tbody>${rows.join("")||'<tr><td colspan="7" class="empty">Belum ada siswa aktif di kelas ini.</td></tr>'}</tbody></table></div>`;
+ }
+ c.innerHTML=head+body;
+ const $=q=>document.getElementById(q);
+ $("atBack").onclick=()=>renderPage(at.back);
+ c.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{at.tab=b.dataset.tab;atLoad();});
+ if($("atClass"))$("atClass").onchange=e=>{at.classId=e.target.value;atLoad();};
+ if($("atDate"))$("atDate").onchange=e=>{if(e.target.value){at.date=e.target.value;atLoad();}};
+ if($("atMonth"))$("atMonth").onchange=e=>{if(e.target.value){at.month=e.target.value;atLoad();}};
+ c.querySelectorAll("[data-sid]").forEach(b=>b.onclick=()=>{const id=b.dataset.sid;at.marks[id]={...(at.marks[id]||{}),status:b.dataset.st};atRender();});
+ c.querySelectorAll("[data-note]").forEach(i=>i.oninput=()=>{const id=i.dataset.note;at.marks[id]={...(at.marks[id]||{}),notes:i.value};});
+ if($("atAllPresent"))$("atAllPresent").onclick=()=>{at.stu.forEach(s=>at.marks[s.id]={...(at.marks[s.id]||{}),status:"present"});atRender();};
+ if($("atTpl"))$("atTpl").onclick=()=>downloadTemplate("attendance");
+ if($("atImp"))$("atImp").onclick=()=>openImport("attendance",atLoad);
+ if($("atSave"))$("atSave").onclick=atSave;
+}
+async function atSave(){
+ const rows=at.stu.filter(s=>at.marks[s.id]?.status).map(s=>({student_id:s.id,attendance_date:at.date,status:at.marks[s.id].status,notes:(at.marks[s.id].notes||"").trim()||null}));
+ if(!rows.length){toast("Pilih status kehadiran minimal untuk satu siswa");return;}
+ const b=document.getElementById("atSave");b.disabled=true;b.textContent="Menyimpan...";
+ try{await db.bulkInsert("attendance",rows,"student_id,attendance_date");toast("Presensi "+rows.length+" siswa tersimpan");}
+ catch(e){alert(e.message);}
+ b.disabled=false;b.textContent="Simpan Presensi";
+}
+
+
+/* ==========================================================
+   MESIN MODUL UMUM: semua menu data memakai satu mesin ini
+   (tambah, edit, hapus, cari, Unduh Template, Impor Data).
+   Menambah menu baru cukup menambah satu baris di MODS dan MENU_MAP.
+   Format kolom: [label, tipe, wajib(1/0), contoh, kunci?]
+   Tipe: t=teks, a=teks panjang, n=angka, d=tanggal, "s:A,B,C"=pilihan
+   Tabel nyata (teachers, announcements) diberi opsi table.
+   ========================================================== */
+const slug=l=>l.toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"");
+const M=(title,desc,fields,o={})=>({title,desc,...o,fields:fields.map(f=>({label:f[0],type:f[1][0],req:!!f[2],ex:f[3]||"",key:f[4]||slug(f[0]),opts:f[1][0]==="s"?f[1].slice(2).split(","):null}))});
+const HARI="s:Senin,Selasa,Rabu,Kamis,Jumat,Sabtu,Minggu";
+const MODS={
+ kurikulum:M("Dokumen Kurikulum","Dokumen dan pengaturan kurikulum satuan pendidikan",[["Nama Dokumen","t",1,"KOSP 2026/2027"],["Jenis","s:KOSP,Alur Tujuan Pembelajaran,Capaian Pembelajaran,Lainnya",0],["Tahun Ajaran","t",0,"2026/2027"],["Fase/Kelas","t",0,"Fase A"],["Tautan","t",0,"https://drive.google.com/..."],["Keterangan","a"]]),
+ jadwal:M("Jadwal Pelajaran","Jadwal kelas dan guru",[["Hari","s:"+HARI.slice(2),1],["Jam Mulai","t",1,"07:00"],["Jam Selesai","t",1,"07:35"],["Kelas","t",1,"VII A"],["Mata Pelajaran","t",1,"Matematika"],["Guru","t",0,"Budi Santoso, S.Pd."]]),
+ jurnal:M("Jurnal Mengajar","Catatan kegiatan pembelajaran harian",[["Tanggal","d",1,"2026-12-10"],["Kelas","t",1,"VII A"],["Mata Pelajaran","t",1,"Matematika"],["Materi","t",1,"Bilangan bulat"],["Kegiatan","a"],["Catatan","a"]]),
+ asesmen:M("Asesmen & Nilai","Input dan rekap nilai peserta didik",[["No. Induk","t",1,"2024001"],["Nama Siswa","t",0,"Aisyah Putri"],["Mata Pelajaran","t",1,"Matematika"],["Jenis Asesmen","s:Harian,Tengah Semester,Akhir Semester,Praktik,Proyek",1],["Nilai","n",1,"85"],["Tanggal","d",0,"2026-12-10"]],{unique:null}),
+ rapor:M("Nilai Rapor","Nilai akhir per mata pelajaran",[["No. Induk","t",1,"2024001"],["Nama Siswa","t",1,"Aisyah Putri"],["Semester","s:Ganjil,Genap",1],["Tahun Ajaran","t",1,"2026/2027"],["Mata Pelajaran","t",1,"Matematika"],["Nilai Akhir","n",1,"85"],["Deskripsi","a"]]),
+ perangkat:M("Perangkat Ajar","CP, TP, ATP, modul ajar, dan bahan pembelajaran",[["Judul","t",1,"Modul Ajar Bilangan Bulat"],["Jenis","s:CP,TP,ATP,Modul Ajar,Bahan Ajar,Prota,Promes,Lainnya",1],["Mata Pelajaran","t",0,"Matematika"],["Kelas/Fase","t",0,"VII"],["Tahun Ajaran","t",0,"2026/2027"],["Tautan","t",0,"https://drive.google.com/..."],["Keterangan","a"]]),
+ ekskul:M("Ekstrakurikuler","Pembinaan kegiatan ekstrakurikuler",[["Nama Kegiatan","t",1,"Pramuka"],["Pembina","t",0,"Siti Aminah, S.Pd."],["Hari",HARI,0],["Jam","t",0,"15:00-16:30"],["Tempat","t",0,"Lapangan"],["Keterangan","a"]]),
+ admin_guru:M("Administrasi Guru","Dokumen dan arsip administrasi guru",[["Judul","t",1,"Program Semester Genap"],["Jenis","s:Modul/RPP,Program Tahunan,Program Semester,Daftar Nilai,Lainnya",1],["Tahun Ajaran","t",0,"2026/2027"],["Tautan","t",0,"https://drive.google.com/..."],["Keterangan","a"]]),
+ kinerja:M("Kinerja & Refleksi","Refleksi dan pengembangan kompetensi guru",[["Tanggal","d",1,"2026-12-10"],["Judul","t",1,"Refleksi pembelajaran minggu ke-3"],["Refleksi","a",1],["Tindak Lanjut","a"]]),
+ guru:M("Data Guru","Profil dan identitas guru",[["NIP/NUPTK","t",0,"198501012010011001","employee_number"],["Nama Lengkap","t",1,"Budi Santoso, S.Pd.","full_name"],["Email","t",0,"budi@sekolah.sch.id","email"],["Telepon","t",0,"08123456789","phone"],["Status Kepegawaian","s:PNS,PPPK,GTY,GTT,Honorer",0,"PNS","employment_status"]],{table:"teachers",unique:"employee_number"}),
+ prestasi:M("Prestasi Siswa","Catatan prestasi peserta didik",[["No. Induk","t",0,"2024001"],["Nama Siswa","t",1,"Aisyah Putri"],["Nama Prestasi","t",1,"Juara 1 Lomba Pidato"],["Tingkat","s:Sekolah,Kecamatan,Kabupaten/Kota,Provinsi,Nasional,Internasional",0],["Peringkat","t",0,"Juara 1"],["Tanggal","d",0,"2026-11-20"]]),
+ alumni:M("Alumni & Mutasi","Riwayat kelulusan dan perpindahan siswa",[["No. Induk","t",0,"2020001"],["Nama Siswa","t",1,"Citra Lestari"],["Jenis","s:Lulus,Pindah Keluar,Pindah Masuk,Putus Sekolah",1],["Tanggal","d",0,"2026-06-20"],["Sekolah Tujuan/Asal","t",0,"SDN 2 Contoh"],["Keterangan","a"]]),
+ tendik:M("Tenaga Kependidikan","Data pegawai sekolah",[["NIP/NUPTK","t",0,"199001012015011001"],["Nama Lengkap","t",1,"Ketut Wirawan"],["Jabatan","t",0,"Operator Sekolah"],["Email","t",0],["Telepon","t",0],["Status","s:PNS,PPPK,Honorer",0]],{unique:"nip_nuptk"}),
+ presensi_pegawai:M("Presensi Pegawai","Kehadiran guru dan tenaga kependidikan",[["Tanggal","d",1,"2026-12-10"],["Nama Pegawai","t",1,"Budi Santoso, S.Pd."],["Status","s:Hadir,Sakit,Izin,Alpa,Dinas Luar",1],["Jam Masuk","t",0,"07:00"],["Jam Pulang","t",0,"14:00"],["Keterangan","t"]]),
+ penugasan:M("Penugasan","Tugas tambahan dan jadwal",[["Nama Pegawai","t",1,"Budi Santoso, S.Pd."],["Tugas","t",1,"Wali Kelas VII A"],["Nomor SK","t",0],["Mulai","d",0,"2026-07-13"],["Selesai","d",0,"2027-06-30"],["Keterangan","a"]]),
+ kompetensi:M("Pengembangan Kompetensi","Pelatihan dan sertifikasi",[["Nama Pegawai","t",1,"Budi Santoso, S.Pd."],["Kegiatan","t",1,"Workshop Kurikulum Merdeka"],["Penyelenggara","t"],["Tanggal","d",0,"2026-10-05"],["Jam Pelajaran","n",0,"32"],["No. Sertifikat","t"]]),
+ surat_masuk:M("Surat Masuk","Pencatatan surat diterima",[["No. Agenda","t",0,"001/SM/2026"],["No. Surat","t",1,"421/123/Disdik"],["Tanggal Surat","d",0,"2026-12-01"],["Tanggal Terima","d",0,"2026-12-03"],["Asal Surat","t",1,"Dinas Pendidikan"],["Perihal","t",1,"Undangan rapat kerja"],["Keterangan","a"]]),
+ surat_keluar:M("Surat Keluar","Pembuatan dan penomoran surat",[["No. Surat","t",1,"005/SD1/XII/2026"],["Tanggal","d",1,"2026-12-10"],["Tujuan","t",1,"Orang tua/wali murid"],["Perihal","t",1,"Pemberitahuan libur semester"],["Keterangan","a"]]),
+ disposisi:M("Disposisi","Alur tindak lanjut surat",[["No. Surat","t",1,"421/123/Disdik"],["Perihal","t"],["Tujuan Disposisi","t",1,"Wakil Kepala Sekolah"],["Instruksi","a"],["Tanggal","d",0,"2026-12-04"],["Status","s:Baru,Diproses,Selesai",0,"Baru"]]),
+ arsip:M("Arsip Digital","Penyimpanan dokumen sekolah",[["Judul","t",1,"SK Pembagian Tugas 2026"],["Kategori","t",0,"SK"],["Tanggal","d",0,"2026-07-13"],["Tautan","t",0,"https://drive.google.com/..."],["Keterangan","a"]]),
+ anggaran:M("Anggaran","Rencana anggaran sekolah",[["Tahun","t",1,"2026"],["Kode","t",0,"5.1.01"],["Uraian","t",1,"Pembelian ATK"],["Jumlah","n",1,"5000000"],["Sumber Dana","s:BOS,BOP,Komite,Lainnya",0]],{sum:"jumlah"}),
+ pemasukan:M("Pemasukan","Pencatatan dana masuk",[["Tanggal","d",1,"2026-12-10"],["Uraian","t",1,"Dana BOS Tahap 2"],["Sumber","t",0,"BOS"],["Jumlah","n",1,"25000000"],["No. Bukti","t"]],{sum:"jumlah"}),
+ pengeluaran:M("Pengeluaran","Pencatatan dana keluar",[["Tanggal","d",1,"2026-12-10"],["Uraian","t",1,"Pembelian kertas"],["Kategori","t",0,"ATK"],["Jumlah","n",1,"350000"],["No. Bukti","t"]],{sum:"jumlah"}),
+ inventaris:M("Inventaris","Daftar barang dan aset",[["Kode Barang","t",0,"INV-001"],["Nama Barang","t",1,"Laptop"],["Kategori","t",0,"Elektronik"],["Jumlah","n",1,"10"],["Kondisi","s:Baik,Rusak Ringan,Rusak Berat",0,"Baik"],["Lokasi","t",0,"Ruang Guru"],["Tahun Perolehan","t",0,"2024"]],{unique:"kode_barang"}),
+ pinjam_aset:M("Peminjaman Barang","Peminjaman barang dan sarana",[["Tanggal Pinjam","d",1,"2026-12-10"],["Barang","t",1,"Proyektor"],["Peminjam","t",1,"Budi Santoso, S.Pd."],["Jumlah","n",0,"1"],["Tanggal Kembali","d"],["Status","s:Dipinjam,Dikembalikan",0,"Dipinjam"]]),
+ pemeliharaan:M("Pemeliharaan","Perawatan sarana dan prasarana",[["Tanggal","d",1,"2026-12-10"],["Barang/Ruang","t",1,"Atap Ruang Kelas 3"],["Jenis Pemeliharaan","t",0,"Perbaikan"],["Biaya","n",0,"1500000"],["Pelaksana","t"],["Keterangan","a"]]),
+ pengadaan:M("Pengadaan","Usulan pengadaan barang",[["Tanggal","d",1,"2026-12-10"],["Barang","t",1,"Printer"],["Jumlah","n",0,"2"],["Perkiraan Harga","n",0,"3000000"],["Pengusul","t"],["Status","s:Diusulkan,Disetujui,Ditolak,Terealisasi",0,"Diusulkan"]]),
+ buku:M("Katalog Buku","Daftar koleksi perpustakaan",[["Kode Buku","t",1,"B-0001"],["Judul","t",1,"Laskar Pelangi"],["Pengarang","t"],["Penerbit","t"],["Tahun","t"],["Kategori","t"],["Jumlah","n",0,"3"]],{unique:"kode_buku"}),
+ anggota_pustaka:M("Anggota Perpustakaan","Data anggota perpustakaan",[["No. Anggota","t",1,"A-001"],["Nama","t",1,"Aisyah Putri"],["Jenis","s:Siswa,Guru,Staf",0,"Siswa"],["Kelas","t"],["Telepon","t"]],{unique:"no_anggota"}),
+ pinjam_buku:M("Peminjaman Buku","Transaksi peminjaman buku",[["Tanggal Pinjam","d",1,"2026-12-10"],["No. Anggota","t",1,"A-001"],["Kode Buku","t",1,"B-0001"],["Judul","t"],["Jatuh Tempo","d"],["Status","s:Dipinjam,Dikembalikan",0,"Dipinjam"]]),
+ kembali_buku:M("Pengembalian Buku","Pengembalian dan denda",[["Tanggal Kembali","d",1,"2026-12-17"],["No. Anggota","t",1,"A-001"],["Kode Buku","t",1,"B-0001"],["Denda","n",0,"0"],["Keterangan","t"]]),
+ pengumuman:M("Pengumuman","Informasi untuk warga sekolah",[["Judul","t",1,"Libur Semester Ganjil","title"],["Isi Pengumuman","a",1,"Libur dimulai 20 Desember 2026","body"],["Untuk","s:Semua,Guru,Siswa,Orang Tua",0,"Semua","audience"]],{table:"announcements",extra:()=>({published_at:new Date().toISOString()})}),
+ agenda:M("Agenda Kegiatan","Kalender kegiatan sekolah",[["Tanggal","d",1,"2026-12-20"],["Kegiatan","t",1,"Pembagian rapor"],["Waktu","t",0,"08:00"],["Tempat","t"],["Penanggung Jawab","t"]]),
+ pesan:M("Pesan Internal","Komunikasi internal sekolah",[["Tanggal","d",0,"2026-12-10"],["Dari","t"],["Kepada","t",1,"Seluruh guru"],["Subjek","t",1,"Rapat dewan guru"],["Isi Pesan","a"]]),
+ notifikasi:M("Notifikasi","Pemberitahuan sekolah",[["Tanggal","d",0,"2026-12-10"],["Judul","t",1,"Batas input nilai"],["Isi","a"],["Tujuan","t",0,"Semua guru"]])
+};
+MODS.profil_sekolah=M("Profil Sekolah","Identitas dan informasi lembaga",[["Nama Sekolah","t",1,"SD Negeri 1 Contoh"],["NPSN","t",0,"20500000"],["Alamat","a"],["Kepala Sekolah","t",0,"Nama Kepala Sekolah, S.Pd."],["NIP Kepala Sekolah","t"],["Telepon","t"],["Email","t"],["Akreditasi","s:A,B,C,Belum Terakreditasi",0]]);
+MODS.tahun_ajaran=M("Tahun Ajaran","Pengaturan periode akademik",[["Tahun Ajaran","t",1,"2026/2027"],["Semester","s:Ganjil,Genap",1],["Tanggal Mulai","d",0,"2026-07-13"],["Tanggal Selesai","d",0,"2026-12-19"],["Status","s:Aktif,Tidak Aktif",0,"Aktif"]]);
+MODS.asesmen.fields[0].label="No. Induk";
+const MENU_MAP={
+ akademik:{"kurikulum":"kurikulum","jadwal pelajaran":"jadwal","jurnal mengajar":"jurnal","asesmen & nilai":"asesmen","rapor":"rapor"},
+ ruang_guru:{"perangkat ajar":"perangkat","jurnal mengajar":"jurnal","jadwal mengajar":"jadwal","asesmen & nilai":"asesmen","ekstrakurikuler":"ekskul","administrasi guru":"admin_guru","kinerja & refleksi":"kinerja","profil guru":"guru"},
+ kesiswaan:{"prestasi":"prestasi","ekstrakurikuler":"ekskul","alumni & mutasi":"alumni"},
+ kepegawaian:{"data guru":"guru","tenaga kependidikan":"tendik","presensi pegawai":"presensi_pegawai","penugasan":"penugasan","pengembangan kompetensi":"kompetensi"},
+ administrasi:{"surat masuk":"surat_masuk","surat keluar":"surat_keluar","disposisi":"disposisi","arsip digital":"arsip"},
+ keuangan:{"anggaran":"anggaran","pemasukan":"pemasukan","pengeluaran":"pengeluaran","laporan kas":"@kas"},
+ sarpras:{"inventaris":"inventaris","peminjaman":"pinjam_aset","pemeliharaan":"pemeliharaan","pengadaan":"pengadaan"},
+ perpustakaan:{"katalog buku":"buku","anggota":"anggota_pustaka","peminjaman":"pinjam_buku","pengembalian":"kembali_buku"},
+ komunikasi:{"pengumuman":"pengumuman","agenda":"agenda","pesan":"pesan","notifikasi":"notifikasi"},
+ laporan:{"laporan akademik":"@lap:akademik","laporan kesiswaan":"@lap:kesiswaan","laporan kepegawaian":"@lap:kepegawaian","laporan keuangan":"@kas"},
+ pengaturan:{"profil sekolah":"profil_sekolah","pengguna & peran":"@pengguna","tahun ajaran":"tahun_ajaran","lisensi":"@lisensi","integrasi":"@integrasi"}
+};
+const demoGen={};
+const gm={key:"",cfg:null,rows:[],q:"",back:"dashboard"};
+function parseNum(v){const t=String(v).replace(/\s/g,"");const n=/^\d{1,3}(\.\d{3})+$/.test(t)?Number(t.replace(/\./g,"")):Number(t.replace(",","."));if(!isFinite(n)||t==="")throw new Error("harus berupa angka");return n;}
+async function gxList(key){
+ const cfg=MODS[key];
+ if(demoMode)return (demoGen[key]=demoGen[key]||[]);
+ if(cfg.table){const {data,error}=await supabaseClient.from(cfg.table).select("*").order("created_at",{ascending:false}).limit(2000);if(error)throw error;return data;}
+ const {data,error}=await supabaseClient.from("module_records").select("id,data").eq("module_key",key).order("created_at",{ascending:false}).limit(2000);
+ if(error)throw error;return data.map(r=>({...r.data,id:r.id}));
+}
+async function gxBulk(key,rows){
+ assertLicense();const cfg=MODS[key];
+ if(demoMode){const a=demoGen[key]=demoGen[key]||[];rows.reverse().forEach(r=>a.unshift({id:crypto.randomUUID(),...r}));return;}
+ const tenant=await getTenantId();if(!tenant)throw new Error("Akun belum terhubung ke sekolah.");
+ const tbl=cfg.table||"module_records";
+ for(let i=0;i<rows.length;i+=200){
+  const chunk=rows.slice(i,i+200).map(r=>cfg.table?{...r,...(cfg.extra?cfg.extra():{}),tenant_id:tenant}:{tenant_id:tenant,module_key:key,data:r});
+  const {error}=await supabaseClient.from(tbl).insert(chunk);
+  if(error)throw new Error((i?"Sebagian data ("+i+" baris) sudah masuk. ":"")+error.message);
+ }
+}
+async function gxSave(key,row,id){
+ if(!id)return gxBulk(key,[row]);
+ assertLicense();const cfg=MODS[key];
+ if(demoMode){Object.assign(demoGen[key].find(r=>r.id===id),row);return;}
+ const res=cfg.table?await supabaseClient.from(cfg.table).update(row).eq("id",id).select()
+  :await supabaseClient.from("module_records").update({data:row,updated_at:new Date().toISOString()}).eq("id",id).select();
+ if(res.error)throw res.error;
+ if(!res.data.length)throw new Error("Perubahan ditolak. Peran Anda tidak memiliki izin mengubah data ini.");
+}
+async function gxDel(key,id){
+ assertLicense();
+ if(demoMode){demoGen[key]=demoGen[key].filter(r=>r.id!==id);return;}
+ const res=await supabaseClient.from(MODS[key].table||"module_records").delete().eq("id",id).select();
+ if(res.error)throw res.error;
+ if(!res.data.length)throw new Error("Penghapusan ditolak. Peran Anda tidak memiliki izin menghapus data ini.");
+}
+function registerImport(key){
+ if(IMPORT_CFG[key])return;
+ const cfg=MODS[key];
+ IMPORT_CFG[key]={label:cfg.title,file:"template_"+key,
+  cols:cfg.fields.map(f=>({key:f.key,head:f.label+(f.req?" *":"")+(f.type==="d"?" (YYYY-MM-DD)":f.type==="s"?" ("+f.opts.join("/")+")":""),alias:[normHead(f.label)],ex:f.ex||(f.opts?f.opts[0]:"")})),
+  notes:["Kolom bertanda * wajib diisi.",...(cfg.fields.some(f=>f.type==="d")?["Tanggal boleh YYYY-MM-DD atau DD/MM/YYYY."]:[]),...(cfg.fields.some(f=>f.type==="s")?["Kolom pilihan diisi salah satu opsi yang tertera di judul kolom."]:[]),...(cfg.fields.some(f=>f.type==="n")?["Kolom angka diisi angka saja, tanpa simbol Rp."]:[]),...(cfg.unique?["Data dengan "+(cfg.fields.find(f=>f.key===cfg.unique)?.label||cfg.unique)+" yang sudah ada akan dilewati."]:[])],
+  bulk:rows=>gxBulk(key,rows),
+  map(r,ctx){
+   const out={};
+   cfg.fields.forEach(f=>{
+    let v=r[f.key];if(v instanceof Date)v=normDate(v);v=String(v??"").trim();
+    if(!v){if(f.req)throw new Error(f.label+" wajib diisi");out[f.key]=null;return;}
+    try{
+     if(f.type==="d")v=normDate(v);
+     else if(f.type==="n")v=parseNum(v);
+     else if(f.type==="s"){const o=f.opts.find(o=>o.toLowerCase()===v.toLowerCase());if(!o)throw new Error("pilih salah satu: "+f.opts.join(", "));v=o;}
+    }catch(e){throw new Error(f.label+": "+e.message);}
+    out[f.key]=v;
+   });
+   if(cfg.unique&&out[cfg.unique]){const k=String(out[cfg.unique]).toLowerCase();
+    if(gm.rows.some(x=>String(x[cfg.unique]||"").toLowerCase()===k)||ctx.seen.has(k))throw new Error("'"+out[cfg.unique]+"' sudah ada");ctx.seen.add(k);}
+   return out;
+  }};
+}
+async function openModule(key,back){
+ gm.key=key;gm.cfg=MODS[key];gm.q="";gm.back=back||"dashboard";registerImport(key);
+ document.getElementById("breadcrumb").textContent=gm.cfg.title;
+ document.getElementById("pageContent").innerHTML='<div class="empty">Memuat data...</div>';
+ await gmReload();
+}
+async function gmReload(){
+ try{gm.rows=await gxList(gm.key);gmRender();}
+ catch(e){document.getElementById("pageContent").innerHTML='<div class="notice">Gagal memuat data: '+esc(e.message)+'. Pastikan migrasi SQL terbaru sudah dijalankan.</div><button class="btn ghost" style="margin-top:12px" onclick="renderPage(gm.back)">← Kembali</button>';}
+}
+function gmRender(){
+ const cfg=gm.cfg,cols=cfg.fields.slice(0,5),q=gm.q.toLowerCase();
+ const list=gm.rows.filter(r=>!q||cfg.fields.some(f=>String(r[f.key]??"").toLowerCase().includes(q)));
+ const cell=(f,v)=>v==null||v===""?"-":f.type==="n"?Number(v).toLocaleString("id-ID"):esc(String(v).length>60?String(v).slice(0,60)+"…":v);
+ const total=cfg.sum?gm.rows.reduce((a,r)=>a+(Number(r[cfg.sum])||0),0):null;
+ const c=document.getElementById("pageContent");
+ c.innerHTML=`<div class="welcome"><div><div class="eyebrow">MODUL SEKAWAN</div><h1>${esc(cfg.title)}</h1><p>${esc(cfg.desc)}${demoMode?" (mode contoh: data tidak disimpan permanen)":""}</p></div><button class="btn ghost" id="gmBack">← Kembali</button></div>
+ <div class="toolbar"><input class="search" id="gmSearch" placeholder="Cari data..." value="${esc(gm.q)}"><div class="tool-group"><button class="btn ghost" id="gmTpl">⬇ Unduh Template</button><button class="btn ghost" id="gmImp">⬆ Impor Data</button><button class="btn" id="gmAdd">+ Tambah</button></div></div>
+ ${total!=null?`<div class="at-sum"><span>Total <b>Rp${total.toLocaleString("id-ID")}</b> dari ${gm.rows.length} data</span></div>`:""}
+ <div class="table-wrap"><table class="data-table"><thead><tr>${cols.map(f=>`<th>${esc(f.label)}</th>`).join("")}<th></th></tr></thead><tbody>${list.map(r=>`<tr>${cols.map((f,i)=>`<td>${i===0?"<b>"+cell(f,r[f.key])+"</b>":cell(f,r[f.key])}</td>`).join("")}<td><div class="row-actions"><button class="btn ghost sm" data-edit="${r.id}">Edit</button><button class="btn danger sm" data-del="${r.id}">Hapus</button></div></td></tr>`).join("")||`<tr><td colspan="${cols.length+1}" class="empty">Belum ada data. Klik + Tambah atau Impor Data.</td></tr>`}</tbody></table></div>`;
+ const $=id=>document.getElementById(id);
+ $("gmBack").onclick=()=>renderPage(gm.back);
+ const se=$("gmSearch");se.oninput=()=>{gm.q=se.value;const p=se.selectionStart;gmRender();const n=$("gmSearch");n.focus();n.setSelectionRange(p,p);};
+ $("gmTpl").onclick=()=>downloadTemplate(gm.key);
+ $("gmImp").onclick=()=>openImport(gm.key,gmReload);
+ $("gmAdd").onclick=()=>gmForm();
+ c.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>gmForm(b.dataset.edit));
+ c.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{
+  const r=gm.rows.find(x=>x.id===b.dataset.del);
+  if(!confirm('Hapus "'+(r[cfg.fields[0].key]||"data ini")+'"?'))return;
+  try{await gxDel(gm.key,r.id);toast("Data dihapus");await gmReload();}catch(e){alert(e.message);}
+ });
+}
+function gmForm(id){
+ const cfg=gm.cfg,r=(id&&gm.rows.find(x=>x.id===id))||{};
+ const field=f=>{
+  const v=r[f.key]??"",lab=`<label>${esc(f.label)}${f.req?" *":""}</label>`;
+  if(f.type==="a")return `<div class="field" style="grid-column:1/-1">${lab}<textarea name="${f.key}" rows="3" ${f.req?"required":""}>${esc(v)}</textarea></div>`;
+  const el=f.type==="s"?`<select name="${f.key}" ${f.req?"required":""}><option value="">-</option>${f.opts.map(o=>`<option ${o===v?"selected":""}>${esc(o)}</option>`).join("")}</select>`
+   :`<input name="${f.key}" type="${f.type==="d"?"date":f.type==="n"?"number":"text"}" ${f.type==="n"?'step="any"':""} value="${esc(v)}" ${f.req?"required":""}>`;
+  return `<div class="field">${lab}${el}</div>`;
+ };
+ const bg=document.createElement("div");bg.className="modal-bg";
+ bg.innerHTML=`<form class="modal wide"><h3>${id?"Edit":"Tambah"} ${esc(cfg.title)}</h3><div class="form-grid">${cfg.fields.map(field).join("")}</div><div class="form-err"></div><div class="modal-actions"><button type="button" class="btn ghost" data-close>Batal</button><button class="btn" type="submit">Simpan</button></div></form>`;
+ document.body.appendChild(bg);
+ bg.querySelector("[data-close]").onclick=()=>bg.remove();
+ bg.querySelector("form").onsubmit=async e=>{
+  e.preventDefault();
+  const row={};
+  cfg.fields.forEach(f=>{const v=String(e.target.elements[f.key].value).trim();row[f.key]=v===""?null:f.type==="n"?Number(v):v;});
+  const btn=e.target.querySelector("[type=submit]");btn.disabled=true;btn.textContent="Menyimpan...";
+  try{await gxSave(gm.key,row,id);bg.remove();toast("Data berhasil disimpan");await gmReload();}
+  catch(err){e.target.querySelector(".form-err").textContent=err.message;btn.disabled=false;btn.textContent="Simpan";}
+ };
+ bg.querySelector("input,select,textarea").focus();
+}
+async function openKasReport(back){
+ document.getElementById("breadcrumb").textContent="Laporan Kas";
+ const c=document.getElementById("pageContent");c.innerHTML='<div class="empty">Memuat data...</div>';
+ try{
+  const [a,b]=await Promise.all([gxList("pemasukan"),gxList("pengeluaran")]);
+  const sum=l=>l.reduce((x,r)=>x+(Number(r.jumlah)||0),0),rp=n=>"Rp"+n.toLocaleString("id-ID");
+  const all=[...a.map(r=>({...r,jenis:"Pemasukan"})),...b.map(r=>({...r,jenis:"Pengeluaran"}))].sort((x,y)=>String(y.tanggal||"").localeCompare(String(x.tanggal||"")));
+  c.innerHTML=`<div class="welcome"><div><div class="eyebrow">MODUL SEKAWAN</div><h1>Laporan Kas</h1><p>Rekap pemasukan dan pengeluaran. Data diisi di menu Pemasukan dan Pengeluaran.</p></div><button class="btn ghost" id="kasBack">← Kembali</button></div>
+  <div class="kas-sum"><div>Total Pemasukan<b style="color:var(--green)">${rp(sum(a))}</b></div><div>Total Pengeluaran<b style="color:var(--red)">${rp(sum(b))}</b></div><div>Saldo<b>${rp(sum(a)-sum(b))}</b></div></div>
+  <div class="table-wrap"><table class="data-table"><thead><tr><th>Tanggal</th><th>Jenis</th><th>Uraian</th><th>Jumlah</th></tr></thead><tbody>${all.map(r=>`<tr><td>${esc(r.tanggal)||"-"}</td><td><span class="badge ${r.jenis==="Pengeluaran"?"off":""}">${r.jenis}</span></td><td>${esc(r.uraian)}</td><td>${rp(Number(r.jumlah)||0)}</td></tr>`).join("")||'<tr><td colspan="4" class="empty">Belum ada transaksi.</td></tr>'}</tbody></table></div>`;
+  document.getElementById("kasBack").onclick=()=>renderPage(back);
+ }catch(e){c.innerHTML='<div class="notice">Gagal memuat data: '+esc(e.message)+'</div>';}
+}
+
+/* ==========================================================
+   LAPORAN, PENGGUNA & PERAN, INTEGRASI, LISENSI
+   ========================================================== */
+function openSpecial(mk,back){
+ if(mk==="@kas")return openKasReport(back);
+ if(mk.startsWith("@lap:"))return openLaporan(mk.slice(5),back);
+ if(mk==="@pengguna")return openPengguna(back);
+ if(mk==="@integrasi")return openIntegrasi(back);
+ if(mk==="@lisensi")return openLicenseModal();
+}
+const RPT={
+ akademik:{title:"Laporan Akademik",desc:"Rekap pembelajaran dan nilai",src:["jurnal","asesmen","rapor","jadwal","perangkat"]},
+ kesiswaan:{title:"Laporan Kesiswaan",desc:"Data dan kehadiran siswa",src:["@students","@classes","@attendance","prestasi","alumni"]},
+ kepegawaian:{title:"Laporan Kepegawaian",desc:"Data personel",src:["guru","tendik","presensi_pegawai","penugasan","kompetensi"]}
+};
+async function rptLoad(s){
+ if(s==="@classes"){const rows=await db.list("classes");return {label:"Rombongan Belajar",rows,cols:[["Nama Kelas","name"],["Tingkat","level"],["Kapasitas","capacity"]]};}
+ if(s==="@students"){
+  const [rows,cl]=await Promise.all([db.list("students"),db.list("classes")]);
+  const cn=Object.fromEntries(cl.map(c=>[c.id,c.name]));
+  return {label:"Data Peserta Didik",rows:rows.map(r=>({...r,kelas:cn[r.class_id]||""})),cols:[["No. Induk","student_number"],["Nama","full_name"],["Jenis Kelamin","gender"],["Tanggal Lahir","birth_date"],["Kelas","kelas"],["Status","status"]]};
+ }
+ if(s==="@attendance"){
+  let rows=[];
+  if(demoMode)rows=demoData.attendance||[];
+  else{const {data,error}=await supabaseClient.from("attendance").select("student_id,attendance_date,status").order("attendance_date",{ascending:false}).limit(5000);if(error)throw error;rows=data||[];}
+  const hadir=rows.filter(r=>r.status==="present").length;
+  return {label:"Presensi Siswa",rows,cols:[["Tanggal","attendance_date"],["ID Siswa","student_id"],["Status","status"]],note:rows.length?"Hadir "+(Math.round(hadir/rows.length*1000)/10)+"%":""};
+ }
+ const cfg=MODS[s],rows=await gxList(s);
+ let note="";
+ const nk=cfg.fields.find(f=>f.key==="nilai"||f.key==="nilai_akhir");
+ if(nk){const v=rows.map(r=>Number(r[nk.key])).filter(isFinite);if(v.length)note="Rata-rata nilai "+(Math.round(v.reduce((a,b)=>a+b,0)/v.length*10)/10);}
+ if(s==="presensi_pegawai"&&rows.length){const h=rows.filter(r=>r.status==="Hadir").length;note="Hadir "+(Math.round(h/rows.length*1000)/10)+"%";}
+ return {label:cfg.title,rows,cols:cfg.fields.map(f=>[f.label,f.key]),note};
+}
+function downloadCsv(name,cols,rows){
+ const q=v=>{v=v==null?"":String(v);return /[";\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
+ const txt="﻿"+[cols.map(c=>q(c[0])).join(";"),...rows.map(r=>cols.map(c=>q(r[c[1]])).join(";"))].join("\r\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/csv;charset=utf-8"}));
+ a.download=name+".csv";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
+}
+async function openLaporan(kind,back){
+ const cfg=RPT[kind],c=document.getElementById("pageContent");
+ document.getElementById("breadcrumb").textContent=cfg.title;
+ c.innerHTML='<div class="empty">Memuat data...</div>';
+ const res=await Promise.all(cfg.src.map(s=>rptLoad(s).catch(e=>({label:s,rows:[],cols:[],err:e.message}))));
+ const total=res.reduce((a,r)=>a+r.rows.length,0);
+ c.innerHTML=`<div class="welcome"><div><div class="eyebrow">LAPORAN SEKAWAN</div><h1>${esc(cfg.title)}</h1><p>${esc(cfg.desc)}. Rekap otomatis dari data yang sudah diinput${demoMode?" (mode contoh)":""}.</p></div><button class="btn ghost" id="rpBack">← Kembali</button></div>
+ <div class="grid">${res.slice(0,4).map(r=>`<div class="stat"><div class="stat-top"><small>${esc(r.label)}</small></div><h2>${r.rows.length.toLocaleString("id-ID")}</h2><div class="hint">${esc(r.note||"data tercatat")}</div></div>`).join("")}</div>
+ <div class="table-wrap" style="margin-top:18px"><table class="data-table"><thead><tr><th>Sumber Data</th><th>Jumlah</th><th>Ringkasan</th><th></th></tr></thead><tbody>${res.map((r,i)=>`<tr><td><b>${esc(r.label)}</b></td><td>${r.rows.length.toLocaleString("id-ID")}</td><td>${r.err?'<span class="badge off">'+esc(r.err)+'</span>':esc(r.note||"-")}</td><td><div class="row-actions"><button class="btn ghost sm" data-csv="${i}" ${r.rows.length?"":"disabled"}>⬇ Unduh CSV</button></div></td></tr>`).join("")}</tbody></table></div>
+ <div class="notice" style="margin-top:14px">Total <b>${total.toLocaleString("id-ID")}</b> catatan. File CSV memakai pemisah titik koma (;) dan dapat dibuka di Excel atau Google Sheets.</div>`;
+ document.getElementById("rpBack").onclick=()=>renderPage(back);
+ c.querySelectorAll("[data-csv]").forEach(b=>b.onclick=()=>{const r=res[b.dataset.csv];downloadCsv(slug(r.label)+"_"+ymd(new Date()),r.cols,r.rows);toast("File CSV diunduh");});
+}
+async function openPengguna(back){
+ const c=document.getElementById("pageContent");
+ document.getElementById("breadcrumb").textContent="Pengguna & Peran";
+ c.innerHTML='<div class="empty">Memuat data...</div>';
+ let rows=[],err="";
+ if(demoMode)rows=[{full_name:"Admin Demo",role:"school_admin"}];
+ else{try{const {data,error}=await supabaseClient.from("profiles").select("id,full_name,role").order("full_name");if(error)throw error;rows=data||[];}catch(e){err=e.message;rows=currentProfile?[{id:currentUser?.id,full_name:currentProfile.full_name,role:currentProfile.role}]:[];}}
+ c.innerHTML=`<div class="welcome"><div><div class="eyebrow">PENGATURAN</div><h1>Pengguna & Peran</h1><p>Akun yang terdaftar pada sekolah ini beserta hak aksesnya.</p></div><button class="btn ghost" id="pgBack">← Kembali</button></div>
+ <div class="table-wrap"><table class="data-table"><thead><tr><th>Nama</th><th>Peran</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${esc(r.full_name||"-")}</b>${r.id&&r.id===currentUser?.id?' <span class="badge">Anda</span>':""}</td><td>${esc(ROLE_LABEL[r.role]||r.role||"-")}</td></tr>`).join("")||'<tr><td colspan="2" class="empty">Belum ada pengguna.</td></tr>'}</tbody></table></div>
+ ${err?`<div class="notice" style="margin-top:12px">Daftar lengkap tidak dapat dimuat (${esc(err)}). Hanya akun Anda yang ditampilkan.</div>`:""}
+ <div class="panel" style="margin-top:16px;padding:16px"><div class="panel-head"><h3>Hak Akses per Peran</h3></div><table class="data-table"><thead><tr><th>Peran</th><th>Akses</th></tr></thead><tbody>
+ <tr><td><b>Admin Sekolah, Kepala Sekolah</b></td><td>Seluruh menu, termasuk Keuangan</td></tr>
+ <tr><td><b>Bendahara</b></td><td>Keuangan (Anggaran, Pemasukan, Pengeluaran) dan melihat menu lain</td></tr>
+ <tr><td><b>Operator, Guru, Wali Kelas</b></td><td>Menambah dan mengubah data semua menu selain Keuangan</td></tr>
+ </tbody></table></div>
+ <div class="notice" style="margin-top:12px">Untuk menambah akun atau mengubah peran, buat pengguna di Supabase (Authentication) lalu atur baris tabel <b>profiles</b> (kolom tenant_id dan role).</div>`;
+ document.getElementById("pgBack").onclick=()=>renderPage(back);
+}
+async function openIntegrasi(back){
+ const c=document.getElementById("pageContent");
+ document.getElementById("breadcrumb").textContent="Integrasi";
+ const tests=[["Database Supabase",supabaseClient?(demoMode?"Terkonfigurasi (mode demo aktif)":"Terhubung"):"Belum dikonfigurasi"],["Tabel module_records",null],["Sesi pengguna",currentUser?"Masuk sebagai "+esc(currentUser.email||""):"Mode demo (tanpa login)"]];
+ if(supabaseClient&&!demoMode){
+  try{const {error}=await supabaseClient.from("module_records").select("id",{count:"exact",head:true}).limit(1);tests[1][1]=error?"Belum siap: jalankan migrasi SQL 05 ("+esc(error.message)+")":"Siap digunakan";}catch(e){tests[1][1]="Tidak dapat diperiksa";}
+ }else tests[1][1]="Hanya diperiksa saat masuk dengan akun";
+ const ok=t=>/^(Terhubung|Siap|Masuk)/.test(t);
+ c.innerHTML=`<div class="welcome"><div><div class="eyebrow">PENGATURAN</div><h1>Integrasi</h1><p>Status layanan yang terhubung dengan SEKAWAN.</p></div><button class="btn ghost" id="igBack">← Kembali</button></div>
+ <div class="table-wrap"><table class="data-table"><thead><tr><th>Layanan</th><th>Status</th></tr></thead><tbody>${tests.map(t=>`<tr><td><b>${t[0]}</b></td><td><span class="badge ${ok(t[1])?"":"off"}">${t[1]}</span></td></tr>`).join("")}</tbody></table></div>
+ <div class="notice" style="margin-top:12px">Integrasi lain (misalnya Google Drive) saat ini dilakukan lewat kolom <b>Tautan</b> pada menu Perangkat Ajar, Arsip Digital, dan Kurikulum.</div>`;
+ document.getElementById("igBack").onclick=()=>renderPage(back);
+}
 
 function showApp(){
  document.getElementById("loginScreen").classList.add("hidden");
