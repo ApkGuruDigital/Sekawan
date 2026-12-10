@@ -56,7 +56,21 @@
     .modal textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:12px;outline:none;resize:vertical}.modal textarea:focus{border-color:var(--blue)}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
     .kas-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}.kas-sum div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;font-size:11px;color:var(--muted)}.kas-sum b{display:block;font-size:17px;color:var(--ink);margin-top:4px}
     @media(max-width:600px){.form-grid{grid-template-columns:1fr}.kas-sum{grid-template-columns:1fr}}
-  </style>
+  
+    .ak-head{display:flex;align-items:center;gap:14px}.ak-head img{width:54px;height:54px;object-fit:contain;border-radius:12px;background:#fff;border:1px solid var(--line);padding:3px}
+    .ak-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.ak-tabs .btn.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+    .ak textarea,.ak select,.ak input[type=file]{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:inherit;font-size:12px;background:#fff;color:var(--ink)}
+    .ak textarea{min-height:60px}.ak select{width:auto;max-width:100%}.ak h3{font-size:14px;margin:18px 0 6px;color:var(--navy)}
+    .ak-it{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}.ak-it p{margin:0 0 6px;font-weight:600;font-size:12px}
+    .ak-it select{margin-bottom:6px}.ak-sc{background:#fff;border:1px solid var(--line);border-left:6px solid var(--blue);border-radius:10px;padding:14px;font-size:15px;margin:10px 0}
+    .ak-mut{color:var(--muted);font-size:11px;line-height:1.6}.ak-msg{font-size:11px;margin:8px 0}.ak-msg.ok{color:var(--green)}.ak-msg.err{color:var(--red)}
+    .ak-bar{height:8px;background:var(--line);border-radius:8px;margin-top:8px;overflow:hidden}.ak-bar i{display:block;height:100%;background:var(--green)}
+    h3.ak-kom{margin:26px 0 4px;color:var(--blue);font-size:15px}h4.ak-but{margin:14px 0 6px;font-size:12px}
+    details.ak-ik{background:#fff;border:1px solid var(--line);border-radius:12px;margin:8px 0;font-size:12px}details.ak-ik summary{cursor:pointer;padding:10px 12px}details.ak-ik .ak-ib{padding:0 14px 12px}
+    .ak-chip{float:right;font-size:10px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);margin-left:8px}.ak-chip.g{border-color:var(--green);color:var(--green)}.ak-chip.y{border-color:#b7791f;color:#b7791f}
+    .ak-row{display:flex;gap:8px;align-items:center;margin-top:8px}.ak-acts{display:flex;gap:5px;flex-wrap:wrap}
+    .logo-prev{width:120px;height:120px;object-fit:contain;border:1px solid var(--line);border-radius:16px;background:#fff;padding:6px}
+</style>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%20role%3D%22img%22%20aria-label%3D%22Logo%20SEKAWAN%22%3E%3Cdefs%3E%0A%3ClinearGradient%20id%3D%22bge%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231b3f6e%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230a1b34%22/%3E%3C/linearGradient%3E%0A%3ClinearGradient%20id%3D%22gde%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FFE9A8%22/%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23F3B33D%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23C98512%22/%3E%3C/linearGradient%3E%0A%3ClinearGradient%20id%3D%22ple%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FFFFFF%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238FDDF2%22/%3E%3C/linearGradient%3E%0A%3ClinearGradient%20id%3D%22pre%22%20x1%3D%221%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23D9F3FC%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2335B6DE%22/%3E%3C/linearGradient%3E%0A%3C/defs%3E%0A%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2248%22%20fill%3D%22url%28%23bge%29%22/%3E%0A%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2244.5%22%20fill%3D%22none%22%20stroke%3D%22url%28%23gde%29%22%20stroke-width%3D%221.4%22/%3E%0A%3Cpath%20d%3D%22M49%2071%20C40%2063%2028%2060.5%2017%2062%20L17%2039%20C28%2037.500%2040%2040%2049%2048Z%22%20fill%3D%22url%28%23ple%29%22/%3E%0A%3Cpath%20d%3D%22M51%2071%20C60%2063%2072%2060.5%2083%2062%20L83%2039%20C72%2037.500%2060%2040%2051%2048Z%22%20fill%3D%22url%28%23pre%29%22/%3E%0A%3Cpath%20d%3D%22M22%2075%20Q50%2085%2078%2075%22%20fill%3D%22none%22%20stroke%3D%22url%28%23gde%29%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22/%3E%0A%3Cpath%20d%3D%22M50%2012%20L54.200%2022.300%20L64.500%2026.500%20L54.200%2030.700%20L50%2041%20L45.800%2030.700%20L35.500%2026.500%20L45.800%2022.300Z%22%20fill%3D%22url%28%23gde%29%22/%3E%3C/svg%3E">
 </head>
 <body>
@@ -108,7 +122,7 @@
 <path d="M51 71 C60 63 72 60.5 83 62 L83 39 C72 37.500 60 40 51 48Z" fill="url(#pre2)"/>
 <path d="M22 75 Q50 85 78 75" fill="none" stroke="url(#gde2)" stroke-width="2.2" stroke-linecap="round"/>
 <path d="M50 12 L54.200 22.300 L64.500 26.500 L54.200 30.700 L50 41 L45.800 30.700 L35.500 26.500 L45.800 22.300Z" fill="url(#gde2)"/></svg></div><div><div class="brand-name">SEKAWAN</div><div class="brand-sub">SMART SCHOOL ECOSYSTEM</div></div></div>
-    <div class="school-chip"><small>LEMBAGA AKTIF</small><strong id="schoolName">Sekolah Demo Indonesia</strong></div>
+    <div class="school-chip"><small>LEMBAGA AKTIF</small><div style="display:flex;align-items:center;gap:9px"><img id="schoolLogo" class="hidden" alt="" style="width:34px;height:34px;border-radius:8px;object-fit:contain;background:#fff;padding:2px"><strong id="schoolName">Sekolah Demo Indonesia</strong></div></div>
     <div><div class="nav-label">MENU UTAMA</div><nav class="nav" id="navMain">
       <button class="active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
       <button data-page="akademik"><span class="ico">📚</span>Akademik</button>
@@ -120,6 +134,7 @@
       <button data-page="sarpras"><span class="ico">🏫</span>Sarana Prasarana</button>
       <button data-page="perpustakaan"><span class="ico">📖</span>Perpustakaan</button>
       <button data-page="komunikasi"><span class="ico">💬</span>Komunikasi</button>
+      <button data-page="akreditasi"><span class="ico">🏅</span>Akreditasi</button>
       <button data-page="laporan"><span class="ico">📊</span>Laporan & Analitik</button>
     </nav></div>
     <div><div class="nav-label">SISTEM</div><nav class="nav">
@@ -172,6 +187,7 @@ const pages = {
  sarpras:{title:"Sarana Prasarana",desc:"Kelola inventaris, peminjaman, dan pemeliharaan aset."},
  perpustakaan:{title:"Perpustakaan",desc:"Kelola koleksi, anggota, peminjaman, dan pengembalian buku."},
  komunikasi:{title:"Komunikasi",desc:"Pusat pengumuman, agenda, pesan, dan informasi warga sekolah."},
+ akreditasi:{title:"Akreditasi",desc:"Daftar isian, dokumen bukti, dan penilaian akreditasi sekolah."},
  laporan:{title:"Laporan & Analitik",desc:"Pantau indikator sekolah dan unduh laporan."},
  pengaturan:{title:"Pengaturan",desc:"Pengaturan profil lembaga, pengguna, peran, dan lisensi."}
 };
@@ -187,6 +203,7 @@ const moduleCards = [
  ["🏫","Sarana Prasarana","Inventaris dan pemeliharaan aset","sarpras"],
  ["📖","Perpustakaan","Katalog, anggota dan peminjaman buku","perpustakaan"],
  ["💬","Komunikasi","Pengumuman, pesan dan agenda","komunikasi"],
+ ["🏅","Akreditasi","Instrumen, dokumen bukti dan penilaian","akreditasi"],
  ["📊","Laporan & Analitik","Statistik dan evaluasi sekolah","laporan"],
  ["⚙️","Pengaturan","Profil, pengguna, hak akses dan lisensi","pengaturan"]
 ];
@@ -210,7 +227,7 @@ function dashboardMarkup(stats){
    <button data-go="akademik"><i>📚</i><span>Jurnal Guru</span></button><button data-students="1"><i>🎓</i><span>Data Siswa</span></button><button data-go="administrasi"><i>🗂️</i><span>Persuratan</span></button><button data-go="keuangan"><i>💳</i><span>Keuangan</span></button><button data-go="laporan"><i>📊</i><span>Laporan</span></button><button data-go="pengaturan"><i>⚙️</i><span>Pengaturan</span></button>
   </div></div>
  </div>
- <div style="margin-top:23px"><div class="panel-head"><h3>Semua Modul SEKAWAN</h3><span>10 modul utama</span></div><div class="module-grid">${moduleCards.filter(m=>canPage(m[3])).map(m=>`<button class="module" data-go="${m[3]}"><span class="micon">${m[0]}</span><b>${m[1]}</b><small>${m[2]}</small></button>`).join("")}</div></div>
+ <div style="margin-top:23px"><div class="panel-head"><h3>Semua Modul SEKAWAN</h3><span>${moduleCards.filter(m=>canPage(m[3])).length} modul</span></div><div class="module-grid">${moduleCards.filter(m=>canPage(m[3])).map(m=>`<button class="module" data-go="${m[3]}"><span class="micon">${m[0]}</span><b>${m[1]}</b><small>${m[2]}</small></button>`).join("")}</div></div>
  ${demoMode?`<div class="notice"><b>Informasi mode demo:</b> Angka dan aktivitas yang tampil merupakan data contoh. Hubungkan proyek Supabase dan siapkan tabel sesuai file schema.sql untuk mulai menggunakan data sekolah sesungguhnya.</div>`:""}`;
 }
 
@@ -227,7 +244,7 @@ function genericMarkup(key){
  perpustakaan:[["Katalog Buku","Daftar koleksi"],["Anggota","Data anggota perpustakaan"],["Peminjaman","Transaksi peminjaman"],["Pengembalian","Pengembalian dan denda"]],
  komunikasi:[["Pengumuman","Informasi untuk warga sekolah"],["Agenda","Kalender kegiatan sekolah"],["Pesan","Komunikasi internal"],["Notifikasi","Pemberitahuan sistem"]],
  laporan:[["Laporan Akademik","Rekap pembelajaran dan nilai"],["Laporan Kesiswaan","Data dan kehadiran siswa"],["Laporan Kepegawaian","Data personel"],["Laporan Keuangan","Ringkasan transaksi"]],
- pengaturan:[["Profil Sekolah","Identitas dan informasi lembaga"],["Pengguna & Peran","Akun dan hak akses"],["Tahun Ajaran","Pengaturan periode akademik"],["Lisensi","Status dan masa berlaku lisensi"],["Integrasi","Pengaturan layanan eksternal"]]
+ pengaturan:[["Profil Sekolah","Identitas dan informasi lembaga"],["Pengguna & Peran","Akun dan hak akses"],["Tahun Ajaran","Pengaturan periode akademik"],["Logo Sekolah","Logo untuk tampilan aplikasi dan modul Akreditasi"],["Lisensi","Status dan masa berlaku lisensi"],["Integrasi","Pengaturan layanan eksternal"]]
  }[key] || [];
  return `<div class="welcome"><div><div class="eyebrow">MODUL SEKAWAN</div><h1>${p.title}</h1><p>${p.desc}</p></div><div class="datebox">SEKAWAN v1.0.0</div></div>
  <div class="toolbar"><input class="search" id="moduleSearch" placeholder="Cari menu ${p.title.toLowerCase()}..."><button class="btn" id="moduleAction">+ Tambah Data</button></div>
@@ -260,6 +277,7 @@ async function renderPage(key){
  document.getElementById("breadcrumb").textContent=p.title;
  document.querySelectorAll(".sidebar button[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===key));
  const content=document.getElementById("pageContent");
+ if(key==="akreditasi"){document.getElementById("sidebar").classList.remove("open");return openAkreditasi("dashboard");}
  if(key==="dashboard"){const stats=await getStats();content.innerHTML=dashboardMarkup(stats);document.getElementById("todayDate").textContent=new Intl.DateTimeFormat("id-ID",{dateStyle:"full"}).format(new Date());}
  else content.innerHTML=genericMarkup(key);
  content.querySelectorAll("[data-students]").forEach(b=>b.addEventListener("click",()=>openStudentModule("dashboard")));
@@ -891,7 +909,7 @@ const MENU_MAP={
  perpustakaan:{"katalog buku":"buku","anggota":"anggota_pustaka","peminjaman":"pinjam_buku","pengembalian":"kembali_buku"},
  komunikasi:{"pengumuman":"pengumuman","agenda":"agenda","pesan":"pesan","notifikasi":"notifikasi"},
  laporan:{"laporan akademik":"@lap:akademik","laporan kesiswaan":"@lap:kesiswaan","laporan kepegawaian":"@lap:kepegawaian","laporan keuangan":"@kas"},
- pengaturan:{"profil sekolah":"profil_sekolah","pengguna & peran":"@pengguna","tahun ajaran":"tahun_ajaran","lisensi":"@lisensi","integrasi":"@integrasi"}
+ pengaturan:{"profil sekolah":"profil_sekolah","pengguna & peran":"@pengguna","tahun ajaran":"tahun_ajaran","logo sekolah":"@logo","lisensi":"@lisensi","integrasi":"@integrasi"}
 };
 const demoGen={};
 const gm={key:"",cfg:null,rows:[],q:"",back:"dashboard"};
@@ -919,7 +937,7 @@ async function gxSave(key,row,id){
  assertLicense();const cfg=MODS[key];
  if(demoMode){Object.assign(demoGen[key].find(r=>r.id===id),row);return;}
  const res=cfg.table?await supabaseClient.from(cfg.table).update(row).eq("id",id).select()
-  :await supabaseClient.from("module_records").update({data:row,updated_at:new Date().toISOString()}).eq("id",id).select();
+  :await supabaseClient.from("module_records").update({data:{...(({id:_i,...o})=>o)(gm.rows.find(r=>r.id===id)||{}),...row},updated_at:new Date().toISOString()}).eq("id",id).select();
  if(res.error)throw res.error;
  if(!res.data.length)throw new Error("Perubahan ditolak. Peran Anda tidak memiliki izin mengubah data ini.");
 }
@@ -1041,17 +1059,23 @@ const ROLE_PAGES={
 function canPage(k){
  if(demoMode||!currentProfile?.role)return true;
  const r=ROLE_PAGES[currentProfile.role];
- return !r||r==="*"||k==="dashboard"||r.includes(k);
+ return !r||r==="*"||k==="dashboard"||k==="akreditasi"||r.includes(k);
 }
 function applyNav(){
  document.querySelectorAll(".sidebar button[data-page]").forEach(b=>b.classList.toggle("hidden",!canPage(b.dataset.page)));
 }
-let schoolLevel="";
+let schoolLevel="",schoolLogo="";
+function applySchoolBrand(){
+ const im=document.getElementById("schoolLogo");if(!im)return;
+ if(schoolLogo){im.src=schoolLogo;im.classList.remove("hidden");}else{im.removeAttribute("src");im.classList.add("hidden");}
+}
 async function loadSchoolLevel(){
- schoolLevel="";
- if(demoMode||!supabaseClient)return;
- try{const {data}=await supabaseClient.from("module_records").select("data").eq("module_key","profil_sekolah").order("created_at").limit(1);
-  schoolLevel=data?.[0]?.data?.jenjang||"";}catch(e){}
+ schoolLevel="";schoolLogo="";
+ if(!demoMode&&supabaseClient){
+  try{const {data}=await supabaseClient.from("module_records").select("data").eq("module_key","profil_sekolah").order("created_at").limit(1);
+   schoolLevel=data?.[0]?.data?.jenjang||"";schoolLogo=data?.[0]?.data?.logo||"";}catch(e){}
+ }
+ applySchoolBrand();
 }
 function tingkatOptions(){
  const L={"PAUD/TK":["A","B","KB","TK A","TK B"],"SD/MI":["1","2","3","4","5","6"],"SMP/MTs":["VII","VIII","IX"],"SMA/MA":["X","XI","XII"],"SMK":["X","XI","XII","XIII"],"SLB":["1","2","3","4","5","6","VII","VIII","IX","X","XI","XII"]};
@@ -1064,6 +1088,7 @@ function openSpecial(mk,back){
  if(mk==="@pengguna")return openPengguna(back);
  if(mk==="@integrasi")return openIntegrasi(back);
  if(mk==="@lisensi")return openLicenseModal();
+ if(mk==="@logo")return openLogoSettings(back);
 }
 const RPT={
  akademik:{title:"Laporan Akademik",desc:"Rekap pembelajaran dan nilai",src:["jurnal","asesmen","rapor","jadwal","perangkat"]},
@@ -1196,6 +1221,236 @@ async function openIntegrasi(back){
  document.getElementById("igBack").onclick=()=>renderPage(back);
 }
 
+/* ==========================================================
+   LOGO SEKOLAH
+   ========================================================== */
+function resizeLogo(file){
+ return new Promise((ok,no)=>{
+  const im=new Image(),u=URL.createObjectURL(file);
+  im.onerror=()=>no(new Error("File bukan gambar yang valid."));
+  im.onload=()=>{
+   const S=160,cv=document.createElement("canvas");cv.width=cv.height=S;const c=cv.getContext("2d");
+   c.fillStyle="#fff";c.fillRect(0,0,S,S);
+   const r=Math.min(S/im.width,S/im.height),w=im.width*r,h=im.height*r;c.drawImage(im,(S-w)/2,(S-h)/2,w,h);
+   URL.revokeObjectURL(u);
+   let q=.88,d=cv.toDataURL("image/jpeg",q);
+   while(d.length>14000&&q>.3){q-=.1;d=cv.toDataURL("image/jpeg",q);}
+   d.length>14000?no(new Error("Gambar terlalu rumit. Gunakan logo yang lebih sederhana.")):ok(d);
+  };
+  im.src=u;
+ });
+}
+async function saveSchoolLogo(logo){
+ if(demoMode){schoolLogo=logo||"";applySchoolBrand();return;}
+ assertLicense();
+ const tenant=await getTenantId();
+ const {data:ex,error:e1}=await supabaseClient.from("module_records").select("id,data").eq("module_key","profil_sekolah").order("created_at").limit(1);
+ if(e1)throw e1;
+ const nm=document.getElementById("schoolName").textContent;
+ if(ex?.length){
+  const d={...ex[0].data};if(logo)d.logo=logo;else delete d.logo;
+  const {data,error}=await supabaseClient.from("module_records").update({data:d,updated_at:new Date().toISOString()}).eq("id",ex[0].id).select();
+  if(error)throw error;if(!data.length)throw new Error("Peran Anda tidak memiliki izin mengubah logo sekolah.");
+ }else{
+  const {error}=await supabaseClient.from("module_records").insert({tenant_id:tenant,module_key:"profil_sekolah",data:logo?{nama_sekolah:nm,logo}:{nama_sekolah:nm}});
+  if(error)throw error;
+ }
+ schoolLogo=logo||"";applySchoolBrand();
+}
+function openLogoSettings(back){
+ const c=document.getElementById("pageContent"),nm=document.getElementById("schoolName").textContent;
+ document.getElementById("breadcrumb").textContent="Logo Sekolah";
+ c.innerHTML=`<div class="welcome"><div><div class="eyebrow">PENGATURAN</div><h1>Logo Sekolah</h1><p>Logo tampil di sidebar dan modul Akreditasi untuk <b>${esc(nm)}</b>.</p></div><button class="btn ghost" id="lgBack">← Kembali</button></div>
+ <div class="panel" style="padding:18px;max-width:560px"><div class="ak-row" style="align-items:flex-start;gap:18px">
+  <img id="lgPrev" class="logo-prev" alt="Logo sekolah" ${schoolLogo?`src="${schoolLogo}"`:'style="visibility:hidden"'}>
+  <div style="flex:1"><div class="field"><label style="font-size:11px;font-weight:700;color:var(--muted)">Pilih berkas gambar (PNG/JPG)</label><input type="file" id="lgFile" accept="image/*" style="width:100%;margin-top:6px"></div>
+  <div class="ak-row"><button class="btn" id="lgSave">Simpan Logo</button><button class="btn ghost" id="lgDel">Hapus Logo</button></div>
+  <p class="ak-msg" id="lgMsg"></p></div></div>
+  <p class="ak-mut">Gambar otomatis dikecilkan menjadi 160×160 piksel. Hanya admin, kepala sekolah, dan operator yang dapat mengubah logo.</p></div>`;
+ let pending=null;const msg=(t,ok)=>{const m=document.getElementById("lgMsg");m.textContent=t;m.className="ak-msg "+(ok?"ok":"err");};
+ document.getElementById("lgBack").onclick=()=>renderPage(back);
+ document.getElementById("lgFile").onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{pending=await resizeLogo(f);const im=document.getElementById("lgPrev");im.src=pending;im.style.visibility="visible";msg("Pratinjau siap. Klik Simpan Logo.",1);}
+  catch(x){pending=null;msg(x.message);}
+ };
+ document.getElementById("lgSave").onclick=async()=>{
+  if(!pending)return msg("Pilih gambar dahulu.");
+  try{await saveSchoolLogo(pending);msg("Logo tersimpan ✔",1);toast("Logo sekolah diperbarui");}catch(x){msg(x.message);}
+ };
+ document.getElementById("lgDel").onclick=async()=>{
+  if(!confirm("Hapus logo sekolah?"))return;
+  try{await saveSchoolLogo("");pending=null;const im=document.getElementById("lgPrev");im.removeAttribute("src");im.style.visibility="hidden";msg("Logo dihapus.",1);}catch(x){msg(x.message);}
+ };
+}
+
+/* ==========================================================
+   AKREDITASI (SIAKRED) - data terpisah per sekolah
+   Sumber instrumen: Panduan Penjelasan IA2024 (BAN-PDM, versi 2025)
+   ========================================================== */
+const KOM={"1": "Komponen 1 · Kinerja Pendidik dalam Pembelajaran", "2": "Komponen 2 · Kepemimpinan Kepala Sekolah", "3": "Komponen 3 · Iklim Lingkungan Belajar"};
+const BUT={"1": "Butir 1 · Dukungan sosial emosional peserta didik", "2": "Butir 2 · Pengelolaan kelas yang aman, nyaman, mendukung", "3": "Butir 3 · Pengelolaan pembelajaran efektif dan bermakna", "4": "Butir 4 · Pembelajaran membangun iman-takwa, kebangsaan, penalaran, karakter", "5": "Butir 5 · Budaya refleksi & evaluasi kinerja guru/tendik", "6": "Butir 6 · Layanan belajar partisipatif & kolaboratif (visi misi)", "7": "Butir 7 · Pengelolaan anggaran transparan & akuntabel", "8": "Butir 8 · Pengelolaan sarana dan prasarana", "9": "Butir 9 · Pengembangan kurikulum satuan pendidikan", "10": "Butir 10 · Iklim kebinekaan", "11": "Butir 11 · Lingkungan belajar inklusif", "12": "Butir 12 · Lingkungan aman secara psikis", "13": "Butir 13 · Keselamatan warga sekolah", "14": "Butir 14 · Lingkungan sehat, kesehatan fisik & mental"};
+const IND=[["1.1.1", "Interaksi guru dengan murid yang setara dan menghargai", ["Dokumentasi pembelajaran (foto/video) yang menunjukkan interaksi guru–murid", "Daftar nama murid narasumber wawancara & jadwal observasi kelas"], ["observasi proses pembelajaran", "wawancara dengan minimal 5 orang murid"]], ["1.1.2", "Interaksi yang membangun pola pikir bertumbuh", ["Contoh umpan balik tertulis guru pada hasil kerja murid", "Dokumentasi kegiatan penguatan pola pikir bertumbuh", "Jurnal/refleksi murid"], ["wawancara dengan perwakilan guru", "wawancara dengan minimal 5 orang murid"]], ["1.1.3", "Memberi perhatian dan bantuan pada murid yang membutuhkan dukungan lebih/ekstra", ["Hasil identifikasi murid yang perlu dukungan ekstra (asesmen diagnostik)", "Rencana & catatan pendampingan (remedial/pengayaan)", "Catatan komunikasi dengan orang tua/wali"], ["wawancara dengan perwakilan guru", "wawancara dengan minimal 5 orang murid"]], ["1.1.4", "Strategi pengajaran yang membangun keterampilan sosial emosional pada murid", ["Modul ajar/RPP yang memuat strategi sosial emosional", "Dokumentasi kegiatan (refleksi perasaan, kerja kelompok, dsb.)", "Catatan guru wali/pendamping murid"], ["observasi proses pembelajaran", "wawancara dengan perwakilan guru", "wawancara dengan minimal 5 orang murid"]], ["1.2.1", "Kesepakatan kelas yang disusun secara partisipatif", ["Dokumen kesepakatan kelas (setiap kelas)", "Dokumentasi penyusunan kesepakatan bersama murid"], ["observasi proses pembelajaran", "wawancara dengan perwakilan guru", "wawancara dengan minimal 5 orang murid"]], ["1.2.2", "Penegakan disiplin dengan pendekatan positif", ["Tata tertib/pedoman disiplin positif", "Catatan penanganan pelanggaran & tindak lanjut", "Dokumentasi praktik disiplin positif"], ["observasi proses pembelajaran", "wawancara dengan perwakilan guru", "wawancara dengan minimal 5 orang murid"]], ["1.2.3", "Waktu di kelas terfokus pada kegiatan belajar", ["Jadwal pelajaran & jurnal/agenda mengajar guru", "Dokumentasi pengelolaan waktu belajar di kelas"], ["observasi pembelajaran", "wawancara dengan perwakilan guru"]], ["1.3.1", "Perencanaan yang memadai untuk mendukung pelaksanaan pembelajaran", ["RPP/Modul ajar (memuat tujuan, kegiatan, penilaian)", "Kalender pendidikan, program tahunan/semester atau alur tujuan pembelajaran", "Bukti persiapan materi/media ajar"], ["wawancara dengan perwakilan guru"]], ["1.3.2", "Penilaian formatif digunakan sebagai umpan balik dalam proses pembelajaran", ["Contoh instrumen asesmen formatif", "Contoh umpan balik pada pekerjaan murid", "Catatan tindak lanjut hasil asesmen formatif"], ["wawancara dengan perwakilan guru"]], ["1.3.3", "Penilaian sumatif dilakukan dengan metode yang beragam menggunakan instrumen yang sesuai dengan tujuan pembelajaran", ["Instrumen asesmen sumatif beragam (tes, proyek, portofolio) beserta rubrik", "Rekap & analisis hasil asesmen sumatif"], ["wawancara dengan perwakilan guru"]], ["1.3.4", "Hasil penilaian dilaporkan secara informatif untuk mendorong tindak lanjut perbaikan", ["Contoh laporan hasil belajar (rapor)", "Panduan/mekanisme penyusunan laporan hasil belajar", "Bukti tindak lanjut/komunikasi hasil belajar ke orang tua"], ["wawancara dengan pimpinan sekolah/madrasah", "wawancara dengan perwakilan guru", "wawancara dengan orang tua/wali murid"]], ["1.3.5", "Praktik pengajaran yang memfasilitasi murid untuk menganalisis, mengutarakan gagasan, dan menghubungkan pengetahuannya dengan pengetahuan baru dan konteks aplikatif", ["Modul ajar/RPP dengan aktivitas menganalisis & menghubungkan konteks", "Contoh LKPD/tugas proyek murid", "Dokumentasi pembelajaran"], ["wawancara dengan perwakilan guru", "wawancara dengan minimal 5 orang murid"]], ["1.4.1", "Pembelajaran yang efektif menguatkan keimanan dan ketakwaan murid pada Tuhan YME untuk membentuk akhlak yang mulia", ["Program/pembiasaan keagamaan & pembentukan akhlak mulia", "Dokumentasi kegiatan keimanan & ketakwaan", "Rancangan pembelajaran Pendidikan Agama & Budi Pekerti"], ["wawancara dengan kepala sekolah/pimpinan yang bertugas", "wawancara dengan perwakilan guru", "wawancara dengan minimal 5 orang murid"]], ["1.4.2", "Pembelajaran yang efektif dalam menguatkan kecintaan terhadap sejarah, kekayaan budaya, alam Indonesia, pemikiran, dan karya anak bangsa", ["Sumber belajar tentang sejarah, budaya, alam, karya anak bangsa", "Dokumentasi kegiatan (kunjungan, proyek budaya lokal, dsb.)", "Rancangan pembelajaran terkait"], ["wawancara dengan kepala sekolah/pimpinan yang bertugas", "wawancara dengan perwakilan guru", "wawancara dengan minimal 5 orang murid"]], ["1.4.3", "Pembelajaran yang efektif dalam memfasilitasi murid untuk mengembangkan kemampuan bernalar dan memecahkan masalah", ["Modul ajar/kegiatan yang melatih penalaran & pemecahan masalah", "Contoh hasil karya/proyek pemecahan masalah murid", "Dokumentasi kegiatan"], ["wawancara dengan perwakilan guru", "wawancara dengan minimal 5 orang murid"]], ["1.4.4", "Pembelajaran yang efektif dalam membangun kompetensi dan/atau karakter yang menjadi misi utama sekolah/madrasah", ["Dokumen misi & kompetensi/karakter utama sekolah", "Rancangan kegiatan intrakurikuler, kokurikuler, ekstrakurikuler", "Dokumentasi & penjelasan pembangunan karakter"], ["wawancara dengan pimpinan sekolah/madrasah", "wawancara dengan perwakilan guru", "wawancara dengan minimal 5 orang murid", "wawancara dengan minimal 3 orang tua murid"]], ["2.5.1", "Fasilitasi kepada guru dan tenaga kependidikan untuk melakukan refleksi kinerja dalam rangka perbaikan pembelajaran", ["Prosedur/tata kelola refleksi kinerja guru", "Bukti refleksi (jurnal, form, catatan) minimal 6 bulan sekali dalam 2 tahun terakhir", "Bukti pemanfaatan hasil refleksi (umpan balik murid, dsb.)"], ["wawancara dengan pimpinan sekolah/madrasah", "wawancara dengan perwakilan guru"]], ["2.5.2", "Evaluasi kinerja dilakukan oleh kepsek kepada guru dan tendik dalam rangka meningkatkan kualitas pembelajaran yang dilakukan secara berkala dan sistematis", ["Prosedur evaluasi kinerja guru & tendik", "Hasil evaluasi kinerja (supervisi/observasi kelas, PKG) 2 tahun terakhir", "Bukti tindak lanjut hasil evaluasi"], ["wawancara dengan pimpinan sekolah/madrasah", "wawancara dengan perwakilan guru"]], ["2.5.3", "Program pengembangan profesional guru untuk peningkatan kualitas pembelajaran telah dilakukan", ["Program/rencana pengembangan profesional guru (berdasar hasil refleksi/evaluasi)", "Bukti pelaksanaan (sertifikat, daftar hadir, notulen KKG/IHT/PMM)", "Contoh dampak peningkatan kualitas pembelajaran"], ["wawancara dengan pimpinan sekolah/madrasah", "wawancara dengan perwakilan guru"]], ["2.5.4", "Pengelolaan guru dan tenaga kependidikan yang efektif dan akuntabel dalam hal pemberian kompensasi, penghargaan atau sanksi berbasis kinerja", ["Panduan tata kelola tugas guru & tendik", "Mekanisme penghargaan/sanksi berbasis kinerja", "Bukti pelaksanaan (SK, piagam, catatan pembinaan)"], ["wawancara dengan pimpinan sekolah/madrasah", "wawancara dengan perwakilan guru"]], ["2.6.1", "Visi dan misi sekolah/madrasah yang jelas dan dipahami oleh berbagai pemangku kepentingan", ["Dokumen visi & misi sekolah", "Bukti sosialisasi visi misi (spanduk, media, rapat, dokumentasi)", "Program/kegiatan yang mencerminkan visi misi"], ["wawancara dengan pimpinan sekolah/madrasah", "wawancara dengan orang tua murid"]], ["2.6.2", "Adanya kolaborasi atau kemitraan dengan berbagai pihak (termasuk orang tua/wali, mitra, dudi, dst) dalam rangka mendukung penyelenggaraan layanan pendidikan secara efektif", ["Kalender akademik yang disebarkan ke orang tua/wali", "Bukti wadah komunikasi dua arah (grup, komite, rapat)", "MoU/bukti kemitraan dengan pihak luar"], ["wawancara dengan pimpinan sekolah/madrasah", "wawancara dengan perwakilan guru", "wawancara dengan orang tua/wali murid"]], ["2.6.3", "Pelaksanaan evaluasi/refleksi berbasis data yang melibatkan berbagai pihak yang relevan", ["Laporan evaluasi/refleksi berbasis data (mis. Rapor Pendidikan)", "Notulen & daftar hadir rapat refleksi (melibatkan pihak relevan)"], ["wawancara dengan pimpinan sekolah/madrasah", "wawancara dengan perwakilan guru"]], ["2.6.4", "Perencanaan kegiatan tahunan dilakukan berdasarkan data yang diperoleh dari evaluasi/refleksi", ["Rencana kegiatan tahunan sekolah (RKT/RKJM)", "Bukti keterkaitan rencana dengan hasil evaluasi/refleksi"], ["wawancara dengan pimpinan sekolah/madrasah yang bertugas", "wawancara dengan perwakilan guru"]], ["2.7.1", "Anggaran sekolah/madrasah dikelola sesuai dengan perencanaan tahunan", ["Rencana penganggaran satu tahun (RKAS)", "Bukti realisasi anggaran sesuai rencana (BKU, bukti belanja)", "Kesesuaian arus kas dengan kalender akademik"], ["wawancara dengan pimpinan sekolah/madrasah"]], ["2.7.2", "Rencana anggaran sekolah/madrasah menunjukkan sumber pendanaan serta alokasi pemanfaatannya", ["RKAS yang memuat sumber dana & alokasi (BOS, dll.)", "Bukti keterhubungan RKAS dengan perencanaan kegiatan"], ["wawancara dengan pimpinan sekolah/madrasah"]], ["2.7.3", "Ada laporan berkala tentang pemanfaatan anggaran sekolah/madrasah kepada pemangku kepentingan", ["Laporan berkala pemanfaatan anggaran (BOS, dll.)", "Bukti penyampaian/transparansi ke pemangku kepentingan (papan informasi, rapat komite)"], ["wawancara dengan pimpinan sekolah/madrasah", "wawancara dengan perwakilan guru"]], ["2.8.1", "Pemenuhan sarana dan prasarana yang sesuai dengan kebutuhan belajar murid (dapat disediakan secara mandiri maupun bermitra)", ["Daftar inventaris sarana prasarana", "Analisis kebutuhan sarpras terhadap kebutuhan belajar", "Foto sarana prasarana / bukti kerja sama penyediaan"], ["observasi lingkungan sekolah", "wawancara dengan pimpinan sekolah/madrasah"]], ["2.8.2", "Pengelolaan sarana dan prasarana secara optimal", ["Jadwal pemeliharaan sarpras rutin", "Catatan perbaikan & tindak lanjut sarpras prioritas", "Bukti pemanfaatan sarpras dalam pembelajaran"], ["observasi lingkungan sekolah", "wawancara dengan pimpinan sekolah/madrasah", "wawancara dengan perwakilan guru"]], ["2.9.1", "Kepemilikan kurikulum satuan pendidikan sebagai rujukan penyelenggaraan proses pembelajaran", ["Dokumen Kurikulum Satuan Pendidikan (KSP)", "Pengorganisasian waktu & beban kerja/pembagian tugas guru", "SK pengesahan KSP"], ["wawancara dengan pimpinan sekolah/madrasah", "wawancara dengan perwakilan guru"]], ["2.9.2", "Adanya mekanisme evaluasi terhadap penerapan kurikulum", ["Mekanisme/instrumen evaluasi penerapan kurikulum", "Laporan hasil evaluasi kurikulum", "Bukti tindak lanjut/revisi kurikulum"], ["wawancara dengan pimpinan sekolah/madrasah"]], ["2.9.3", "Kurikulum satuan pendidikan relevan dengan kebutuhan belajar murid dan visi misi sekolah/madrasah", ["Bagian KSP yang menunjukkan karakteristik & visi misi sekolah", "Contoh program/kegiatan spesifik dalam KSP", "Bukti penyesuaian kurikulum akibat hasil evaluasi"], ["wawancara dengan pimpinan sekolah/madrasah", "wawancara dengan pihak yang bertugas untuk mengelola kurikulum"]], ["3.10.1", "Iklim pembelajaran yang membangun nilai positif terhadap keberagaman", ["Program/kegiatan yang membangun nilai keberagaman", "Dokumentasi kegiatan lintas latar belakang murid", "Bukti lain (poster, kebijakan, jurnal murid)"], ["observasi lingkungan sekolah", "wawancara dengan pimpinan sekolah/madrasah", "wawancara dengan perwakilan guru", "wawancara dengan minimal 5 orang murid"]], ["3.10.2", "Iklim lingkungan belajar yang memfasilitasi hak sipil warga sekolah/madrasah untuk beribadah dan berbudaya", ["Bukti fasilitasi ibadah (tempat/jadwal ibadah murid)", "Bukti kegiatan budaya (seni, tradisi lokal)", "Dokumentasi"], ["wawancara dengan perwakilan guru", "wawancara dengan minimal 5 orang murid", "wawancara dengan pimpinan sekolah/madrasah"]], ["3.10.3", "Iklim lingkungan belajar membangun kesadaran terhadap kesetaraan gender", ["Kebijakan/prosedur kesetaraan gender", "Dokumentasi partisipasi setara murid perempuan & laki-laki", "Program/kegiatan terkait kesetaraan gender"], ["wawancara dengan pimpinan sekolah/madrasah yang bertugas", "wawancara dengan perwakilan guru", "wawancara dengan minimal 5 orang murid"]], ["3.11.1", "Kebijakan dan/atau prosedur yang menghadirkan lingkungan belajar yang inklusif", ["Kebijakan sekolah yang mengakomodasi murid disabilitas/berkebutuhan khusus", "Prosedur fasilitasi murid berkebutuhan khusus", "Bukti penerapan (asesmen, penyesuaian pembelajaran)"], ["wawancara dengan pimpinan sekolah/madrasah yang bertugas", "wawancara dengan perwakilan guru"]], ["3.11.2", "Program bagi guru, orang tua/wali, dan murid untuk menghadirkan lingkungan belajar yang inklusif", ["Bukti pembekalan guru & tendik tentang pembelajaran inklusif", "Bukti pembekalan murid & orang tua/wali", "Dokumentasi program inklusif"], ["wawancara dengan pimpinan sekolah/madrasah yang bertugas", "wawancara dengan perwakilan guru", "wawancara dengan minimal 5 orang murid"]], ["3.12.1", "Kebijakan dalam pencegahan dan penanganan perundungan dan kekerasan", ["Kebijakan tertulis anti perundungan & kekerasan", "SK Tim Pencegahan dan Penanganan Kekerasan (TPPK)", "Prosedur pencegahan & penanganan serta mekanisme pelaporan"], ["wawancara dengan pimpinan sekolah/madrasah", "wawancara dengan minimal 5 orang murid", "wawancara dengan orang tua murid"]], ["3.12.2", "Program bagi warga sekolah/madrasah dalam pencegahan dan penanganan perundungan dan kekerasan", ["Program pencegahan perundungan (sosialisasi, kegiatan)", "Bukti layanan bimbingan & konseling", "Catatan penanganan kasus & komunikasi dengan orang tua"], ["wawancara dengan pimpinan sekolah/madrasah", "wawancara dengan perwakilan guru", "wawancara dengan minimal 5 orang murid", "wawancara dengan orang tua/wali murid"]], ["3.13.1", "Lingkungan belajar yang menjaga keselamatan warga sekolah/madrasah", ["Foto peringatan bahaya & kondisi keselamatan lingkungan", "Daftar periksa keselamatan sarana prasarana"], ["observasi lingkungan sekolah", "wawancara dengan pimpinan sekolah/madrasah"]], ["3.13.2", "Melaksanakan prosedur dan perlengkapan Pertolongan Pertama pada Kecelakaan (P3K)", ["Panduan P3K", "Bukti kotak P3K/UKS & layanan faskes atau kerja sama dengan faskes terdekat", "Bukti pelatihan P3K bagi PTK (2 tahun terakhir)"], ["observasi lingkungan sekolah", "wawancara dengan pimpinan sekolah/madrasah", "wawancara dengan perwakilan guru"]], ["3.13.3", "Kesiapan sekolah/madrasah dalam menghadapi ragam potensi bencana", ["Prosedur & jalur evakuasi bencana (denah)", "Bukti simulasi evakuasi", "Bukti reviu prosedur evakuasi"], ["observasi lingkungan sekolah", "wawancara dengan pimpinan sekolah/madrasah", "wawancara dengan minimal 5 orang murid"]], ["3.14.1", "Iklim lingkungan belajar membangun pola hidup bersih dan sehat", ["Program kebersihan & kesehatan (PHBS, kebugaran)", "Foto sarana (toilet, tempat cuci tangan, air minum, lapangan)", "Dokumentasi kegiatan"], ["observasi lingkungan sekolah", "wawancara dengan pimpinan sekolah/madrasah", "wawancara dengan perwakilan guru"]], ["3.14.2", "Program untuk membangun kesehatan mental pada murid, guru, dan tenaga kependidikan", ["Program/layanan kesehatan mental (bimbingan penyuluhan)", "Bukti ruang istirahat guru & tendik", "Bukti pembekalan guru/tendik tentang bimbingan penyuluhan"], ["observasi lingkungan sekolah", "wawancara dengan perwakilan guru", "wawancara dengan minimal 5 orang murid"]], ["3.14.3", "Edukasi tentang pencegahan adiksi dan kesehatan reproduksi", ["Materi/program edukasi pencegahan adiksi", "Materi/program edukasi kesehatan reproduksi", "Dokumentasi kegiatan"], ["wawancara dengan pimpinan sekolah/madrasah", "wawancara dengan minimal 5 orang murid"]]];
+const AK_ST={menunggu:"⏳ Menunggu",disetujui:"✅ Disetujui",ditolak:"❌ Ditolak"};
+const ak={ins:[],tid:null,asesor:false,manager:false,contrib:false,back:"dashboard"};
+const akKode=p=>{const m=/^[0-9a-f-]{36}\/sekolah\/(\d+\.\d+\.\d+)\//.exec(p||"");return m?m[1]:null};
+const akMapBy=a=>Object.fromEntries((a||[]).map(x=>[x.instrumen_id,x]));
+const akOpts=v=>[1,2,3,4].map(n=>`<option ${v==n?"selected":""}>${n}</option>`).join("");
+const akGrup=(i,last)=>i.standar!==last?`<h3>${esc(i.standar)}</h3>`:"";
+const akMain=h=>document.getElementById("akMain").innerHTML=h;
+function akMsg(t,ok){const m=document.getElementById("akMsg");if(m){m.textContent=t;m.className="ak-msg "+(ok?"ok":"err");}}
+const akNoIns='<div class="notice">Instrumen akreditasi belum tersedia. Admin perlu mengimpor instrumen (lihat petunjuk di bagian bawah file migrasi SQL 07).</div>';
+async function openAkreditasi(back){
+ ak.back=back||"dashboard";
+ const c=document.getElementById("pageContent");
+ document.getElementById("breadcrumb").textContent="Akreditasi";
+ if(demoMode){c.innerHTML='<div class="welcome"><div><div class="eyebrow">MODUL SEKAWAN</div><h1>Akreditasi</h1><p>Daftar isian, dokumen bukti, dan penilaian akreditasi.</p></div></div><div class="notice">Modul Akreditasi memerlukan akun sekolah yang terhubung (bukan mode contoh), karena memakai penyimpanan berkas dan data per sekolah.</div>';return;}
+ c.innerHTML='<div class="empty">Memuat data...</div>';
+ try{
+  ak.tid=await getTenantId();
+  const [ins,as]=await Promise.all([supabaseClient.from("ak_instrumen").select("*").order("id"),supabaseClient.from("ak_asesor").select("user_id")]);
+  if(ins.error)throw ins.error;if(as.error)throw as.error;
+  ak.ins=ins.data||[];
+  ak.asesor=(as.data||[]).some(r=>r.user_id===currentUser.id);
+  const role=currentProfile?.role;
+  ak.manager=["school_admin","principal"].includes(role);
+  ak.contrib=!ak.asesor&&!["student","parent"].includes(role);
+  const T=ak.asesor?[["nilai","Penilaian"],["wajib","Dokumen Wajib"],["dok","Dokumen"]]:[["wajib","Dokumen Wajib"],["dia","Daftar Isian"],["dok","Dokumen"],["hasil","Hasil"]];
+  if(ak.manager)T.push(["user","Asesor"]);
+  const nm=document.getElementById("schoolName").textContent;
+  c.innerHTML=`<div class="ak"><div class="welcome"><div class="ak-head">${schoolLogo?`<img src="${schoolLogo}" alt="Logo ${esc(nm)}">`:""}<div><div class="eyebrow">MODUL SEKAWAN</div><h1>Akreditasi</h1><p>${esc(nm)}${ak.asesor?" · Anda terdaftar sebagai asesor":""}</p></div></div></div>
+  <div class="ak-tabs">${T.map(([k,l])=>`<button class="btn ghost sm" data-k="${k}">${l}</button>`).join("")}</div><div id="akMain"></div></div>`;
+  c.querySelectorAll(".ak-tabs button").forEach(b=>b.onclick=()=>akTab(b.dataset.k));
+  akTab(T[0][0]);
+ }catch(e){c.innerHTML='<div class="notice">Gagal memuat modul Akreditasi: '+esc(e.message)+'. Pastikan migrasi SQL 07 sudah dijalankan.</div>';}
+}
+function akTab(k){
+ document.querySelectorAll(".ak-tabs button").forEach(b=>b.classList.toggle("on",b.dataset.k===k));
+ if(k==="dok"){akMain('<h2 class="section-title">Dokumen Pendukung</h2><div id="dk"></div>');akDok(document.getElementById("dk"));}
+ else({dia:akDia,hasil:akHasil,nilai:akNilai,user:akUser,wajib:akWajib})[k]();
+}
+async function akDia(){
+ const r=await supabaseClient.from("ak_jawaban").select("*");if(r.error)return akMain('<div class="notice">'+esc(r.error.message)+'</div>');
+ const m=akMapBy(r.data);let s="",last="";
+ ak.ins.forEach(i=>{const j=m[i.id]||{};s+=akGrup(i,last)+`<div class="ak-it" data-i="${i.id}"><p>${esc(i.butir)}</p>
+  <select class="sk" ${ak.contrib?"":"disabled"}><option value="">Skor…</option>${akOpts(j.skor)}</select>
+  <textarea class="ur" placeholder="Uraian / bukti pendukung" ${ak.contrib?"":"disabled"}>${esc(j.uraian)}</textarea></div>`;last=i.standar;});
+ akMain(`<h2 class="section-title">Daftar Isian Akreditasi (DIA)</h2><p class="ak-mut">Data ini dipakai bersama oleh seluruh guru di sekolah Anda. Skor 1 = belum memenuhi, 4 = sangat baik.</p>${ak.ins.length?s:akNoIns}${ak.contrib&&ak.ins.length?'<button class="btn" id="sv">Simpan</button>':""}<p id="akMsg" class="ak-msg"></p>`);
+ const sv=document.getElementById("sv");if(!sv)return;
+ sv.onclick=async()=>{
+  try{assertLicense();}catch(e){return akMsg(e.message);}
+  const rows=[...document.querySelectorAll(".ak-it")].map(e=>({tenant_id:ak.tid,instrumen_id:+e.dataset.i,
+   skor:e.querySelector(".sk").value?+e.querySelector(".sk").value:null,uraian:e.querySelector(".ur").value,
+   updated_by:currentUser.id,updated_at:new Date().toISOString()})).filter(x=>x.skor||x.uraian);
+  const {error}=await supabaseClient.from("ak_jawaban").upsert(rows,{onConflict:"tenant_id,instrumen_id"});
+  akMsg(error?error.message:"Tersimpan ✔",!error);
+ };
+}
+async function akHasil(){
+ const r=await supabaseClient.from("ak_penilaian").select("*");const data=r.data||[],m=akMapBy(data);
+ const v=data.filter(x=>x.nilai);let box='<p class="ak-mut">Belum dinilai asesor.</p>';
+ if(v.length){const n=v.reduce((a,x)=>a+x.nilai,0)/v.length/4*100;
+  const pr=n>=91?"A (Unggul)":n>=81?"B (Baik)":n>=71?"C (Cukup)":"Belum memenuhi";
+  box=`<div class="ak-sc"><b>${n.toFixed(1)}</b> · Predikat ${pr}<div class="ak-mut">Ambang predikat bersifat simulasi.</div></div>`;}
+ akMain(`<h2 class="section-title">Hasil Penilaian</h2>${box}<div class="table-wrap"><table class="data-table"><thead><tr><th>Butir</th><th>Nilai</th><th>Catatan asesor</th></tr></thead><tbody>
+ ${ak.ins.map(i=>`<tr><td>${esc(i.butir)}</td><td>${m[i.id]?.nilai??"-"}</td><td>${esc(m[i.id]?.catatan)}</td></tr>`).join("")||'<tr><td colspan="3" class="empty">Instrumen belum tersedia.</td></tr>'}</tbody></table></div>`);
+}
+async function akNilai(){
+ const [a,b]=await Promise.all([supabaseClient.from("ak_jawaban").select("*"),supabaseClient.from("ak_penilaian").select("*")]);
+ const J=akMapBy(a.data),P=akMapBy(b.data);let s="",last="";
+ ak.ins.forEach(i=>{const j=J[i.id]||{},p=P[i.id]||{};s+=akGrup(i,last)+`<div class="ak-it" data-i="${i.id}"><p>${esc(i.butir)}</p>
+  <div class="ak-mut">Skor sekolah: <b>${j.skor??"-"}</b> · ${esc(j.uraian)||"<i>tanpa uraian</i>"}</div>
+  <select class="sk"><option value="">Nilai asesor…</option>${akOpts(p.nilai)}</select>
+  <textarea class="ur" placeholder="Catatan asesor">${esc(p.catatan)}</textarea></div>`;last=i.standar;});
+ akMain(`<h2 class="section-title">Penilaian Asesor</h2>${ak.ins.length?s:akNoIns}${ak.ins.length?'<button class="btn" id="sv">Simpan Penilaian</button>':""}<p id="akMsg" class="ak-msg"></p>`);
+ const sv=document.getElementById("sv");if(!sv)return;
+ sv.onclick=async()=>{
+  try{assertLicense();}catch(e){return akMsg(e.message);}
+  const rows=[...document.querySelectorAll(".ak-it")].map(e=>({tenant_id:ak.tid,instrumen_id:+e.dataset.i,
+   nilai:e.querySelector(".sk").value?+e.querySelector(".sk").value:null,catatan:e.querySelector(".ur").value,asesor_id:currentUser.id})).filter(x=>x.nilai||x.catatan);
+  const {error}=await supabaseClient.from("ak_penilaian").upsert(rows,{onConflict:"tenant_id,instrumen_id"});
+  akMsg(error?error.message:"Penilaian tersimpan ✔",!error);
+ };
+}
+async function akUser(){
+ const [u,a]=await Promise.all([supabaseClient.rpc("list_school_users"),supabaseClient.from("ak_asesor").select("user_id")]);
+ if(u.error)return akMain('<div class="notice">'+esc(u.error.message)+'</div>');
+ const set=new Set((a.data||[]).map(x=>x.user_id));
+ akMain(`<h2 class="section-title">Asesor</h2><p class="ak-mut">Asesor menilai butir akreditasi dan tidak dapat mengubah isian maupun mengunggah dokumen. Centang pengguna yang bertugas sebagai asesor. Tambah pengguna baru di Pengaturan → Pengguna & Peran.</p>
+ <div class="table-wrap"><table class="data-table"><thead><tr><th>Nama</th><th>Peran</th><th>Asesor</th></tr></thead><tbody>${(u.data||[]).map(p=>`<tr><td><b>${esc(p.full_name)}</b></td><td>${esc(ROLE_LABEL[p.role]||p.role)}</td><td><input type="checkbox" data-u="${p.id}" ${set.has(p.id)?"checked":""}></td></tr>`).join("")}</tbody></table></div><p id="akMsg" class="ak-msg"></p>`);
+ document.querySelectorAll("[data-u]").forEach(cb=>cb.onchange=async()=>{
+  const q=cb.checked?await supabaseClient.from("ak_asesor").insert({tenant_id:ak.tid,user_id:cb.dataset.u}):await supabaseClient.from("ak_asesor").delete().eq("user_id",cb.dataset.u);
+  akMsg(q.error?q.error.message:"Tersimpan ✔",!q.error);if(q.error)cb.checked=!cb.checked;
+ });
+}
+/* aksi dokumen yang dipakai bersama oleh tab Dokumen dan Dokumen Wajib */
+function akBind(root,reload){
+ root.querySelectorAll("[data-u]").forEach(b=>{if(b.tagName==="BUTTON")b.onclick=async()=>{const {data}=await supabaseClient.storage.from("ak-dokumen").createSignedUrl(b.dataset.u,60);if(data)window.open(data.signedUrl);};});
+ const rv=async(id,status,c)=>{try{assertLicense();}catch(e){return alert(e.message);}
+  const {error}=await supabaseClient.from("ak_dokumen").update({status,catatan_admin:c,reviewed_by:currentUser.id,reviewed_at:new Date().toISOString()}).eq("id",id);if(error)alert(error.message);reload();};
+ root.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>rv(b.dataset.a,"disetujui",null));
+ root.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{const c=prompt("Alasan penolakan (boleh dikosongkan):");if(c!==null)rv(b.dataset.r,"ditolak",c);});
+ root.querySelectorAll("[data-d]").forEach(b=>b.onclick=async()=>{if(!confirm("Hapus dokumen ini?"))return;
+  await supabaseClient.storage.from("ak-dokumen").remove([b.dataset.p]);
+  const {error}=await supabaseClient.from("ak_dokumen").delete().eq("id",b.dataset.d);if(error)alert(error.message);reload();});
+}
+async function akUpload(f,kode,reload){
+ if(!f)return akMsg("Pilih berkas dulu.");if(f.size>10e6)return akMsg("Ukuran melebihi 10 MB.");
+ try{assertLicense();}catch(e){return akMsg(e.message);}
+ const p=`${ak.tid}/sekolah/${kode?kode+"/":""}${Date.now()}_${f.name.replace(/[^\w.\-]/g,"_")}`;akMsg("Mengunggah…",1);
+ const u=await supabaseClient.storage.from("ak-dokumen").upload(p,f);if(u.error)return akMsg(u.error.message);
+ const {error}=await supabaseClient.from("ak_dokumen").insert({tenant_id:ak.tid,nama:f.name,path:p,uploader_id:currentUser.id,uploader_nama:currentProfile?.full_name||currentUser.email});
+ if(error){await supabaseClient.storage.from("ak-dokumen").remove([p]);return akMsg(error.message);}
+ reload();
+}
+const akActs=d=>`<button class="btn ghost sm" data-u="${esc(d.path)}">Unduh</button>${ak.manager&&d.status!=="disetujui"?`<button class="btn ghost sm" data-a="${d.id}">Setujui</button>`:""}${ak.manager&&d.status!=="ditolak"?`<button class="btn ghost sm" data-r="${d.id}">Tolak</button>`:""}${ak.manager||(d.uploader_id===currentUser.id&&d.status!=="disetujui")?`<button class="btn danger sm" data-d="${d.id}" data-p="${esc(d.path)}">Hapus</button>`:""}`;
+async function akDok(t){
+ const {data}=await supabaseClient.from("ak_dokumen").select("*").order("created_at",{ascending:false});
+ const up=ak.contrib;
+ t.innerHTML=`${up?`<select id="kd" style="margin-bottom:8px"><option value="">Umum (tidak terkait indikator)</option>${IND.map(i=>`<option value="${i[0]}">${i[0]} ${esc(i[1].slice(0,70))}</option>`).join("")}</select><div class="ak-row"><input type="file" id="fl"><button class="btn" id="up">Unggah</button></div>`:""}<p id="akMsg" class="ak-msg"></p>
+ <div class="table-wrap"><table class="data-table"><thead><tr><th>Berkas</th><th>Pengunggah</th><th>Tanggal</th><th>Status</th><th></th></tr></thead><tbody>${(data||[]).map(d=>`<tr><td>${esc(d.nama)}<div class="ak-mut">${akKode(d.path)?"Indikator "+akKode(d.path):"Umum"}</div>${!akKode(d.path)&&(ak.manager||d.uploader_id===currentUser.id)?`<select class="tk" data-id="${d.id}" data-p="${esc(d.path)}"><option value="">Tautkan ke indikator…</option>${IND.map(i=>`<option value="${i[0]}">${i[0]}</option>`).join("")}</select>`:""}</td><td>${esc(d.uploader_nama)}</td>
+ <td>${new Date(d.created_at).toLocaleDateString("id-ID")}</td><td>${AK_ST[d.status]}${d.catatan_admin?`<div class="ak-mut">${esc(d.catatan_admin)}</div>`:""}</td><td><div class="ak-acts">${akActs(d)}</div></td></tr>`).join("")||'<tr><td colspan="5" class="empty">Belum ada dokumen.</td></tr>'}</tbody></table></div>`;
+ const reload=()=>akDok(t);
+ akBind(t,reload);
+ t.querySelectorAll("select.tk").forEach(x=>x.onchange=async()=>{
+  if(!x.value)return;const np=`${ak.tid}/sekolah/${x.value}/${x.dataset.p.split("/").pop()}`;
+  const mv=await supabaseClient.storage.from("ak-dokumen").move(x.dataset.p,np);
+  if(mv.error){alert("Gagal menautkan: "+mv.error.message);return reload();}
+  const {error}=await supabaseClient.from("ak_dokumen").update({path:np}).eq("id",x.dataset.id);
+  if(error){await supabaseClient.storage.from("ak-dokumen").move(np,x.dataset.p);alert(error.message);}
+  reload();
+ });
+ if(up)t.querySelector("#up").onclick=()=>akUpload(t.querySelector("#fl").files[0],t.querySelector("#kd").value,reload);
+}
+async function akWajib(){
+ const {data}=await supabaseClient.from("ak_dokumen").select("*").order("created_at",{ascending:false});
+ const all=data||[],by={};all.forEach(d=>{const k=akKode(d.path);if(k)(by[k]=by[k]||[]).push(d);});
+ const up=ak.contrib;
+ const done=IND.filter(i=>(by[i[0]]||[]).some(d=>d.status==="disetujui")).length;
+ const any=IND.filter(i=>(by[i[0]]||[]).length).length;
+ const pct=Math.round(done/IND.length*100);
+ let h=`<h2 class="section-title">Dokumen Wajib Akreditasi</h2><p class="ak-mut">Daftar dokumen bukti per indikator, mengacu pada Panduan Penjelasan Instrumen Akreditasi 2024 (BAN-PDM, versi 2025). Unggah berkas pada indikator yang sesuai${ak.manager?"; sebagai admin atau kepala sekolah Anda dapat menyetujui atau menolak berkas.":". Berkas menunggu persetujuan admin atau kepala sekolah."}</p>
+ <div class="ak-sc"><b>${done}</b> dari ${IND.length} indikator memiliki berkas disetujui · ${any} indikator sudah ada unggahan<div class="ak-bar"><i style="width:${pct}%"></i></div></div><p id="akMsg" class="ak-msg"></p>`;
+ let lk="",lb="";
+ IND.forEach(([k,t,dk,wv])=>{
+  const kom=+k.split(".")[0],bt=+k.split(".")[1];
+  if(kom!==lk){h+=`<h3 class="ak-kom">${esc(KOM[kom])}</h3>`;lk=kom;}
+  if(bt!==lb){h+=`<h4 class="ak-but">${esc(BUT[bt])}</h4>`;lb=bt;}
+  const f=by[k]||[],ok=f.some(d=>d.status==="disetujui");
+  h+=`<details class="ak-ik"><summary><b>${k}</b> ${esc(t)} <span class="ak-chip ${ok?"g":f.length?"y":""}">${ok?"✅ Lengkap":f.length?"⏳ "+f.length+" berkas":"Belum ada"}</span></summary>
+  <div class="ak-ib"><p class="ak-mut" style="margin:0 0 4px"><b>Dokumen yang disiapkan:</b></p><ul>${dk.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+  ${wv.length?`<p class="ak-mut" style="margin:6px 0 2px"><b>Dikonfirmasi saat visitasi (siapkan narasumber):</b> ${wv.map(esc).join("; ")}</p>`:""}
+  ${f.length?`<div class="table-wrap"><table class="data-table"><thead><tr><th>Berkas</th><th>Pengunggah</th><th>Status</th><th></th></tr></thead><tbody>${f.map(d=>`<tr><td>${esc(d.nama)}<div class="ak-mut">${new Date(d.created_at).toLocaleDateString("id-ID")}</div></td><td>${esc(d.uploader_nama)}</td><td>${AK_ST[d.status]}${d.catatan_admin?`<div class="ak-mut">${esc(d.catatan_admin)}</div>`:""}</td><td><div class="ak-acts">${akActs(d)}</div></td></tr>`).join("")}</tbody></table></div>`:""}
+  ${up?`<div class="ak-row"><input type="file" data-f="${k}"><button class="btn ghost sm" data-up="${k}">Unggah</button></div>`:""}</div></details>`;
+ });
+ const open=[...document.querySelectorAll("details.ak-ik[open] summary b")].map(b=>b.textContent);
+ akMain(h);
+ document.querySelectorAll("details.ak-ik").forEach(d=>{if(open.includes(d.querySelector("summary b").textContent))d.open=true;});
+ const m=document.getElementById("akMain");
+ akBind(m,akWajib);
+ m.querySelectorAll("[data-up]").forEach(b=>b.onclick=()=>akUpload(m.querySelector(`[data-f="${b.dataset.up}"]`).files[0],b.dataset.up,akWajib));
+}
+
 function showApp(){
  document.getElementById("loginScreen").classList.add("hidden");
  document.getElementById("app").classList.remove("hidden");
@@ -1221,7 +1476,7 @@ document.getElementById("loginForm").addEventListener("submit",async e=>{
 });
 document.getElementById("logoutButton").addEventListener("click",async()=>{
  if(supabaseClient && currentUser) await supabaseClient.auth.signOut();
- currentUser=null;currentProfile=null;licenseInfo=null;demoMode=!supabaseClient;document.getElementById("licenseChip").classList.add("hidden");showLogin();
+ currentUser=null;currentProfile=null;licenseInfo=null;schoolLogo="";applySchoolBrand();demoMode=!supabaseClient;document.getElementById("licenseChip").classList.add("hidden");showLogin();
 });
 if(supabaseClient){
  supabaseClient.auth.getSession().then(async({data})=>{
