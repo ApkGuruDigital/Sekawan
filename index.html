@@ -82,7 +82,7 @@
       <button class="btn" type="submit">Masuk ke Dashboard</button>
     </form>
     <form id="registerForm" class="hidden">
-      <div class="field"><label>Nama Sekolah</label><input id="regSchool" placeholder="mis. SMP Negeri 1 Contoh" required minlength="3"></div>
+      <div class="field"><label>Nama Sekolah</label><input id="regSchool" placeholder="mis. SD/SMP/SMA Negeri 1 Contoh" required minlength="3"></div>
       <div class="field"><label>Nama Lengkap Anda</label><input id="regName" placeholder="Nama admin sekolah" required></div>
       <div class="field"><label>Email</label><input id="regEmail" type="email" placeholder="nama@sekolah.sch.id" required></div>
       <div class="field"><label>Password (min. 8 karakter)</label><input id="regPass" type="password" minlength="8" required></div>
@@ -210,7 +210,7 @@ function dashboardMarkup(stats){
    <button data-go="akademik"><i>📚</i><span>Jurnal Guru</span></button><button data-students="1"><i>🎓</i><span>Data Siswa</span></button><button data-go="administrasi"><i>🗂️</i><span>Persuratan</span></button><button data-go="keuangan"><i>💳</i><span>Keuangan</span></button><button data-go="laporan"><i>📊</i><span>Laporan</span></button><button data-go="pengaturan"><i>⚙️</i><span>Pengaturan</span></button>
   </div></div>
  </div>
- <div style="margin-top:23px"><div class="panel-head"><h3>Semua Modul SEKAWAN</h3><span>10 modul utama</span></div><div class="module-grid">${moduleCards.map(m=>`<button class="module" data-go="${m[3]}"><span class="micon">${m[0]}</span><b>${m[1]}</b><small>${m[2]}</small></button>`).join("")}</div></div>
+ <div style="margin-top:23px"><div class="panel-head"><h3>Semua Modul SEKAWAN</h3><span>10 modul utama</span></div><div class="module-grid">${moduleCards.filter(m=>canPage(m[3])).map(m=>`<button class="module" data-go="${m[3]}"><span class="micon">${m[0]}</span><b>${m[1]}</b><small>${m[2]}</small></button>`).join("")}</div></div>
  ${demoMode?`<div class="notice"><b>Informasi mode demo:</b> Angka dan aktivitas yang tampil merupakan data contoh. Hubungkan proyek Supabase dan siapkan tabel sesuai file schema.sql untuk mulai menggunakan data sekolah sesungguhnya.</div>`:""}`;
 }
 
@@ -255,6 +255,7 @@ async function getStats(){
 }
 
 async function renderPage(key){
+ if(!canPage(key)){toast("Menu ini tidak tersedia untuk peran Anda.");key="dashboard";}
  const p=pages[key]||pages.dashboard;
  document.getElementById("breadcrumb").textContent=p.title;
  document.querySelectorAll("#navMain button").forEach(b=>b.classList.toggle("active",b.dataset.page===key));
@@ -403,8 +404,8 @@ function svForm(id){
   <div class="two"><div class="field"><label>Tanggal Lahir</label><input type="date" name="birth_date" value="${esc(r.birth_date)}"></div>
   <div class="field"><label>Kelas</label><select name="class_id">${opt("","Belum ada kelas",r.class_id||"")}${sv.classes.map(c=>opt(c.id,esc(c.name),r.class_id)).join("")}</select></div></div>
   <div class="field"><label>Status</label><select name="status">${opt("active","Aktif",r.status||"active")}${opt("inactive","Nonaktif",r.status)}${opt("moved","Pindah",r.status)}${opt("graduated","Lulus",r.status)}</select></div>`:`
-  <div class="field"><label>Nama Kelas *</label><input name="name" required placeholder="mis. VII A" value="${esc(r.name)}"></div>
-  <div class="two"><div class="field"><label>Tingkat</label><input name="level" placeholder="mis. VII" value="${esc(r.level)}"></div>
+  <div class="field"><label>Nama Kelas *</label><input name="name" required placeholder="mis. 1 A, VII A, atau X IPA 1" value="${esc(r.name)}"></div>
+  <div class="two"><div class="field"><label>Tingkat</label><input name="level" list="tingkatList" placeholder="mis. 1, VII, atau X" value="${esc(r.level)}"><datalist id="tingkatList">${tingkatOptions().map(t=>`<option value="${t}">`).join("")}</datalist></div>
   <div class="field"><label>Kapasitas</label><input type="number" min="1" name="capacity" value="${r.capacity??""}"></div></div>`;
  const bg=document.createElement("div");bg.className="modal-bg";
  bg.innerHTML=`<form class="modal"><h3>${id?"Edit":"Tambah"} ${isS?"Siswa":"Kelas"}</h3>${fields}<div class="form-err"></div><div class="modal-actions"><button type="button" class="btn ghost" data-close>Batal</button><button class="btn" type="submit">Simpan</button></div></form>`;
@@ -485,7 +486,7 @@ async function afterLogin(){
   const {data:tenant}=await supabaseClient.from("tenants").select("name,plan,plan_expires_at").eq("id",profile.tenant_id).single();
   if(tenant){document.getElementById("schoolName").textContent=tenant.name;licenseInfo=tenant;}
  }catch(e){showLogin();msg.textContent="Gagal masuk: "+e.message;return;}
- renderLicense();showApp();
+ renderLicense();await loadSchoolLevel();showApp();
 }
 function openLicenseModal(){
  const exp=licenseInfo?.plan_expires_at?new Date(licenseInfo.plan_expires_at):null;
@@ -666,7 +667,7 @@ function openImport(key,onDone){
    PROFIL SAYA & FOTO PROFIL
    Foto dikecilkan otomatis (256x256, JPEG) lalu disimpan di kolom profiles.avatar_data
    ========================================================== */
-const ROLE_LABEL={platform_admin:"Admin Platform",school_admin:"Admin Sekolah",principal:"Kepala Sekolah",teacher:"Guru",homeroom_teacher:"Wali Kelas",operator:"Operator",treasurer:"Bendahara",student:"Siswa",parent:"Orang Tua",staff:"Tenaga Kependidikan"};
+const ROLE_LABEL={platform_admin:"Admin Platform",school_admin:"Admin Sekolah",principal:"Kepala Sekolah",teacher:"Guru Mata Pelajaran",homeroom_teacher:"Guru Kelas / Wali Kelas",operator:"Operator",treasurer:"Bendahara",student:"Siswa",parent:"Orang Tua",staff:"Tenaga Kependidikan"};
 function userInitials(){
  const nm=(currentProfile?.full_name||"").trim(),w=nm.split(/\s+/).filter(Boolean);
  return (w.length>1?w[0][0]+w[1][0]:(nm||currentUser?.email||"AD").slice(0,2)).toUpperCase();
@@ -876,7 +877,7 @@ const MODS={
  pesan:M("Pesan Internal","Komunikasi internal sekolah",[["Tanggal","d",0,"2026-12-10"],["Dari","t"],["Kepada","t",1,"Seluruh guru"],["Subjek","t",1,"Rapat dewan guru"],["Isi Pesan","a"]]),
  notifikasi:M("Notifikasi","Pemberitahuan sekolah",[["Tanggal","d",0,"2026-12-10"],["Judul","t",1,"Batas input nilai"],["Isi","a"],["Tujuan","t",0,"Semua guru"]])
 };
-MODS.profil_sekolah=M("Profil Sekolah","Identitas dan informasi lembaga",[["Nama Sekolah","t",1,"SD Negeri 1 Contoh"],["NPSN","t",0,"20500000"],["Alamat","a"],["Kepala Sekolah","t",0,"Nama Kepala Sekolah, S.Pd."],["NIP Kepala Sekolah","t"],["Telepon","t"],["Email","t"],["Akreditasi","s:A,B,C,Belum Terakreditasi",0]]);
+MODS.profil_sekolah=M("Profil Sekolah","Identitas dan informasi lembaga",[["Nama Sekolah","t",1,"SD Negeri 1 Contoh"],["Jenjang","s:PAUD/TK,SD/MI,SMP/MTs,SMA/MA,SMK,SLB",1,"SD/MI"],["NPSN","t",0,"20500000"],["Alamat","a"],["Kepala Sekolah","t",0,"Nama Kepala Sekolah, S.Pd."],["NIP Kepala Sekolah","t"],["Telepon","t"],["Email","t"],["Akreditasi","s:A,B,C,Belum Terakreditasi",0]]);
 MODS.tahun_ajaran=M("Tahun Ajaran","Pengaturan periode akademik",[["Tahun Ajaran","t",1,"2026/2027"],["Semester","s:Ganjil,Genap",1],["Tanggal Mulai","d",0,"2026-07-13"],["Tanggal Selesai","d",0,"2026-12-19"],["Status","s:Aktif,Tidak Aktif",0,"Aktif"]]);
 MODS.asesmen.fields[0].label="No. Induk";
 const MENU_MAP={
@@ -1026,6 +1027,37 @@ async function openKasReport(back){
 /* ==========================================================
    LAPORAN, PENGGUNA & PERAN, INTEGRASI, LISENSI
    ========================================================== */
+/* ==========================================================
+   HAK AKSES MENU SESUAI JABATAN & JENJANG SEKOLAH
+   ========================================================== */
+const ROLE_PAGES={
+ school_admin:"*",principal:"*",
+ operator:["dashboard","akademik","ruang_guru","kesiswaan","kepegawaian","administrasi","sarpras","perpustakaan","komunikasi","laporan","pengaturan"],
+ treasurer:["dashboard","keuangan","administrasi","laporan","komunikasi"],
+ homeroom_teacher:["dashboard","akademik","ruang_guru","kesiswaan","perpustakaan","komunikasi","laporan"],
+ teacher:["dashboard","akademik","ruang_guru","perpustakaan","komunikasi","laporan"],
+ staff:["dashboard","administrasi","sarpras","perpustakaan","komunikasi"]
+};
+function canPage(k){
+ if(demoMode||!currentProfile?.role)return true;
+ const r=ROLE_PAGES[currentProfile.role];
+ return !r||r==="*"||k==="dashboard"||r.includes(k);
+}
+function applyNav(){
+ document.querySelectorAll(".sidebar button[data-page]").forEach(b=>b.classList.toggle("hidden",!canPage(b.dataset.page)));
+}
+let schoolLevel="";
+async function loadSchoolLevel(){
+ schoolLevel="";
+ if(demoMode||!supabaseClient)return;
+ try{const {data}=await supabaseClient.from("module_records").select("data").eq("module_key","profil_sekolah").order("created_at").limit(1);
+  schoolLevel=data?.[0]?.data?.jenjang||"";}catch(e){}
+}
+function tingkatOptions(){
+ const L={"PAUD/TK":["A","B","KB","TK A","TK B"],"SD/MI":["1","2","3","4","5","6"],"SMP/MTs":["VII","VIII","IX"],"SMA/MA":["X","XI","XII"],"SMK":["X","XI","XII","XIII"],"SLB":["1","2","3","4","5","6","VII","VIII","IX","X","XI","XII"]};
+ return L[schoolLevel]||["1","2","3","4","5","6","VII","VIII","IX","X","XI","XII"];
+}
+
 function openSpecial(mk,back){
  if(mk==="@kas")return openKasReport(back);
  if(mk.startsWith("@lap:"))return openLaporan(mk.slice(5),back);
@@ -1078,23 +1110,77 @@ async function openLaporan(kind,back){
  document.getElementById("rpBack").onclick=()=>renderPage(back);
  c.querySelectorAll("[data-csv]").forEach(b=>b.onclick=()=>{const r=res[b.dataset.csv];downloadCsv(slug(r.label)+"_"+ymd(new Date()),r.cols,r.rows);toast("File CSV diunduh");});
 }
+const ROLE_ASSIGN=[["principal","Kepala Sekolah"],["homeroom_teacher","Guru Kelas / Wali Kelas"],["teacher","Guru Mata Pelajaran"],["operator","Operator Sekolah"],["treasurer","Bendahara"],["staff","Tenaga Kependidikan"]];
 async function openPengguna(back){
  const c=document.getElementById("pageContent");
  document.getElementById("breadcrumb").textContent="Pengguna & Peran";
  c.innerHTML='<div class="empty">Memuat data...</div>';
+ const isAdmin=demoMode||currentProfile?.role==="school_admin";
  let rows=[],err="";
- if(demoMode)rows=[{full_name:"Admin Demo",role:"school_admin"}];
- else{try{const {data,error}=await supabaseClient.from("profiles").select("id,full_name,role").order("full_name");if(error)throw error;rows=data||[];}catch(e){err=e.message;rows=currentProfile?[{id:currentUser?.id,full_name:currentProfile.full_name,role:currentProfile.role}]:[];}}
- c.innerHTML=`<div class="welcome"><div><div class="eyebrow">PENGATURAN</div><h1>Pengguna & Peran</h1><p>Akun yang terdaftar pada sekolah ini beserta hak aksesnya.</p></div><button class="btn ghost" id="pgBack">← Kembali</button></div>
- <div class="table-wrap"><table class="data-table"><thead><tr><th>Nama</th><th>Peran</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${esc(r.full_name||"-")}</b>${r.id&&r.id===currentUser?.id?' <span class="badge">Anda</span>':""}</td><td>${esc(ROLE_LABEL[r.role]||r.role||"-")}</td></tr>`).join("")||'<tr><td colspan="2" class="empty">Belum ada pengguna.</td></tr>'}</tbody></table></div>
- ${err?`<div class="notice" style="margin-top:12px">Daftar lengkap tidak dapat dimuat (${esc(err)}). Hanya akun Anda yang ditampilkan.</div>`:""}
- <div class="panel" style="margin-top:16px;padding:16px"><div class="panel-head"><h3>Hak Akses per Peran</h3></div><table class="data-table"><thead><tr><th>Peran</th><th>Akses</th></tr></thead><tbody>
- <tr><td><b>Admin Sekolah, Kepala Sekolah</b></td><td>Seluruh menu, termasuk Keuangan</td></tr>
- <tr><td><b>Bendahara</b></td><td>Keuangan (Anggaran, Pemasukan, Pengeluaran) dan melihat menu lain</td></tr>
- <tr><td><b>Operator, Guru, Wali Kelas</b></td><td>Menambah dan mengubah data semua menu selain Keuangan</td></tr>
- </tbody></table></div>
- <div class="notice" style="margin-top:12px">Untuk menambah akun atau mengubah peran, buat pengguna di Supabase (Authentication) lalu atur baris tabel <b>profiles</b> (kolom tenant_id dan role).</div>`;
+ if(demoMode)rows=[{id:"demo",full_name:"Admin Demo",role:"school_admin",email:"admin@contoh.sch.id"}];
+ else{try{const {data,error}=await supabaseClient.rpc("list_school_users");if(error)throw error;rows=data||[];}
+  catch(e){err=e.message;rows=currentProfile?[{id:currentUser?.id,full_name:currentProfile.full_name,role:currentProfile.role}]:[];}}
+ c.innerHTML=`<div class="welcome"><div><div class="eyebrow">PENGATURAN</div><h1>Pengguna & Peran</h1><p>Admin sekolah mendaftarkan kepala sekolah, guru, dan pegawai. Menu yang tampil mengikuti jabatan masing-masing.</p></div><div class="tool-group"><button class="btn ghost" id="pgBack">← Kembali</button>${isAdmin?'<button class="btn" id="pgAdd">+ Daftarkan Pengguna</button>':""}</div></div>
+ <div class="table-wrap"><table class="data-table"><thead><tr><th>Nama</th><th>Email</th><th>Peran</th><th>Jabatan</th><th></th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${esc(r.full_name||"-")}</b>${r.id&&r.id===currentUser?.id?' <span class="badge">Anda</span>':""}</td><td>${esc(r.email||"-")}</td><td>${esc(ROLE_LABEL[r.role]||r.role||"-")}</td><td>${esc(r.jabatan||"-")}</td><td>${isAdmin&&r.role!=="school_admin"?`<div class="row-actions"><button class="btn ghost sm" data-ed="${r.id}">Edit</button><button class="btn ghost sm" data-rs="${r.id}">Reset Sandi</button><button class="btn danger sm" data-rm="${r.id}">Hapus</button></div>`:""}</td></tr>`).join("")||'<tr><td colspan="5" class="empty">Belum ada pengguna.</td></tr>'}</tbody></table></div>
+ ${err?`<div class="notice" style="margin-top:12px">Daftar tidak dapat dimuat (${esc(err)}). ${/function|schema cache/i.test(err)?"Jalankan migrasi SQL 06 di Supabase.":""}</div>`:""}
+ <div class="panel" style="margin-top:16px;padding:16px"><div class="panel-head"><h3>Menu yang Dapat Diakses per Jabatan</h3></div><table class="data-table"><thead><tr><th>Jabatan</th><th>Akses</th></tr></thead><tbody>
+ <tr><td><b>Admin Sekolah</b> (1 per sekolah)</td><td>Seluruh menu, mengelola pengguna, lisensi, dan pengaturan</td></tr>
+ <tr><td><b>Kepala Sekolah</b></td><td>Seluruh menu termasuk Keuangan dan laporan</td></tr>
+ <tr><td><b>Guru Kelas / Wali Kelas</b></td><td>Akademik, Ruang Guru, Kesiswaan, Perpustakaan, Komunikasi, Laporan</td></tr>
+ <tr><td><b>Guru Mata Pelajaran</b></td><td>Akademik, Ruang Guru, Perpustakaan, Komunikasi, Laporan</td></tr>
+ <tr><td><b>Operator Sekolah</b></td><td>Semua menu operasional kecuali Keuangan</td></tr>
+ <tr><td><b>Bendahara</b></td><td>Keuangan, Administrasi, Laporan, Komunikasi</td></tr>
+ <tr><td><b>Tenaga Kependidikan</b></td><td>Administrasi, Sarana Prasarana, Perpustakaan, Komunikasi</td></tr>
+ </tbody></table></div>`;
  document.getElementById("pgBack").onclick=()=>renderPage(back);
+ if(!isAdmin)return;
+ document.getElementById("pgAdd").onclick=()=>userForm(null,back);
+ const find=id=>rows.find(r=>r.id===id);
+ c.querySelectorAll("[data-ed]").forEach(b=>b.onclick=()=>userForm(find(b.dataset.ed),back));
+ c.querySelectorAll("[data-rs]").forEach(b=>b.onclick=async()=>{
+  const r=find(b.dataset.rs);if(demoMode)return toast("Mode demo: tidak mengirim email.");
+  const {error}=await supabaseClient.auth.resetPasswordForEmail(r.email,{redirectTo:location.href.split("#")[0]});
+  error?alert(error.message):toast("Tautan atur ulang sandi dikirim ke "+r.email);
+ });
+ c.querySelectorAll("[data-rm]").forEach(b=>b.onclick=async()=>{
+  const r=find(b.dataset.rm);if(!confirm('Cabut akses "'+r.full_name+'"? Akun tidak dapat masuk lagi ke sekolah ini.'))return;
+  if(demoMode)return toast("Mode demo: tidak ada perubahan.");
+  const {error}=await supabaseClient.rpc("admin_remove_user",{p_user_id:r.id});
+  if(error)return alert(error.message);toast("Akses pengguna dicabut");openPengguna(back);
+ });
+}
+function userForm(u,back){
+ const bg=document.createElement("div");bg.className="modal-bg";
+ bg.innerHTML=`<form class="modal"><h3>${u?"Edit":"Daftarkan"} Pengguna</h3>
+  <div class="field"><label>Nama Lengkap *</label><input name="full_name" required value="${esc(u?.full_name||"")}"></div>
+  <div class="field"><label>Email *</label><input name="email" type="email" required ${u?"readonly":""} value="${esc(u?.email||"")}"></div>
+  ${u?"":'<div class="field"><label>Kata Sandi Awal * (min. 8 karakter)</label><input name="password" type="text" minlength="8" required autocomplete="off"></div>'}
+  <div class="two"><div class="field"><label>Peran *</label><select name="role" required>${ROLE_ASSIGN.map(o=>`<option value="${o[0]}" ${u?.role===o[0]?"selected":""}>${o[1]}</option>`).join("")}</select></div>
+  <div class="field"><label>Jabatan / Tugas</label><input name="jabatan" placeholder="mis. Guru Kelas 3, Guru PJOK" value="${esc(u?.jabatan||"")}"></div></div>
+  ${u?"":'<p style="font-size:11px;color:var(--muted);line-height:1.6">Berikan email dan kata sandi awal ini kepada yang bersangkutan, lalu sarankan menggantinya. Jika Supabase mewajibkan konfirmasi email, pengguna harus membuka email konfirmasi dahulu.</p>'}
+  <div class="form-err"></div><div class="modal-actions"><button type="button" class="btn ghost" data-close>Batal</button><button class="btn" type="submit">Simpan</button></div></form>`;
+ document.body.appendChild(bg);bg.querySelector("[data-close]").onclick=()=>bg.remove();
+ bg.querySelector("form").onsubmit=async e=>{
+  e.preventDefault();const f=e.target.elements,err=e.target.querySelector(".form-err"),btn=e.target.querySelector("[type=submit]");
+  err.textContent="";btn.disabled=true;btn.textContent="Menyimpan...";
+  const fail=m=>{err.textContent=m;btn.disabled=false;btn.textContent="Simpan";};
+  if(demoMode){bg.remove();return toast("Mode demo: pengguna tidak disimpan.");}
+  try{
+   assertLicense();
+   let id=u?.id;
+   if(!u){
+    const tmp=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:"sekawan-tmp"}});
+    const {data,error}=await tmp.auth.signUp({email:f.email.value.trim(),password:f.password.value,options:{data:{full_name:f.full_name.value.trim()}}});
+    if(error)return fail(error.message);
+    id=data?.user?.id;
+    if(!id||(data.user.identities&&!data.user.identities.length))return fail("Email ini sudah terdaftar sebagai akun lain.");
+   }
+   const args={p_user_id:id,p_full_name:f.full_name.value,p_role:f.role.value,p_jabatan:f.jabatan.value};
+   const {error}=await supabaseClient.rpc(u?"admin_update_user":"admin_add_user",args);
+   if(error)return fail(error.message+(/function|schema cache/i.test(error.message)?" (jalankan migrasi SQL 06)":""));
+   bg.remove();toast(u?"Pengguna diperbarui":"Pengguna terdaftar");openPengguna(back);
+  }catch(x){fail(x.message);}
+ };
 }
 async function openIntegrasi(back){
  const c=document.getElementById("pageContent");
@@ -1113,10 +1199,10 @@ async function openIntegrasi(back){
 function showApp(){
  document.getElementById("loginScreen").classList.add("hidden");
  document.getElementById("app").classList.remove("hidden");
- document.getElementById("connectionStatus").textContent=demoMode?"● Mode Demo":"● Terhubung";
+ document.getElementById("connectionStatus").textContent=demoMode?"● Mode Demo":"● Terhubung · "+(ROLE_LABEL[currentProfile?.role]||"");
  document.getElementById("connectionStatus").style.background=demoMode?"#fff4df":"#eaf8f2";
  document.getElementById("connectionStatus").style.color=demoMode?"#9b6a19":"#15966a";
- renderAvatar();
+ renderAvatar();applyNav();
  renderPage("dashboard");
 }
 function showLogin(){document.getElementById("app").classList.add("hidden");document.getElementById("loginScreen").classList.remove("hidden");}
